@@ -71,6 +71,20 @@
     var m = Math.floor(s / 60), r = s % 60;
     return m + ":" + (r < 10 ? "0" : "") + r;
   }
+  /* "2026-12-31" (or an ISO timestamp) -> "Dec 31, 2026" — the
+     same absolute form the card renderers print (build.py's
+     abs_date_py / kt-data.js's KT_ABS_DATE twins), for the rail
+     meta line of a catalog citizen, whose date is its row's
+     created_at. */
+  function absDate(iso) {
+    if (!iso) return "";
+    var d = String(iso).slice(0, 10).split("-");
+    if (d.length !== 3) return "";
+    var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var m = parseInt(d[1], 10), day = parseInt(d[2], 10);
+    if (!(m >= 1 && m <= 12) || !(day >= 1 && day <= 31)) return "";
+    return months[m - 1] + " " + day + ", " + d[0];
+  }
   function shuffle(arr) {
     var a = arr.slice();
     for (var i = a.length - 1; i > 0; i--) {
@@ -302,8 +316,26 @@
       ? '<img src="' + esc(entry.thumb) + '" alt="" loading="lazy">'
       : "";
     var dur = entry.durationLabel ? '<span class="dur">' + esc(entry.durationLabel) + '</span>' : "";
-    return '<a class="rail-item" href="' + esc(entry.href) + '"><span class="rail-thumb">' + thumb + dur + '</span>'
-      + '<span class="rail-meta"><strong>' + esc(entry.title) + '</strong><small>'
+    /* Card meta line (card-meta pass, Jan 1, 2027): the same
+       "N views • <uploaded>" the seed rail rows carry — views
+       keyed by the catalog row's own id, the date the row's
+       real created_at. The thumb also stamps the stream for
+       the hover preview (assets/kt-preview.js): a member
+       upload's stream lives in the bucket, not the seed data,
+       so the row's public URL rides on the element itself. */
+    var meta = "";
+    var stamp = "";
+    if (entry.row) {
+      var parts = ['<span class="cm-views" data-card-views="' + esc(entry.row.id) + '">&ndash; views</span>'];
+      if (entry.row.created_at) {
+        parts.push('<time class="cm-date" datetime="' + esc(entry.row.created_at) + '" title="' + esc(absDate(entry.row.created_at)) + '" data-rel-date="' + esc(entry.row.created_at) + '">' + esc(absDate(entry.row.created_at)) + "</time>");
+      }
+      meta = '<small class="card-meta">' + parts.join(" &middot; ") + "</small>";
+      var stream = publicUrl("kt-videos", entry.row.storage_path);
+      if (stream) stamp = ' data-preview-src="' + esc(stream) + '"';
+    }
+    return '<a class="rail-item" href="' + esc(entry.href) + '"><span class="rail-thumb"' + stamp + '>' + thumb + dur + '</span>'
+      + '<span class="rail-meta"><strong>' + esc(entry.title) + '</strong>' + meta + '<small>'
       + esc(entry.channelName) + ' · AI-generated</small></span></a>';
   }
 
@@ -342,6 +374,7 @@
         channel: ch.id,
         category: cat,
         duration: fmtDur(row.duration_seconds),
+        uploaded: row.created_at || null,
         age: "Member premiere",
         blurb: row.description || "",
         src: src,

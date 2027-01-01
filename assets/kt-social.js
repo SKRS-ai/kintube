@@ -465,6 +465,11 @@
     return getBookmarks().then(function (m) {
       var vids = m.ids.map(function (id) { return window.KT_DATA && window.KT_DATA.BY_ID[id]; }).filter(Boolean);
       grid.innerHTML = vids.map(window.KT_CARD).join("");
+      /* Card meta lines (card-meta pass, Jan 1, 2027): the
+         shelf renders after the stats layer's boot pass, so
+         the cards just rendered get their real counts and
+         relative dates from the shared annotator. */
+      if (window.KT_STATS && window.KT_STATS.annotateCardMeta) window.KT_STATS.annotateCardMeta(grid);
       if (emptyEl) emptyEl.hidden = vids.length > 0;
       if (noteEl) {
         noteEl.textContent = m.dbState === "account"

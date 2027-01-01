@@ -72,13 +72,15 @@
   <p class="eyebrow">Shorts</p>
   <h1>Shorts</h1>
   <p class="lede">The fast rail: every video here runs a minute or less — the same duration rule that puts shorts on the home page, browse and channel pages. Same rules as everything on AI Premieres — AI-made, disclosed, all-ages.</p>
-  <div class="shorts-rail"><a class="short-card" href="watch.html?v=kinrealm-hero-montage">
+  <div class="shorts-rail"><a class="short-card has-meta" href="watch.html?v=kinrealm-hero-montage">
   <img src="assets/thumbs/kinrealm-hero-montage.jpg" alt="The Ledger of Visions — Slate Montage" loading="lazy">
-  <span class="dur">0:33</span><strong>The Ledger of Visions — Slate Montage</strong><small>KinRealm Pictures<span class="card-views" data-views-for="kinrealm-hero-montage"></span></small>
+  <span class="dur">0:33</span><strong>The Ledger of Visions — Slate Montage</strong><small class="card-meta"><span class="cm-views" data-card-views="f0000002-0000-4000-8000-000000000010">&ndash; views</span> &middot; <time class="cm-date" datetime="2027-01-01" title="Jan 1, 2027" data-rel-date="2027-01-01">Jan 1, 2027</time></small>
+  <small>KinRealm Pictures</small>
 </a>
 <a class="short-card" href="watch.html?v=ab-60sec-soup">
   <img src="assets/thumbs/ab-60sec-soup.svg" alt="60-Second Soup | Shorts" loading="lazy">
-  <span class="dur">0:58</span><strong>60-Second Soup | Shorts</strong><small>Auntie Bot&#x27;s Kitchen<span class="card-views" data-views-for="ab-60sec-soup"></span></small>
+  <span class="dur">0:58</span><strong>60-Second Soup | Shorts</strong>
+  <small>Auntie Bot&#x27;s Kitchen</small>
 </a></div>
 </section>
 
@@ -156,6 +158,7 @@
 <script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/kt-queue.js"></script>
+<script src="assets/kt-preview.js"></script>
 <script src="assets/site.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -166,7 +169,7 @@ if ("serviceWorker" in navigator) {
 </script>
 
 <script>
-if (window.KT_STATS && window.KT_STATS.annotateShorts) window.KT_STATS.annotateShorts(document);
+if (window.KT_STATS && window.KT_STATS.annotateCardMeta) window.KT_STATS.annotateCardMeta(document);
 </script>
 </body>
 </html>

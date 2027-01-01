@@ -151,6 +151,7 @@
 <script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/kt-queue.js"></script>
+<script src="assets/kt-preview.js"></script>
 <script src="assets/site.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -172,6 +173,7 @@ if ("serviceWorker" in navigator) {
     return (v.title + " " + ch.name + " " + window.KT_DATA.CATNAME[v.category] + " " + v.blurb).toLowerCase().indexOf(low) !== -1;
   });
   document.querySelector("[data-search-grid]").innerHTML = hits.map(window.KT_CARD).join("");
+  if (window.KT_STATS && window.KT_STATS.annotateCardMeta) window.KT_STATS.annotateCardMeta(document);
   if (!hits.length) document.querySelector("[data-search-empty]").hidden = false;
 })();
 </script>

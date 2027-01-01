@@ -165,6 +165,7 @@
 <script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/kt-queue.js"></script>
+<script src="assets/kt-preview.js"></script>
 <script src="assets/site.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -266,7 +267,7 @@ if ("serviceWorker" in navigator) {
     shelfHost.innerHTML = window.KT_SHORTS_SHELF(chanShorts);
   }
   if (window.KT_STATS) window.KT_STATS.annotateChannelCards(ch, vids);
-  if (window.KT_STATS && window.KT_STATS.annotateShorts && shelfHost) window.KT_STATS.annotateShorts(shelfHost);
+  if (window.KT_STATS && window.KT_STATS.annotateCardMeta && shelfHost) window.KT_STATS.annotateCardMeta(shelfHost);
 })();
 </script>
 </body>

@@ -120,6 +120,7 @@
     </div>
     <p class="embed-note" data-embed-note hidden>AI-generated video, disclosed as such on AI Premieres — <a data-embed-link href="watch.html">watch it on AI Premieres</a>.</p>
     <h1 data-vtitle>Video</h1>
+    <p class="watch-meta" data-watch-meta hidden><span data-view-count-plain>&ndash; views</span><span data-watch-sep hidden> &middot; </span><time data-watch-date></time></p>
     <div class="watch-actions">
       <a class="chan-chip" data-chan-chip href="channels.html"><img data-chan-avatar alt="" width="40" height="40"><span><strong data-chan-name>Channel</strong><small data-chan-subs></small></span></a>
       <button class="btn small gold" type="button" data-subscribe>Subscribe</button>
@@ -243,6 +244,7 @@
 <script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/kt-queue.js"></script>
+<script src="assets/kt-preview.js"></script>
 <script src="assets/site.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -341,6 +343,10 @@ if ("serviceWorker" in navigator) {
     var railEl = document.querySelector("[data-upnext]");
     if (railEl && q && q.upcoming.length) {
       railEl.innerHTML = q.upcoming.map(window.KT_QUEUE.railItem).join("");
+      /* Card meta lines in the rail (card-meta pass, Jan 1,
+         2027): paint the real counts + relative dates into the
+         rows just rendered — one batched catalog read. */
+      if (window.KT_STATS && window.KT_STATS.annotateCardMeta) window.KT_STATS.annotateCardMeta(railEl);
     }
   });
   var thumbUrl = v.thumbAbs || "assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg");
@@ -446,6 +452,31 @@ if ("serviceWorker" in navigator) {
   if (ch.verified) nameEl.insertAdjacentHTML("beforeend", ' <span class="verified-badge" title="Verified channel" aria-label="Verified channel">&#10003;</span>');
   document.querySelector("[data-chan-subs]").textContent = ch.subs;
   document.querySelector("[data-vmeta]").textContent = v.age + " · " + v.duration + " · " + window.KT_DATA.CATNAME[v.category] + " · AI-generated";
+  /* Card meta line under the title (card-meta pass, Jan 1,
+     2027): the same "N views • <uploaded>" line the cards
+     carry. The views span is painted by wireWatch
+     ([data-view-count-plain], from the live catalog, updated
+     again when this viewer's own play is counted); the date
+     is this video's own record date — the seed library's
+     production/mirror date, or the catalog row's creation
+     date for a member upload — relative via the shared
+     formatter, absolute on the title attribute. A listing
+     with neither a catalog row nor a date on record (the
+     samples) keeps the line hidden: nothing is invented. */
+  var wmEl = document.querySelector("[data-watch-meta]");
+  if (wmEl && (v.db_id || v.uploaded)) {
+    wmEl.hidden = false;
+    var wvEl = wmEl.querySelector("[data-view-count-plain]");
+    var wdEl = wmEl.querySelector("[data-watch-date]");
+    var wSep = wmEl.querySelector("[data-watch-sep]");
+    if (!v.db_id && wvEl) wvEl.hidden = true;
+    if (v.uploaded && wdEl) {
+      wdEl.setAttribute("datetime", v.uploaded);
+      wdEl.title = (window.KT_STATS && window.KT_STATS.absDate) ? window.KT_STATS.absDate(v.uploaded) : v.uploaded;
+      wdEl.textContent = (window.KT_STATS && window.KT_STATS.relTime) ? window.KT_STATS.relTime(v.uploaded) : wdEl.title;
+    } else if (wdEl) { wdEl.hidden = true; }
+    if (wSep) wSep.hidden = !(v.db_id && v.uploaded);
+  }
   document.querySelector("[data-vdesc]").textContent = v.blurb;
   /* Real analytics (analytics pass, Jan 1, 2027): the view count
      and the Bravo/Splat reactions on this page are the

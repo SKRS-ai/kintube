@@ -503,6 +503,35 @@ window.KT_DATA.VIDEOS.forEach(function (v) { window.KT_DATA.BY_ID[v.id] = v; });
 window.KT_DATA.CHANNELS.forEach(function (c) { window.KT_DATA.CHAN[c.id] = c; });
 
 window.KT_ESC = function (s) { return String(s).replace(/[&<>"']/g, function (m) { return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]; }); };
+window.KT_ABS_DATE = function (iso) {
+  /* "2026-12-31" (or an ISO timestamp) -> "Dec 31, 2026" — the
+     JS twin of build.py's abs_date_py; keep the two in step. */
+  if (!iso) return "";
+  var d = String(iso).slice(0, 10).split("-");
+  if (d.length !== 3) return "";
+  var months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  var m = parseInt(d[1], 10), day = parseInt(d[2], 10);
+  if (!(m >= 1 && m <= 12) || !(day >= 1 && day <= 31)) return "";
+  return months[m - 1] + " " + day + ", " + d[0];
+};
+/* The card meta line (Neo's order, Jan 1, 2027) — the JS mirror
+   of build.py's card_meta_html: "N views • <uploaded>" directly
+   under the title. Views paint at view time from the live
+   catalog via kt-stats (the span ships with the neutral dash;
+   a true zero paints as "0 views"); the date is the record's
+   own — the seed `uploaded` field (single-sourced from
+   UPLOAD_DATES) or a catalog record's created_at — relative at
+   view time via the shared formatter, absolute in the title
+   attribute. A listing with no catalog row and no date on
+   record (the samples) renders NO meta line at all. */
+window.KT_CARD_META = function (v, tag) {
+  if (!v || (!v.db_id && !v.uploaded)) return "";
+  var parts = [];
+  if (v.db_id) parts.push('<span class="cm-views" data-card-views="' + v.db_id + '">&ndash; views</span>');
+  if (v.uploaded) parts.push('<time class="cm-date" datetime="' + v.uploaded + '" title="' + window.KT_ABS_DATE(v.uploaded) + '" data-rel-date="' + v.uploaded + '">' + window.KT_ABS_DATE(v.uploaded) + "</time>");
+  var t = tag || "p";
+  return "<" + t + ' class="card-meta">' + parts.join(" &middot; ") + "</" + t + ">";
+};
 window.KT_CARD = function (v) {
   var ch = window.KT_DATA.CHAN[v.channel];
   var badge = v.founding ? '<span class="badge founding">Founding upload</span>' : '<span class="badge sample">Sample</span>';
@@ -511,13 +540,14 @@ window.KT_CARD = function (v) {
   return '<article class="vcard"><a class="thumb" href="watch.html?v=' + v.id + '"><img src="assets/thumbs/' + v.id + (v.founding ? '.jpg' : '.svg') + '" alt="' + window.KT_ESC(v.title) + '" loading="lazy"><span class="dur">' + v.duration + '</span>' + badge + '</a>' + saveBtn + shareBtn +
     '<div class="vmeta"><a href="channel.html?ch=' + ch.id + '"><img class="avatar" src="assets/avatars/' + ch.id + '.svg" alt="" width="36" height="36"></a>' +
     '<div><h3><a href="watch.html?v=' + v.id + '">' + window.KT_ESC(v.title) + '</a></h3>' +
+    window.KT_CARD_META(v) +
     '<p class="chan"><a href="channel.html?ch=' + ch.id + '">' + window.KT_ESC(ch.name) + '</a></p>' +
     '<p class="sub-meta">' + v.age + ' · AI-generated · ' + window.KT_DATA.CATNAME[v.category] + '</p></div></div></article>';
 };
 window.KT_RAIL = function (v) {
   var ch = window.KT_DATA.CHAN[v.channel];
   return '<a class="rail-item" href="watch.html?v=' + v.id + '"><span class="rail-thumb"><img src="assets/thumbs/' + v.id + (v.founding ? '.jpg' : '.svg') + '" alt="" loading="lazy"><span class="dur">' + v.duration + '</span></span>' +
-    '<span class="rail-meta"><strong>' + window.KT_ESC(v.title) + '</strong><small>' + window.KT_ESC(ch.name) + ' · AI-generated</small></span></a>';
+    '<span class="rail-meta"><strong>' + window.KT_ESC(v.title) + '</strong>' + window.KT_CARD_META(v, "small") + '<small>' + window.KT_ESC(ch.name) + ' · AI-generated</small></span></a>';
 };
 window.KT_CHIPS = function (active) {
   var out = '<div class="chips" role="navigation" aria-label="Categories"><a class="chip' + (active === "all" ? " on" : "") + '" href="index.html">All</a>';
@@ -540,10 +570,11 @@ window.KT_IS_SHORT = function (v) { return window.KT_DUR_SECONDS(v) <= 60; };
 window.KT_SHORTS = function (list) { return (list || window.KT_DATA.VIDEOS).filter(window.KT_IS_SHORT); };
 window.KT_SHORT_CARD = function (v) {
   var ch = window.KT_DATA.CHAN[v.channel];
-  return '<a class="short-card" href="watch.html?v=' + v.id + '">' +
+  var meta = window.KT_CARD_META(v, "small");
+  return '<a class="short-card' + (meta ? " has-meta" : "") + '" href="watch.html?v=' + v.id + '">' +
     '<img src="assets/thumbs/' + v.id + (v.founding ? '.jpg' : '.svg') + '" alt="' + window.KT_ESC(v.title) + '" loading="lazy">' +
-    '<span class="dur">' + v.duration + '</span><strong>' + window.KT_ESC(v.title) + '</strong>' +
-    '<small>' + window.KT_ESC(ch.name) + '<span class="card-views" data-views-for="' + v.id + '"></span></small></a>';
+    '<span class="dur">' + v.duration + '</span><strong>' + window.KT_ESC(v.title) + '</strong>' + meta +
+    '<small>' + window.KT_ESC(ch.name) + '</small></a>';
 };
 /* The shelf body (heading + horizontal row) for JS-driven pages.
    Empty in, empty out — callers render nothing for a channel
