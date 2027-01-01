@@ -1,16 +1,16 @@
 /* AI Premieres — tube-native dark theme. Pure black ground (Neo's
-   directive, Jan 1, 2027), premiere red-to-magenta signal (the
-   Jan 1, 2027 rebrand — red carpet meets neon AI), white text.
-   The gradient (--grad) paints key accents: buttons, badges, the
-   player button, step numbers, the active chip, the logo. A single
-   solid primary (--accent) carries text accents — links, headings,
-   the tagline — where gradient text would hurt legibility. One
-   stylesheet for the whole property. */
+   directive, Jan 1, 2027), solid crimson signal sampled from the
+   Concept 3 monogram tile Neo picked (Jan 1, 2027): primary
+   #E01030 deepening to #7A0C1E. The gradient (--grad) paints key
+   accents: buttons, badges, the player button, step numbers, the
+   active chip. A single solid primary (--accent, a legibility tint
+   of the same crimson) carries text accents — links, headings,
+   the tagline. One stylesheet for the whole property. */
 :root{
   --bg:#000000; --bg2:#0a0a0c; --panel:#101012; --panel2:#17171a;
   --line:rgba(255,255,255,.14); --text:#f5f3f0; --muted:#a3a3ab;
-  --red:#ff2038; --magenta:#f72585; --accent:#ff2e63; --accent-soft:#ff6b93;
-  --grad:linear-gradient(92deg,#ff2038 0%,#f72585 100%);
+  --red:#e01030; --deep:#7a0c1e; --accent:#ff3b47; --accent-soft:#ff8a94;
+  --grad:linear-gradient(92deg,#e01030 0%,#7a0c1e 100%);
   --accent-ink:#ffffff;
   --radius:12px; --wrap:1280px;
 }
@@ -111,7 +111,7 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
 .step .n{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--grad);
   color:var(--accent-ink);align-items:center;justify-content:center;margin-bottom:10px}
-.rule-band{background:var(--panel);border:1px solid rgba(247,37,133,.35);border-radius:14px;padding:26px;margin:14px 0 30px}
+.rule-band{background:var(--panel);border:1px solid rgba(224,16,48,.35);border-radius:14px;padding:26px;margin:14px 0 30px}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:20px}
 .cat-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;color:var(--text)}
 .cat-card:hover{text-decoration:none;border-color:var(--accent)}
@@ -183,13 +183,13 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .form-card input[type="file"]{color:var(--muted)}
 .form-note{color:var(--muted);font-size:.88rem;margin-top:16px}
 .form-msg{margin-top:14px;font-size:.93rem;min-height:1.2em}
-.form-msg.ok{color:#8fe3a8}.form-msg.err{color:#ff9d9d}
-.disclosure-box{border:1px solid rgba(247,37,133,.45);border-radius:var(--radius);margin-top:22px;padding:6px 18px 18px}
+.form-msg.ok{color:#8fe3a8}.form-msg.err{color:#ff9494}
+.disclosure-box{border:1px solid rgba(224,16,48,.45);border-radius:var(--radius);margin-top:22px;padding:6px 18px 18px}
 .disclosure-box legend{color:var(--accent);font-weight:700;padding:0 8px}
 .thumb-box,.vis-box{border:1px solid var(--line);border-radius:var(--radius);margin-top:22px;padding:6px 18px 18px}
 .thumb-box legend,.vis-box legend{color:var(--text);font-weight:700;padding:0 8px}
 .dropzone{border:2px dashed rgba(255,32,56,.5);border-radius:var(--radius);padding:22px;text-align:center;background:#050505}
-.dropzone.over{border-color:var(--magenta);background:#140309}
+.dropzone.over{border-color:var(--deep);background:#160509}
 .dz-title{font-weight:700;font-size:1.05rem;margin:0 0 4px}
 .dz-sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
 .file-meta{color:var(--muted);font-size:.88rem;margin:10px 0 0}
