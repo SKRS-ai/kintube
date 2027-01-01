@@ -49,6 +49,13 @@
       <a href="channels.html">Channels</a>
       <a href="creators.html">Creators</a>
       <a href="about.html">About</a>
+      <span class="bell-wrap">
+        <button class="icon-btn" type="button" data-bell aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="bell-dot" data-bell-dot hidden></span>
+        </button>
+        <span class="bell-panel" data-bell-panel role="menu" hidden></span>
+      </span>
       <a href="upload.html" class="btn small gold">Upload</a>
       <a href="godmode.html" class="btn small light" data-dashboard-link hidden style="display:none">Dashboard</a>
       <a href="login.html" class="btn small light" data-account-btn>Sign in</a>
@@ -64,10 +71,14 @@
   <div data-gate hidden>
     <div class="grid c3">
       <div class="card"><h3>History</h3><p>What you&rsquo;ve watched, in order. Your history fills in as playback opens with the video pipeline.</p></div>
-      <div class="card"><h3>Liked videos</h3><p>The videos you&rsquo;ve thumbed up live here — a shelf of the AI work you want to find again.</p></div>
+      <div class="card"><h3>Liked videos</h3><p>The videos you&rsquo;ve given their Bravo live here — a shelf of the AI work you want to find again.</p></div>
       <div class="card"><h3>Your uploads</h3><p>Everything you&rsquo;ve published to the tube, with its disclosure on the record.</p><p><a href="studio.html">Open the Studio</a></p></div>
     </div>
-    <p class="form-note">Launch state: the library&rsquo;s shelves are defined now and fill as the platform&rsquo;s video pipeline (storage + video tables) lands — the documented follow-on in the build notes.</p>
+    <h2 style="margin-top:30px">Saved videos</h2>
+    <p class="section-sub" data-saved-note>Your saved shelf.</p>
+    <div class="vgrid" data-saved-grid></div>
+    <p class="empty-note" data-saved-empty hidden>Nothing saved yet — tap <strong>Save</strong> on any video, here or on its card, and it will wait for you on this shelf.</p>
+    <p class="form-note">Launch state: the library&rsquo;s other shelves are defined now and fill as the platform&rsquo;s video pipeline (storage + video tables) lands — the documented follow-on in the build notes. The Saved shelf above is live today.</p>
   </div>
 </section>
 
@@ -138,6 +149,8 @@
 <script src="assets/kt-stats.js"></script>
 <script src="assets/kt-ads.js"></script>
 <script src="assets/kt-player.js"></script>
+<script src="assets/kt-social.js"></script>
+<script src="assets/kt-ask.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -165,6 +178,15 @@ if ("serviceWorker" in navigator) {
     });
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+})();
+</script>
+
+<script>
+(function () {
+  var grid = document.querySelector("[data-saved-grid]");
+  var empty = document.querySelector("[data-saved-empty]");
+  var note = document.querySelector("[data-saved-note]");
+  if (window.KT_SOCIAL && grid) window.KT_SOCIAL.renderSaved(grid, empty, note);
 })();
 </script>
 </body>

@@ -48,6 +48,13 @@
       <a href="channels.html">Channels</a>
       <a href="creators.html">Creators</a>
       <a href="about.html">About</a>
+      <span class="bell-wrap">
+        <button class="icon-btn" type="button" data-bell aria-haspopup="true" aria-expanded="false" aria-label="Notifications">
+          <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg>
+          <span class="bell-dot" data-bell-dot hidden></span>
+        </button>
+        <span class="bell-panel" data-bell-panel role="menu" hidden></span>
+      </span>
       <a href="upload.html" class="btn small gold">Upload</a>
       <a href="godmode.html" class="btn small light" data-dashboard-link hidden style="display:none">Dashboard</a>
       <a href="login.html" class="btn small light" data-account-btn>Sign in</a>
@@ -56,7 +63,7 @@
 </header>
 <main id="main">
 
-<section class="wrap watch-wrap">
+<section class="wrap watch-wrap" data-watch-root>
   <div class="watch-main">
     <div class="player" data-player>
       <div class="ad-layer" data-ad-layer hidden>
@@ -93,6 +100,10 @@
             <button class="pc-btn pc-text-btn" type="button" data-cc-btn aria-haspopup="true" aria-expanded="false">CC</button>
             <span class="pc-menu" data-cc-menu role="menu" hidden></span>
           </span>
+          <button class="pc-btn pc-text-btn" type="button" data-autoplay-btn aria-pressed="true" title="Autoplay — roll the top suggestion when this video ends">Autoplay</button>
+          <button class="pc-btn" type="button" data-theater-btn aria-pressed="false" aria-label="Theater mode" title="Theater mode">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>
+          </button>
           <button class="pc-btn" type="button" data-fs aria-label="Full screen">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
           </button>
@@ -105,9 +116,11 @@
       <a class="chan-chip" data-chan-chip href="channels.html"><img data-chan-avatar alt="" width="40" height="40"><span><strong data-chan-name>Channel</strong><small data-chan-subs></small></span></a>
       <button class="btn small gold" type="button" data-subscribe>Subscribe</button>
       <span class="action-group">
-        <button class="pill reaction" type="button" data-like aria-pressed="false" aria-label="Honors" title="Honors — give this premiere its honors"><img class="reaction-icon" src="assets/reaction-honors.svg" alt="" width="22" height="22"><span>Honors</span> <span data-like-count>–</span></button>
-        <button class="pill reaction" type="button" data-dislike aria-pressed="false" aria-label="Walkout" title="Walkout — this one loses you"><img class="reaction-icon" src="assets/reaction-walkout.svg" alt="" width="22" height="22"><span>Walkout</span> <span data-dislike-count>–</span></button>
+        <button class="pill reaction" type="button" data-like aria-pressed="false" aria-label="Bravo" title="Bravo — applaud this premiere"><img class="reaction-icon" src="assets/reaction-bravo.svg" alt="" width="22" height="22"><span>Bravo</span> <span data-like-count>–</span></button>
+        <button class="pill reaction" type="button" data-dislike aria-pressed="false" aria-label="Splat" title="Splat — the tomato verdict"><img class="reaction-icon" src="assets/reaction-splat.svg" alt="" width="22" height="22"><span>Splat</span> <span data-dislike-count>–</span></button>
         <button class="pill" type="button" data-share>Share</button>
+        <button class="pill" type="button" data-bookmark aria-pressed="false"><span data-bookmark-label>Save</span></button>
+        <button class="pill" type="button" data-ask-btn aria-expanded="false" aria-haspopup="true">Ask AI</button>
       </span>
     </div>
     <div class="desc-box">
@@ -116,6 +129,22 @@
       <p class="src-note" data-src-note hidden></p>
       <p class="ai-disclosure"><strong>AI disclosure (mandatory on AI Premieres):</strong> this video was generated with AI tools, as declared by its channel at upload. AI Premieres is an AI-only tube — the disclosure travels with every video, on every page, in every embed.</p>
     </div>
+    <section class="ask-panel" data-ask-panel hidden>
+      <h2>Ask about this video</h2>
+      <p class="ask-note">Answers come from this video&rsquo;s own materials — its description, its captions and its channel record — and quote them. If the materials don&rsquo;t cover a question, the panel says so; nothing is invented.</p>
+      <div class="ask-chips" data-ask-chips>
+        <button class="chip" type="button" data-ask-q="What is this video about?">What is this video about?</button>
+        <button class="chip" type="button" data-ask-q="Who is in it?">Who is in it?</button>
+        <button class="chip" type="button" data-ask-q="What happens in it?">What happens in it?</button>
+        <button class="chip" type="button" data-ask-q="How long is it?">How long is it?</button>
+        <button class="chip" type="button" data-ask-q="Who made it?">Who made it?</button>
+      </div>
+      <form class="ask-form" data-ask-form>
+        <input type="text" data-ask-input placeholder="Ask about this video…" aria-label="Ask about this video">
+        <button class="btn small gold" type="submit">Ask</button>
+      </form>
+      <div data-ask-log></div>
+    </section>
     <section class="comments">
       <h2>Comments</h2>
       <form class="comment-form" data-comment-form>
@@ -199,6 +228,8 @@
 <script src="assets/kt-stats.js"></script>
 <script src="assets/kt-ads.js"></script>
 <script src="assets/kt-player.js"></script>
+<script src="assets/kt-social.js"></script>
+<script src="assets/kt-ask.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -215,6 +246,15 @@ if ("serviceWorker" in navigator) {
   var v = window.KT_DATA.BY_ID[id] || window.KT_DATA.VIDEOS[0];
   var ch = window.KT_DATA.CHAN[v.channel];
   document.title = v.title + " — AI Premieres";
+  /* Up-next suggestions (watch-experience pass, Jan 1, 2027):
+     this channel's other videos first, then the wider library,
+     the current video always excluded. The rail below renders
+     this list; its first PLAYABLE entry is also the autoplay
+     target the player rolls when this feature ends. */
+  var next = window.KT_DATA.VIDEOS.filter(function (x) { return x.id !== v.id && x.channel === v.channel; })
+    .concat(window.KT_DATA.VIDEOS.filter(function (x) { return x.id !== v.id && x.channel !== v.channel; }))
+    .slice(0, 8);
+  var autoNext = next.filter(function (x) { return !!x.src; })[0] || null;
   var thumbUrl = "assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg");
   document.querySelector("[data-poster]").src = thumbUrl;
   document.querySelector("[data-poster]").alt = v.title;
@@ -266,7 +306,9 @@ if ("serviceWorker" in navigator) {
       var bar = document.querySelector("[data-controls]");
       if (bar && window.KT_PLAYER) {
         bar.hidden = false;
-        window.KT_PLAYER.attach(vid, bar, document.querySelector("[data-player]"));
+        window.KT_PLAYER.attach(vid, bar, document.querySelector("[data-player]"), {
+          nextUrl: autoNext ? "watch.html?v=" + autoNext.id : null
+        });
       }
     };
     if (window.KT_ADS) {
@@ -296,16 +338,32 @@ if ("serviceWorker" in navigator) {
   document.querySelector("[data-vmeta]").textContent = v.age + " · " + v.duration + " · " + window.KT_DATA.CATNAME[v.category] + " · AI-generated";
   document.querySelector("[data-vdesc]").textContent = v.blurb;
   /* Real analytics (analytics pass, Jan 1, 2027): the view count
-     and the Honors/Walkout reactions on this page are the
+     and the Bravo/Splat reactions on this page are the
      platform's numbers, read and written by assets/kt-stats.js
      against the founding catalog rows draft migration 0020 seeds.
      The old local like toggle — a number the page invented for
      itself — is gone: no count renders here unless the platform
      answered with it. */
   if (window.KT_STATS) window.KT_STATS.wireWatch(v, vid);
-  document.querySelector("[data-subscribe]").addEventListener("click", function () {
-    this.textContent = this.textContent === "Subscribe" ? "Subscribed" : "Subscribe";
-  });
+  /* Social layer (watch-experience pass, Jan 1, 2027): Subscribe
+     writes the viewer's real kt_subscriptions row (the write the
+     notifications bell reads); Save keeps the viewer's bookmark;
+     Ask AI answers from this video's own materials. All three
+     live in assets/kt-social.js / assets/kt-ask.js. */
+  if (window.KT_SOCIAL) {
+    window.KT_SOCIAL.wireSubscribe(document.querySelector("[data-subscribe]"), ch);
+    window.KT_SOCIAL.wireBookmark(document.querySelector("[data-bookmark]"), v);
+  }
+  if (window.KT_ASK) {
+    window.KT_ASK.wirePanel({
+      toggle: document.querySelector("[data-ask-btn]"),
+      panel: document.querySelector("[data-ask-panel]"),
+      chips: document.querySelector("[data-ask-chips]"),
+      form: document.querySelector("[data-ask-form]"),
+      input: document.querySelector("[data-ask-input]"),
+      log: document.querySelector("[data-ask-log]")
+    }, v, ch);
+  }
   document.querySelector("[data-share]").addEventListener("click", function () {
     var t = document.querySelector("[data-comment-note]");
     if (navigator.clipboard) navigator.clipboard.writeText(location.href);
@@ -322,7 +380,6 @@ if ("serviceWorker" in navigator) {
     ev.preventDefault();
     document.querySelector("[data-comment-note]").textContent = "Comments open with the video pipeline — your account is ready when it does.";
   });
-  var next = window.KT_DATA.VIDEOS.filter(function (x) { return x.id !== v.id; }).slice(0, 8);
   document.querySelector("[data-upnext]").innerHTML = next.map(window.KT_RAIL).join("");
 })();
 </script>

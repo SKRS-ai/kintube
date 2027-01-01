@@ -1,5 +1,5 @@
 /* =====================================================================
-   AI PREMIERES — real analytics (views + Honors/Walkout reactions)
+   AI PREMIERES — real analytics (views + Bravo/Splat reactions)
    ---------------------------------------------------------------------
    Loaded after assets/kt-admin.js on every page (the SCRIPTS block
    in build.py). This is the ONLY reader/writer of the tube's public
@@ -13,9 +13,10 @@
        guard, the same session persistence the player pass uses for
        playbackRate). Page loads never count; the pre-roll element
        is a different element and never counts.
-     * REACTION COUNTS (Honors = 'like', Walkout = 'dislike' in the
-       platform's kind vocabulary — Concept D, Neo's pick, Jan 1,
-       2027: laurel honors + exit-door walkout, never thumbs) are
+     * REACTION COUNTS (Bravo = 'like', Splat = 'dislike' in the
+       platform's kind vocabulary — Concept B, Neo's corrected
+       pick, Jan 1, 2027: clapping hands + the tomato splat, the
+       old show-business verdicts, never thumbs) are
        counted LIVE from public.kt_reactions by the
        kt_reaction_counts RPC (0020) — RLS lets a member read only
        their own reaction rows, so the aggregate count is a
@@ -149,7 +150,7 @@
 
   /* v = the seed video record; vid = the feature <video> element.
      Paints the true view count into [data-view-count], the true
-     Honors/Walkout counts into the pills, counts the play, and
+     Bravo/Splat counts into the pills, counts the play, and
      runs the reaction buttons. Videos without a platform row
      (samples) get disabled buttons and no numbers — nothing about
      them is counted or displayed. */

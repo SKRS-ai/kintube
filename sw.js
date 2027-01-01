@@ -2,7 +2,7 @@
    Static assets: cache-first. Pages: network-first, falling back to
    the cache and then to the offline shell. Repeat visits load like
    an app; video streams and API calls are never intercepted. */
-var CACHE = "aipremieres-v4-20270101";
+var CACHE = "aipremieres-v5-20270101";
 var SHELL = [
   "./",
   "index.html",
@@ -13,10 +13,12 @@ var SHELL = [
   "assets/kt-auth.js",
   "assets/kt-admin.js",
   "assets/kt-stats.js",
-  "assets/reaction-honors.svg",
-  "assets/reaction-walkout.svg",
+  "assets/reaction-bravo.svg",
+  "assets/reaction-splat.svg",
   "assets/kt-ads.js",
   "assets/kt-player.js",
+  "assets/kt-social.js",
+  "assets/kt-ask.js",
   "assets/kt-data.js",
   "assets/logo-full.svg",
   "assets/logo-mark.svg",

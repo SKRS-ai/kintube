@@ -386,14 +386,84 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 @media (max-width:760px){ .pc-volume{display:none} .pc-time{font-size:.78rem} }
 
 /* ------------------------------------------------------------------
-   Real analytics (analytics pass, Jan 1, 2027): the Honors / Walkout
-   reaction pills — Concept D, Neo's pick (Jan 1, 2027): a laurel
-   wreath for Honors, an exit door for Walkout, never thumbs — and
-   the true-count furniture. Counts render only from platform
-   answers (assets/kt-stats.js); a count the platform has not
-   answered for keeps the neutral dash the markup ships with. */
+   Real analytics (analytics pass, Jan 1, 2027): the Bravo / Splat
+   reaction pills — Concept B (Neo's corrected pick, Jan 1, 2027;
+   first picked as Concept D, then corrected by the owner to B):
+   clapping hands for Bravo, the tomato splat for Splat, never
+   thumbs — and the true-count furniture. Counts render only from
+   platform answers (assets/kt-stats.js); a count the platform has
+   not answered for keeps the neutral dash the markup ships with. */
 .pill.reaction{display:inline-flex;align-items:center;gap:7px}
 .pill.reaction .reaction-icon{width:22px;height:22px;display:block}
 .pill.on{border-color:var(--red);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px var(--red)}
 .pill[disabled]{opacity:.55;cursor:default}
 .card-views{color:var(--muted)}
+
+/* ------------------------------------------------------------------
+   Watch-experience pass (Jan 1, 2027): autoplay + theater in the
+   player bar, caption settings through ::cue variables, the
+   notifications bell, card/watch bookmarks, and the Ask AI panel.
+   ------------------------------------------------------------------ */
+
+/* Caption look: the CC menu's settings write these variables on
+   the feature element (assets/kt-player.js); the cue box reads
+   them. Defaults = Medium size, background on. */
+.player video::cue{font-size:var(--kt-cue-size,100%);background:var(--kt-cue-bg,rgba(0,0,0,.75));color:#fff}
+
+/* Player-bar toggle states (autoplay / theater ride .pc-btn). */
+.pc-btn.on{color:var(--accent)}
+.pc-text-btn.on{color:var(--accent)}
+.pc-menu-sep{border-top:1px solid var(--line);margin-top:5px;padding-top:9px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:.72rem}
+
+/* Theater mode: the watch grid gives the player the full row and
+   the up-next rail flows underneath as a grid. */
+.watch-wrap.theater{grid-template-columns:minmax(0,1fr)}
+.watch-wrap.theater .upnext{margin-top:6px}
+.watch-wrap.theater .upnext [data-upnext]{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 16px}
+.watch-wrap.theater .rail-item{flex-direction:column;gap:7px}
+.watch-wrap.theater .rail-thumb{width:100%}
+.watch-wrap.theater .rail-thumb img{width:100%}
+
+/* Notifications bell (header, every page). */
+.bell-wrap{position:relative;display:inline-flex}
+.icon-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:38px;height:38px;border-radius:50%;background:transparent;border:1px solid var(--line);
+  color:var(--text);cursor:pointer;padding:0}
+.icon-btn:hover{border-color:var(--accent);color:var(--accent-soft)}
+.bell-dot{position:absolute;top:6px;right:7px;width:9px;height:9px;border-radius:50%;
+  background:var(--red);border:2px solid #000}
+.bell-dot[hidden]{display:none}
+.bell-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(350px,88vw);
+  max-height:430px;overflow:auto;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;padding:8px;z-index:70;box-shadow:0 16px 40px rgba(0,0,0,.65);text-align:left}
+.bell-panel[hidden]{display:none}
+.bell-item{display:block;padding:9px 10px;border-radius:8px;color:var(--text)}
+a.bell-item:hover{background:var(--panel2);text-decoration:none}
+.bell-item strong{display:block;font-size:.92rem;line-height:1.35}
+.bell-item small{color:var(--muted);font-size:.8rem}
+.bell-note{color:var(--muted);font-size:.9rem;padding:8px 10px;margin:0}
+.bell-note a{color:var(--accent)}
+
+/* Bookmarks: the card save button rides the thumbnail corner;
+   the watch-page Save pill reuses .pill + .on. */
+.vcard{position:relative}
+.card-save{position:absolute;top:8px;right:8px;z-index:3;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(0,0,0,.72);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0}
+.card-save svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.card-save:hover{border-color:var(--accent)}
+.card-save.on{color:var(--accent-soft);border-color:var(--red)}
+.card-save.on svg{fill:var(--red);stroke:var(--red)}
+
+/* Ask AI panel. */
+.ask-panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin:14px 0}
+.ask-panel[hidden]{display:none}
+.ask-panel h2{font-size:1.15rem;margin:0 0 6px}
+.ask-note{color:var(--muted);font-size:.9rem;margin:0}
+.ask-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.ask-chips .chip{cursor:pointer;font-size:.88rem}
+.ask-form{display:flex;gap:10px;margin:10px 0}
+.ask-form input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:20px;padding:9px 16px;color:var(--text);font-size:.95rem}
+.ask-qa{border-top:1px solid var(--line);padding:10px 0 2px}
+.ask-qa .q{font-weight:700;margin:0}
+.ask-qa .a{color:#dcd8cb;margin:4px 0 8px;line-height:1.5}
