@@ -4,7 +4,7 @@
 <g transform="translate(30,30) scale(2.33333)"><rect x="0" y="0" width="300" height="300" rx="66" fill="url(#tile)"/><g transform="translate(16,16) scale(0.895)"><polygon points="42,238 100,62 158,238 126,238 100,152 74,238" fill="#FFFFFF"/>
 <path fill="#FFFFFF" fill-rule="evenodd" d="M182 62 L182 238 L212 238 L212 160 L246 160
 C286 160 306 138 306 111 C306 84 286 62 246 62 Z
-M212 88 L212 134 L240 134 L224 111 Z"/></g></g>
+M245 96 L245 126 L271 111 Z"/></g></g>
 <g transform="translate(880,730) scale(1,-1)">
 <path fill="#f5f3f0" fill-rule="evenodd" d="M356 700 L692 0 L540 0 L478 168 L234 168 L172 0 L20 0 Z M292 428 L292 232 L452 330 Z"/>
 <path fill="#f5f3f0" d="M810.9 0 H985.9 V700 H810.9 Z"/>
