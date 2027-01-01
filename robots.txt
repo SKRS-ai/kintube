@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /upload.html
+Disallow: /studio.html
+Disallow: /subscriptions.html
+Disallow: /library.html
+Disallow: /email-confirmed.html
+
+Sitemap: https://kintube.invalid/sitemap.xml
