@@ -170,7 +170,14 @@ if ("serviceWorker" in navigator) {
   document.querySelector("[data-chan-about]").textContent = ch.about;
   var vids = window.KT_DATA.VIDEOS.filter(function (v) { return v.channel === ch.id; });
   document.querySelector("[data-chan-grid]").innerHTML = vids.map(window.KT_CARD).join("");
-  if (!vids.length) document.querySelector("[data-chan-empty]").hidden = false;
+  /* Empty state: a channel may carry its own line (seed data) —
+     Neo's profile points visitors to the studio channels where
+     the films live (attribution restoration, Jan 1, 2027). */
+  if (!vids.length) {
+    var emptyEl = document.querySelector("[data-chan-empty]");
+    if (ch.empty_note) emptyEl.innerHTML = ch.empty_note;
+    emptyEl.hidden = false;
+  }
   /* Playlists (Lists) — every list the channel keeps, each video
      with its thumbnail, the profile rule (Neo, Jan 1, 2027). */
   var lists = (window.KT_DATA.PLAYLISTS || []).filter(function (p) { return p.channel === ch.id; });

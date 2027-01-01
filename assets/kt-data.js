@@ -40,7 +40,8 @@ window.KT_DATA = {
    "owner": true,
    "role": "owner",
    "verified": true,
-   "about": "AI filmmaker premiering original AI-generated work. The KinRealm Pictures teaser slate and the Cast AI Stars films screen here \u2014 every video AI-generated, disclosed as such, and carrying its thumbnail. New premieres as the slate grows."
+   "about": "AI filmmaker premiering original AI-generated work. The KinRealm Pictures teaser slate and the Cast AI Stars films screen on their studio channels \u2014 every video AI-generated, disclosed as such, and carrying its thumbnail. New premieres as the slate grows.",
+   "empty_note": "No uploads on this profile \u2014 the films live on the studio channels: <a href=\"channel.html?ch=kinrealm-pictures\">KinRealm Pictures</a> and <a href=\"channel.html?ch=cast-ai-stars\">Cast AI Stars</a>. The lists below gather them here."
   },
   {
    "id": "pixelforge-studio",
@@ -88,7 +89,7 @@ window.KT_DATA = {
   {
    "id": "deadhead-teaser",
    "title": "DEADHEAD \u2014 Official Teaser | Ledger of Visions Ch. 1",
-   "channel": "nehemiah-brown",
+   "channel": "kinrealm-pictures",
    "category": "trailers",
    "duration": "2:11",
    "age": "Founding upload",
@@ -100,7 +101,7 @@ window.KT_DATA = {
   {
    "id": "excellence-tax-teaser",
    "title": "THE EXCELLENCE TAX \u2014 Official Teaser | Ledger of Visions Ch. 2",
-   "channel": "nehemiah-brown",
+   "channel": "kinrealm-pictures",
    "category": "trailers",
    "duration": "1:41",
    "age": "Founding upload",
@@ -112,7 +113,7 @@ window.KT_DATA = {
   {
    "id": "lethal-ledger-teaser",
    "title": "LETHAL LEDGER \u2014 Official Teaser | Ledger of Visions Ch. 16",
-   "channel": "nehemiah-brown",
+   "channel": "kinrealm-pictures",
    "category": "trailers",
    "duration": "2:22",
    "age": "Founding upload",
@@ -124,7 +125,7 @@ window.KT_DATA = {
   {
    "id": "mothers-mercy-teaser",
    "title": "MOTHER'S MERCY \u2014 Official Teaser | Ledger of Visions Ch. 19",
-   "channel": "nehemiah-brown",
+   "channel": "kinrealm-pictures",
    "category": "trailers",
    "duration": "1:49",
    "age": "Founding upload",
@@ -136,7 +137,7 @@ window.KT_DATA = {
   {
    "id": "obsidian-teaser",
    "title": "OBSIDIAN: The Black Box \u2014 Official Teaser",
-   "channel": "nehemiah-brown",
+   "channel": "kinrealm-pictures",
    "category": "trailers",
    "duration": "1:49",
    "age": "Founding upload",
@@ -148,7 +149,7 @@ window.KT_DATA = {
   {
    "id": "cast-presenter",
    "title": "Cast AI Stars \u2014 The Presenter Explains the Registry",
-   "channel": "nehemiah-brown",
+   "channel": "cast-ai-stars",
    "category": "ai-characters",
    "duration": "3:32",
    "age": "Founding upload",
@@ -160,7 +161,7 @@ window.KT_DATA = {
   {
    "id": "cast-artist-interview",
    "title": "The Artist Interview \u2014 Why Creators Register Their Characters",
-   "channel": "nehemiah-brown",
+   "channel": "cast-ai-stars",
    "category": "ai-characters",
    "duration": "2:21",
    "age": "Founding upload",
@@ -295,7 +296,7 @@ window.KT_DATA = {
    "id": "kinrealm-teasers",
    "title": "KinRealm Teasers",
    "channel": "nehemiah-brown",
-   "note": "The Ledger of Visions teaser slate from KinRealm Pictures \u2014 premiered here, on the founder's own channel.",
+   "note": "The Ledger of Visions teaser slate \u2014 the films live on the KinRealm Pictures channel; this list gathers the slate in one place.",
    "videos": [
     "deadhead-teaser",
     "excellence-tax-teaser",
