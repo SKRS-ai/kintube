@@ -44,8 +44,8 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
    AI PREMIERES letterforms (logo-full.svg) replace the old mark +
    typed-text lockup in header and footer. */
 .brand-stack{display:flex;flex-direction:column;gap:3px;line-height:1}
-.brand-logo{height:33px;width:auto;display:block}
-.brand-logo.foot{height:30px}
+.brand-logo{height:47px;width:auto;display:block}
+.brand-logo.foot{height:43px}
 .brand-name{font-family:Georgia,serif;font-weight:700;font-size:1.45rem;color:var(--text)}
 .brand-name em{font-style:normal;color:var(--accent)}
 @supports ((-webkit-background-clip:text) or (background-clip:text)){
@@ -261,8 +261,8 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 /* 390px-class phones (audit, Jan 1, 2027): the wide logotype, the
    two-column footer and dense rails all get room to breathe. */
 @media (max-width:480px){
-  .brand-logo{height:26px}
-  .brand-logo.foot{height:24px}
+  .brand-logo{height:37px}
+  .brand-logo.foot{height:34px}
   .header-inner{padding:10px 12px;gap:10px}
   .footer-grid{grid-template-columns:1fr}
   .wrap{padding:0 14px}
