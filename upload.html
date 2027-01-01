@@ -4,18 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Upload — AI Premieres</title>
-<meta name="description" content="Upload an AI-generated video to AI Premieres: title, description, category, thumbnail and the mandatory AI disclosure — every video on AI Premieres is AI, declared at upload.">
+<meta name="description" content="Upload an AI-generated video to AI Premieres: the Studio step flow — file, details and SEO, checks, visibility — with the mandatory AI disclosure on the record.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="canonical" href="https://aipremieres.com/upload.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Premieres">
 <meta property="og:title" content="Upload — AI Premieres">
-<meta property="og:description" content="Upload an AI-generated video to AI Premieres: title, description, category, thumbnail and the mandatory AI disclosure — every video on AI Premieres is AI, declared at upload.">
+<meta property="og:description" content="Upload an AI-generated video to AI Premieres: the Studio step flow — file, details and SEO, checks, visibility — with the mandatory AI disclosure on the record.">
 <meta property="og:url" content="https://aipremieres.com/upload.html">
 <meta property="og:image" content="https://aipremieres.com/assets/logo-full.svg">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Upload — AI Premieres">
-<meta name="twitter:description" content="Upload an AI-generated video to AI Premieres: title, description, category, thumbnail and the mandatory AI disclosure — every video on AI Premieres is AI, declared at upload.">
+<meta name="twitter:description" content="Upload an AI-generated video to AI Premieres: the Studio step flow — file, details and SEO, checks, visibility — with the mandatory AI disclosure on the record.">
 <meta name="twitter:image" content="https://aipremieres.com/assets/logo-full.svg">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -57,57 +57,95 @@
 <main id="main">
 
 <section class="wrap section-tight narrow-wrap">
-  <p class="eyebrow">Upload</p>
+  <p class="eyebrow">Creator Studio — Upload</p>
   <h1>Upload a video</h1>
   <p data-gate-wait>Checking your account…</p>
   <div data-gate hidden>
     <div class="verify-box" data-verify-box hidden>
       <p><strong>Email verification required.</strong> Your account is signed in but not yet verified — and on AI Premieres, only verified accounts upload. Open the confirmation email we sent when you joined, follow its link, then reload this page: the verified checkmark lands on your channel and this form opens. No confirmation email? Check spam, or write the desk from the <a href="contact.html">Contact page</a>.</p>
     </div>
-    <p class="lede">Signed in as <strong data-member-email></strong>. One rule before anything else: if it wasn&rsquo;t generated with AI, it doesn&rsquo;t go up. The disclosure below is mandatory — it is the platform&rsquo;s founding rule, and it travels with your video everywhere.</p>
+    <p class="lede">Signed in as <strong data-member-email></strong>. The Studio flow, in four steps — the same steps the big tubes walk you through. One rule before anything else: if it wasn&rsquo;t generated with AI, it doesn&rsquo;t go up.</p>
+    <ol class="wiz-steps" data-wiz-steps>
+      <li class="on" data-wiz-tab="1"><b>1</b> File</li>
+      <li data-wiz-tab="2"><b>2</b> Details</li>
+      <li data-wiz-tab="3"><b>3</b> Checks</li>
+      <li data-wiz-tab="4"><b>4</b> Visibility &amp; publish</li>
+    </ol>
     <form id="kt-upload" class="form-card" novalidate>
-      <label for="up-file">Video file</label>
-      <div class="dropzone" id="up-drop">
-        <p class="dz-title">Drag your video here, or choose the file</p>
-        <p class="dz-sub">MP4, WebM or MOV. Your file is read on this device to build your thumbnail choices — nothing leaves the browser at this step.</p>
-        <input type="file" id="up-file" accept="video/*">
-        <p class="file-meta" id="up-file-meta" hidden></p>
+      <div data-wiz-panel="1">
+        <label for="up-file">Video file</label>
+        <div class="dropzone" id="up-drop">
+          <p class="dz-title">Drag your video here, or choose the file</p>
+          <p class="dz-sub">MP4, WebM or MOV. Your file is read on this device to build your thumbnail choices — nothing leaves the browser at this step.</p>
+          <input type="file" id="up-file" accept="video/*">
+          <p class="file-meta" id="up-file-meta" hidden></p>
+        </div>
+        <p class="wiz-nav"><span></span><button class="btn gold" type="button" data-wiz-next="2">Continue to details</button></p>
       </div>
-      <label for="up-title">Title</label>
-      <input type="text" id="up-title" maxlength="120" required>
-      <label for="up-desc">Description</label>
-      <textarea id="up-desc" rows="4" placeholder="Tell viewers about the video — and how it was made. The making-of is a feature here, not a footnote."></textarea>
-      <label for="up-cat">Category</label>
-      <select id="up-cat"><option value="animation">Animation</option><option value="live-action-ai">Live-Action AI</option><option value="music-videos">Music Videos</option><option value="shorts">Shorts</option><option value="comedy">Comedy</option><option value="drama">Drama</option><option value="sci-fi">Sci-Fi</option><option value="documentary">Documentary</option><option value="ai-characters">AI Characters</option><option value="trailers">Trailers</option><option value="tutorials">Tutorials</option><option value="experimental">Experimental</option></select>
-      <label for="up-tags">Tags (comma-separated, up to 12)</label>
-      <input type="text" id="up-tags" placeholder="e.g. ai short, cyberpunk, character study">
-      <fieldset class="thumb-box">
-        <legend>Thumbnail — required</legend>
-        <p class="form-note" style="margin-top:4px">Every video on AI Premieres carries a thumbnail — no exceptions, anywhere on the site. Upload your own, or pick one of the three frames this page pulls from your video — the YouTube way. A video cannot be published without a thumbnail, so choose one before you upload.</p>
-        <label for="up-thumb">Custom thumbnail (PNG or JPG, 1280&times;720 recommended)</label>
-        <input type="file" id="up-thumb" accept="image/png,image/jpeg">
-        <img class="thumb-preview" id="up-thumb-preview" alt="Custom thumbnail preview" hidden>
-        <p class="form-note" id="up-frame-note" hidden>Frames from your video — click one to use it:</p>
-        <div class="frame-choices" id="up-frames"></div>
-        <p class="file-meta" id="up-thumb-choice" hidden></p>
-      </fieldset>
-      <fieldset class="vis-box">
-        <legend>Visibility</legend>
-        <label class="check"><input type="radio" name="up-vis" value="public" checked> <span><strong>Public</strong> — everyone can watch it; it lists in categories, search and your channel.</span></label>
-        <label class="check"><input type="radio" name="up-vis" value="unlisted"> <span><strong>Unlisted</strong> — anyone with the link can watch; it does not list anywhere.</span></label>
-        <label class="check"><input type="radio" name="up-vis" value="private"> <span><strong>Private</strong> — only you can watch it.</span></label>
-      </fieldset>
-      <fieldset class="disclosure-box">
-        <legend>AI disclosure — mandatory</legend>
-        <label class="check"><input type="checkbox" id="up-ai" required> This video was generated with AI tools, and I am disclosing that here, on the record.</label>
-        <label for="up-tools">AI tools &amp; process used</label>
-        <input type="text" id="up-tools" placeholder="e.g. text-to-video model, AI voices, AI score — name them">
-        <label class="check"><input type="checkbox" id="up-rights" required> I hold the rights to everything in this video, and it follows the <a href="content-rules.html">Content Rules</a> — including the all-ages rule.</label>
-      </fieldset>
-      <p style="margin-top:18px"><button class="btn gold" type="submit" id="up-btn">Upload</button></p>
-      <div class="form-msg" id="up-msg" role="status"></div>
+      <div data-wiz-panel="2" hidden>
+        <label for="up-title">Title</label>
+        <input type="text" id="up-title" maxlength="120" required>
+        <label for="up-desc">Description</label>
+        <textarea id="up-desc" rows="4" placeholder="Tell viewers about the video — and how it was made. The making-of is a feature here, not a footnote."></textarea>
+        <label for="up-cat">Category</label>
+        <select id="up-cat"><option value="animation">Animation</option><option value="live-action-ai">Live-Action AI</option><option value="music-videos">Music Videos</option><option value="shorts">Shorts</option><option value="comedy">Comedy</option><option value="drama">Drama</option><option value="sci-fi">Sci-Fi</option><option value="documentary">Documentary</option><option value="ai-characters">AI Characters</option><option value="trailers">Trailers</option><option value="tutorials">Tutorials</option><option value="experimental">Experimental</option></select>
+        <label for="up-lang">Language</label>
+        <select id="up-lang">
+          <option value="en">English</option>
+          <option value="es">Spanish</option>
+          <option value="fr">French</option>
+          <option value="de">German</option>
+          <option value="pt">Portuguese</option>
+          <option value="it">Italian</option>
+          <option value="ja">Japanese</option>
+          <option value="ko">Korean</option>
+          <option value="zh">Chinese</option>
+          <option value="hi">Hindi</option>
+          <option value="ar">Arabic</option>
+          <option value="ru">Russian</option>
+          <option value="other">Other</option>
+          <option value="none">No spoken language</option>
+        </select>
+        <label for="up-tags">Tags / keywords (comma-separated, up to 12)</label>
+        <input type="text" id="up-tags" placeholder="e.g. ai short, cyberpunk, character study">
+        <fieldset class="thumb-box">
+          <legend>Thumbnail — required</legend>
+          <p class="form-note" style="margin-top:4px">Every video on AI Premieres carries a thumbnail — no exceptions, anywhere on the site. Upload your own, or pick one of the three frames this page pulls from your video — the YouTube way. A video cannot be published without a thumbnail, so choose one before you continue.</p>
+          <label for="up-thumb">Custom thumbnail (PNG or JPG, 1280&times;720 recommended)</label>
+          <input type="file" id="up-thumb" accept="image/png,image/jpeg">
+          <img class="thumb-preview" id="up-thumb-preview" alt="Custom thumbnail preview" hidden>
+          <p class="form-note" id="up-frame-note" hidden>Frames from your video — click one to use it:</p>
+          <div class="frame-choices" id="up-frames"></div>
+          <p class="file-meta" id="up-thumb-choice" hidden></p>
+        </fieldset>
+        <p class="wiz-nav"><button class="btn" type="button" data-wiz-back="1">Back</button><button class="btn gold" type="button" data-wiz-next="3">Continue to checks</button></p>
+      </div>
+      <div data-wiz-panel="3" hidden>
+        <fieldset class="disclosure-box">
+          <legend>AI disclosure — mandatory</legend>
+          <label class="check"><input type="checkbox" id="up-ai" required> This video was generated with AI tools, and I am disclosing that here, on the record.</label>
+          <label for="up-tools">AI tools &amp; process used</label>
+          <input type="text" id="up-tools" placeholder="e.g. text-to-video model, AI voices, AI score — name them">
+          <label class="check"><input type="checkbox" id="up-rights" required> I hold the rights to everything in this video, and it follows the <a href="content-rules.html">Content Rules</a> — including the all-ages rule.</label>
+        </fieldset>
+        <p class="form-note">These checks are the platform&rsquo;s founding rules, and the database enforces them too: a video record cannot go live without the disclosure, the rights confirmation, and a thumbnail — no matter which door it comes through.</p>
+        <p class="wiz-nav"><button class="btn" type="button" data-wiz-back="2">Back</button><button class="btn gold" type="button" data-wiz-next="4">Continue to visibility</button></p>
+      </div>
+      <div data-wiz-panel="4" hidden>
+        <fieldset class="vis-box">
+          <legend>Visibility</legend>
+          <label class="check"><input type="radio" name="up-vis" value="public" checked> <span><strong>Public</strong> — everyone can watch it; it lists in categories, search and your channel.</span></label>
+          <label class="check"><input type="radio" name="up-vis" value="unlisted"> <span><strong>Unlisted</strong> — anyone with the link can watch; it does not list anywhere.</span></label>
+          <label class="check"><input type="radio" name="up-vis" value="private"> <span><strong>Private</strong> — only you can watch it.</span></label>
+        </fieldset>
+        <h3 style="margin-top:22px">Your record</h3>
+        <ul class="fact-list" data-wiz-review style="display:block"></ul>
+        <p style="margin-top:18px"><button class="btn gold" type="submit" id="up-btn">Publish</button></p>
+        <div class="form-msg" id="up-msg" role="status"></div>
+        <p class="wiz-nav"><button class="btn" type="button" data-wiz-back="3">Back</button><span></span></p>
+      </div>
     </form>
-    <p class="form-note">Launch state, stated plainly: this form, your account, and the disclosure record are real, and every control above is wired to the platform&rsquo;s video pipeline (storage bucket + video tables) exactly as documented in this build&rsquo;s notes. Until that pipeline lands, submissions are held at the storage step and nothing is published or charged. No silent queues: if it isn&rsquo;t live, this page says so.</p>
+    <p class="form-note">How publishing works, stated plainly: the Publish step writes your video to the platform&rsquo;s storage and creates its record with everything above — disclosure, rights, thumbnail, SEO set, visibility. If the site&rsquo;s approval setting is on, a new video waits in the owner&rsquo;s approval queue before it goes live; the publish step tells you which happened. If the video pipeline has not landed yet, the publish step says so — nothing is silently queued, published, or charged.</p>
   </div>
 </section>
 
@@ -175,6 +213,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/kt-config.js"></script>
 <script src="assets/kt-auth.js"></script>
+<script src="assets/kt-admin.js"></script>
+<script src="assets/kt-ads.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -224,6 +264,8 @@ if ("serviceWorker" in navigator) {
         var form = document.getElementById("kt-upload");
         if (box) box.hidden = false;
         if (form) form.hidden = true;
+        var steps = document.querySelector("[data-wiz-steps]");
+        if (steps) steps.hidden = true;
       }
     });
   }
@@ -242,12 +284,14 @@ if ("serviceWorker" in navigator) {
   var framesBox = document.getElementById("up-frames");
   var frameNote = document.getElementById("up-frame-note");
   var choiceNote = document.getElementById("up-thumb-choice");
-  var videoURL = null, thumbChoice = null; // {kind: "custom"|"frame", label: string}
+  var msg = document.getElementById("up-msg");
+  var videoURL = null, thumbChoice = null, fileDuration = null; // thumbChoice: {kind, label, dataUrl?}
 
+  function show(t, ok) { msg.textContent = t; msg.className = "form-msg " + (ok ? "ok" : "err"); }
   function fmtBytes(b) { if (!b && b !== 0) return ""; var u = ["B","KB","MB","GB"], i = 0; while (b >= 1024 && i < 3) { b /= 1024; i++; } return b.toFixed(b >= 10 || i === 0 ? 0 : 1) + " " + u[i]; }
   function fmtDur(s) { if (!isFinite(s)) return ""; s = Math.round(s); var m = Math.floor(s / 60), r = s % 60; return m + ":" + (r < 10 ? "0" : "") + r; }
-  function setChoice(kind, label) {
-    thumbChoice = kind ? { kind: kind, label: label } : null;
+  function setChoice(kind, label, dataUrl) {
+    thumbChoice = kind ? { kind: kind, label: label, dataUrl: dataUrl || null } : null;
     if (thumbChoice) { choiceNote.hidden = false; choiceNote.textContent = "Thumbnail: " + label; }
     else choiceNote.hidden = true;
     Array.prototype.forEach.call(framesBox.children, function (el) { el.classList.toggle("sel", thumbChoice && el.dataset.label === label); });
@@ -258,6 +302,7 @@ if ("serviceWorker" in navigator) {
     var vid = document.createElement("video");
     vid.muted = true; vid.preload = "auto"; vid.src = url;
     vid.addEventListener("loadedmetadata", function () {
+      fileDuration = isFinite(vid.duration) ? Math.round(vid.duration) : null;
       fileMeta.textContent = (fileMeta.dataset.base || "") + (vid.duration ? " · duration " + fmtDur(vid.duration) : "") + (vid.videoWidth ? " · " + vid.videoWidth + "\u00d7" + vid.videoHeight : "");
       var dur = vid.duration || 0;
       if (!dur) return;
@@ -274,7 +319,7 @@ if ("serviceWorker" in navigator) {
         img.src = canvas.toDataURL("image/jpeg", 0.82);
         img.alt = "Auto frame at " + fmtDur(vid.currentTime);
         img.dataset.label = "auto frame at " + fmtDur(vid.currentTime);
-        img.addEventListener("click", function () { thumbPreview.hidden = true; setChoice("frame", img.dataset.label); });
+        img.addEventListener("click", function () { thumbPreview.hidden = true; setChoice("frame", img.dataset.label, img.src); });
         framesBox.appendChild(img);
         idx++; next();
       });
@@ -284,7 +329,7 @@ if ("serviceWorker" in navigator) {
 
   function onFile() {
     var f = fileInput.files[0];
-    framesBox.innerHTML = ""; setChoice(null);
+    framesBox.innerHTML = ""; setChoice(null); fileDuration = null;
     if (!f) { fileMeta.hidden = true; return; }
     fileMeta.hidden = false;
     fileMeta.dataset.base = f.name + " · " + fmtBytes(f.size);
@@ -309,22 +354,119 @@ if ("serviceWorker" in navigator) {
     setChoice("custom", "your uploaded thumbnail (" + f.name + ")");
   });
 
+  /* ---------- the wizard ---------- */
+  function tags() {
+    return document.getElementById("up-tags").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean);
+  }
+  function validateStep(n) {
+    if (n === 1) {
+      if (!fileInput.files[0]) { show("Step 1 — choose the video file first.", false); return false; }
+    }
+    if (n === 2) {
+      if (!document.getElementById("up-title").value.trim()) { show("Step 2 — give the video a title.", false); return false; }
+      if (tags().length > 12) { show("Step 2 — keep tags / keywords to 12 or fewer.", false); return false; }
+      if (!thumbChoice) { show("Step 2 — every video on AI Premieres carries a thumbnail: upload your own, or click one of the frames pulled from your video. A video can't be published without one.", false); return false; }
+    }
+    if (n === 3) {
+      if (!document.getElementById("up-ai").checked) { show("Step 3 — the AI disclosure is mandatory on AI Premieres; it is the whole idea of the place.", false); return false; }
+      if (!document.getElementById("up-tools").value.trim()) { show("Step 3 — name the AI tools and process you used; the disclosure names them, on the record.", false); return false; }
+      if (!document.getElementById("up-rights").checked) { show("Step 3 — confirm you hold the rights and follow the Content Rules.", false); return false; }
+    }
+    show("", true);
+    return true;
+  }
+  function goStep(n) {
+    document.querySelectorAll("[data-wiz-panel]").forEach(function (p) {
+      p.hidden = Number(p.getAttribute("data-wiz-panel")) !== n;
+    });
+    document.querySelectorAll("[data-wiz-tab]").forEach(function (t) {
+      t.classList.toggle("on", Number(t.getAttribute("data-wiz-tab")) === n);
+    });
+    if (n === 4) renderReview();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  function renderReview() {
+    var f = fileInput.files[0];
+    var vis = form.querySelector('input[name="up-vis"]:checked');
+    var cat = document.getElementById("up-cat");
+    var lang = document.getElementById("up-lang");
+    var rows = [
+      "File: " + (f ? f.name + " (" + fmtBytes(f.size) + (fileDuration ? ", " + fmtDur(fileDuration) : "") + ")" : "—"),
+      "Title: " + (document.getElementById("up-title").value.trim() || "—"),
+      "Category: " + cat.options[cat.selectedIndex].text + " · Language: " + lang.options[lang.selectedIndex].text,
+      "Tags: " + (tags().length ? tags().join(", ") : "none"),
+      "Thumbnail: " + (thumbChoice ? thumbChoice.label : "—"),
+      "AI tools: " + (document.getElementById("up-tools").value.trim() || "—"),
+      "Visibility: " + (vis ? vis.value : "public")
+    ];
+    document.querySelector("[data-wiz-review]").innerHTML = rows.map(function (r) { return "<li>" + r.replace(/</g, "&lt;") + "</li>"; }).join("");
+  }
+  document.querySelectorAll("[data-wiz-next]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var to = Number(b.getAttribute("data-wiz-next"));
+      for (var s = 1; s < to; s++) { if (!validateStep(s)) { goStep(s); return; } }
+      goStep(to);
+    });
+  });
+  document.querySelectorAll("[data-wiz-back]").forEach(function (b) {
+    b.addEventListener("click", function () { goStep(Number(b.getAttribute("data-wiz-back"))); });
+  });
+  form.querySelectorAll('input[name="up-vis"]').forEach(function (r) {
+    r.addEventListener("change", renderReview);
+  });
+
+  /* ---------- publish: through the platform layer ---------- */
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
-    var msg = document.getElementById("up-msg");
-    function show(t, ok) { msg.textContent = t; msg.className = "form-msg " + (ok ? "ok" : "err"); }
+    for (var s = 1; s <= 3; s++) { if (!validateStep(s)) { goStep(s); return; } }
+    var btn = document.getElementById("up-btn");
     var file = fileInput.files[0];
-    var title = document.getElementById("up-title").value.trim();
-    var tags = document.getElementById("up-tags").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean);
-    if (!file) { show("Choose the video file first.", false); return; }
-    if (!title) { show("Give the video a title.", false); return; }
-    if (tags.length > 12) { show("Keep tags to 12 or fewer.", false); return; }
-    if (!thumbChoice) { show("Every video on AI Premieres carries a thumbnail — upload your own above, or click one of the frames pulled from your video. A video can't be published without one.", false); return; }
-    if (!document.getElementById("up-ai").checked) { show("The AI disclosure is mandatory on AI Premieres — it is the whole idea of the place.", false); return; }
-    if (!document.getElementById("up-tools").value.trim()) { show("Name the AI tools and process you used — the disclosure names them, on the record.", false); return; }
-    if (!document.getElementById("up-rights").checked) { show("Confirm you hold the rights and follow the Content Rules.", false); return; }
     var vis = form.querySelector('input[name="up-vis"]:checked');
-    show("Held at the storage step: the AI Premieres video pipeline (storage bucket + video tables) is the build's documented follow-on. Your complete record — file, title, category, " + tags.length + " tag(s), " + (vis ? vis.value : "public") + " visibility, thumbnail (" + thumbChoice.label + ") and the signed AI disclosure — is exactly what the pipeline will take. Nothing was published, nothing was charged.", true);
+    var rec = {
+      file: file,
+      thumbFile: thumbChoice && thumbChoice.kind === "custom" ? thumbInput.files[0] : null,
+      thumbFrameDataUrl: thumbChoice && thumbChoice.kind === "frame" ? thumbChoice.dataUrl : null,
+      title: document.getElementById("up-title").value.trim(),
+      description: document.getElementById("up-desc").value.trim(),
+      category: document.getElementById("up-cat").value,
+      language: document.getElementById("up-lang").value,
+      tags: tags(),
+      aiTools: document.getElementById("up-tools").value.trim(),
+      visibility: vis ? vis.value : "public",
+      durationSeconds: fileDuration
+    };
+    if (!window.KT_ADMIN || !window.KT || !KT.isConfigured()) {
+      show(KT ? KT.configProblem() : "The member platform could not be loaded.", false);
+      return;
+    }
+    btn.disabled = true;
+    show("Publishing — uploading the file and writing your record…", true);
+    var frameBlobStep = rec.thumbFrameDataUrl
+      ? fetch(rec.thumbFrameDataUrl).then(function (r) { return r.blob(); }).catch(function () { return null; })
+      : Promise.resolve(null);
+    frameBlobStep.then(function (frameBlob) {
+      rec.thumbFrameBlob = frameBlob;
+      return KT_ADMIN.publish(rec);
+    }).then(function (res) {
+      btn.disabled = false;
+      if (res.ok) {
+        if (res.approval === "pending") {
+          show("Submitted — your video is in the approval queue. New uploads are reviewed before they go live; yours appears on the tube the moment it is approved. Its record carries your disclosure, rights confirmation, thumbnail and SEO set exactly as you set them.", true);
+        } else {
+          show("Published — your video is live on AI Premieres, with your disclosure, thumbnail and SEO set on the record.", true);
+        }
+        form.reset(); setChoice(null); framesBox.innerHTML = ""; goStep(1);
+        return;
+      }
+      if (res.missing) {
+        show("Held at the publish step: the AI Premieres video pipeline (storage buckets + video tables — platform migration 0019) has not landed yet, so there is nowhere for the file to go. Your complete record — file, title, description, category, language, " + rec.tags.length + " tag(s), " + rec.visibility + " visibility, thumbnail (" + thumbChoice.label + ") and the signed AI disclosure — is exactly what the pipeline takes the moment it applies. Nothing was published, nothing was charged.", false);
+        return;
+      }
+      var m = (res.error && res.error.message) || "publish-failed";
+      if (m === "no-channel") show("Your account has no channel yet — open the Studio and save your channel first, then publish.", false);
+      else if (m === "not-verified") show("Your channel is not verified yet — uploads open when your email is confirmed and the checkmark lands.", false);
+      else show(KT.friendlyError(res.error), false);
+    });
   });
 })();
 </script>

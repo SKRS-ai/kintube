@@ -141,6 +141,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/kt-config.js"></script>
 <script src="assets/kt-auth.js"></script>
+<script src="assets/kt-admin.js"></script>
+<script src="assets/kt-ads.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -176,7 +178,15 @@ if ("serviceWorker" in navigator) {
   if (lists.length) {
     document.querySelector("[data-playlists]").innerHTML = "<h2>Playlists</h2>" + lists.map(function (p) {
       var items = p.videos.map(function (vid) { return window.KT_DATA.BY_ID[vid]; }).filter(Boolean);
-      return '<div class="playlist-block"><h3>' + window.KT_ESC(p.title) + '</h3><p class="section-sub">' + window.KT_ESC(p.note) + '</p><div class="vgrid">' + items.map(window.KT_CARD).join("") + "</div></div>";
+      var cards = items.map(window.KT_CARD);
+      /* Between-videos ad slot (God Mode pass, Jan 1, 2027): one
+         labeled campaign card sits between playlist items — the
+         mid-playlist placement from the ad layer. */
+      if (cards.length > 1 && window.KT_ADS) {
+        var slot = window.KT_ADS.betweenCardHTML();
+        if (slot) cards.splice(1, 0, slot);
+      }
+      return '<div class="playlist-block"><h3>' + window.KT_ESC(p.title) + '</h3><p class="section-sub">' + window.KT_ESC(p.note) + '</p><div class="vgrid">' + cards.join("") + "</div></div>";
     }).join("");
   }
   /* About — the full section: the story plus the channel's facts,

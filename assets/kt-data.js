@@ -297,6 +297,30 @@ window.KT_DATA = {
     "cast-artist-interview"
    ]
   }
+ ],
+ "ADS": [
+  {
+   "id": "house-preroll",
+   "name": "AI Premieres \u2014 House (pre-roll)",
+   "creative_url": "https://www.kinrealmpictures.com/videos/deadhead-teaser.mp4",
+   "creative_type": "video",
+   "click_url": "join.html",
+   "placement": "preroll",
+   "active": true,
+   "house": true,
+   "sort": 0
+  },
+  {
+   "id": "house-between",
+   "name": "AI Premieres \u2014 House (between videos)",
+   "creative_url": "https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4",
+   "creative_type": "video",
+   "click_url": "creators.html",
+   "placement": "between",
+   "active": true,
+   "house": true,
+   "sort": 0
+  }
  ]
 };
 window.KT_DATA.BY_ID = {}; window.KT_DATA.CHAN = {};

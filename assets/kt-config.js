@@ -27,21 +27,29 @@
 
    *** NAME + DOMAIN STATE (Jan 1, 2027): the property was renamed
    AI PREMIERES (built Dec 31, 2026 as "KinTube" — Neo's rename
-   directive). Its domain is aipremieres.com — purchase in progress
-   at IONOS — and https://aipremieres.com is the canonical base
-   going forward (build.py BASE already points there). APP_DOMAIN
-   below is that domain. APP_ID stays "kintube": it is the internal
+   directive). Its domain is aipremieres.com — purchased by Neo at
+   IONOS and live on hosting — and https://aipremieres.com is the
+   canonical base (build.py BASE points there). APP_DOMAIN below is
+   that domain. APP_ID stays "kintube": it is the internal
    platform slug this property was provisioned under, an identifier
    rather than a brand string, and it is deliberately NOT renamed
    (same rule as the kt- file prefixes). CONFIRM_URL is still EMPTY
-   by design until the post-purchase wiring pass lands: the domain
-   live on hosting + the pair "https://aipremieres.com/
-   email-confirmed.html" and "https://aipremieres.com/**" added to
-   the Supabase Auth redirect allowlist. While it is empty, kt-auth
-   omits emailRedirectTo and Supabase falls back to the project
-   Site URL — a stated launch condition, not AI Premieres wiring.
-   The send-email-hook brand registry entry for this property is
-   the same pass's follow-on. ***
+   — checked Jan 1, 2027 in the God Mode pass against the platform
+   records in ~/workspace/solomon-kin-platform: the send-email-hook
+   brand registry (supabase/functions/send-email-hook/brands.ts,
+   19 brands) carries NO aipremieres.com entry, and the
+   email-confirmation system's site table (docs/
+   email-confirmation-system.md) does not list the property, so the
+   redirect pair "https://aipremieres.com/email-confirmed.html" +
+   "https://aipremieres.com/**" is NOT confirmed present in the
+   Supabase Auth allowlist from anything readable here (the
+   dashboard itself is the only other record, and it is not
+   readable from this environment). Per the standing rule — note
+   it, do not invent it — CONFIRM_URL stays empty until the pair
+   and the brand entry are confirmed; kt-auth keeps omitting
+   emailRedirectTo and Supabase falls back to the project Site
+   URL. The exact remaining steps are in BUILD-NOTES.md (God Mode
+   pass section). ***
 
    PLATFORM STATE for video: the platform schema has no video
    tables/storage bucket for this property yet (see BUILD-NOTES.md,

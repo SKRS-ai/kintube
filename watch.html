@@ -58,6 +58,12 @@
 <section class="wrap watch-wrap">
   <div class="watch-main">
     <div class="player" data-player>
+      <div class="ad-layer" data-ad-layer hidden>
+        <video data-ad-video muted playsinline preload="auto"></video>
+        <img data-ad-image alt="" hidden>
+        <span class="ad-label" data-ad-label>House ad</span>
+        <button class="ad-skip" type="button" data-ad-skip disabled>Skip in 5s</button>
+      </div>
       <video data-video controls preload="metadata" playsinline hidden></video>
       <img data-poster alt="">
       <div class="player-veil" data-veil>
@@ -162,6 +168,8 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/kt-config.js"></script>
 <script src="assets/kt-auth.js"></script>
+<script src="assets/kt-admin.js"></script>
+<script src="assets/kt-ads.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -190,14 +198,34 @@ if ("serviceWorker" in navigator) {
   if (v.src) {
     vid.src = v.src;
     vid.poster = thumbUrl;
-    vid.hidden = false;
-    document.querySelector("[data-poster]").hidden = true;
-    document.querySelector("[data-veil]").hidden = true;
     var home = v.src.indexOf("kinrealmpictures.com") !== -1 ? "KinRealm Pictures (kinrealmpictures.com)"
       : v.src.indexOf("castaistars") !== -1 ? "Cast AI Stars (castaistars.com)" : "its home channel";
     var sn = document.querySelector("[data-src-note]");
     sn.hidden = false;
     sn.textContent = "Now playing from its home on " + home + " — the founding library streams from the network's own pages until the AI Premieres pipeline opens.";
+    /* Pre-roll (God Mode pass, Jan 1, 2027): an active campaign from
+       the ad layer plays before the feature, with a skip control
+       that arms after 5 seconds. The feature reveals when the ad
+       ends, is skipped, or when no campaign serves. */
+    var showFeature = function () {
+      vid.hidden = false;
+      document.querySelector("[data-poster]").hidden = true;
+      document.querySelector("[data-veil]").hidden = true;
+      var p = vid.play();
+      if (p && p.catch) p.catch(function () { /* the viewer presses play */ });
+    };
+    if (window.KT_ADS) {
+      window.KT_ADS.playPreroll({
+        wrap: document.querySelector("[data-ad-layer]"),
+        adVideo: document.querySelector("[data-ad-video]"),
+        adImage: document.querySelector("[data-ad-image]"),
+        skipBtn: document.querySelector("[data-ad-skip]"),
+        labelEl: document.querySelector("[data-ad-label]"),
+        showFeature: showFeature
+      });
+    } else {
+      showFeature();
+    }
   } else {
     document.querySelector("[data-player-note]").textContent = "Sample listing — this example upload has no stream behind it. Member uploads play here the moment the AI Premieres video pipeline opens; the founding library above already plays.";
   }
