@@ -3,18 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Watch — AI Premieres</title>
-<meta name="description" content="Watch an AI-generated video on AI Premieres: player, channel, comments and up next — with the AI disclosure on the page, where it belongs.">
+<title>Watch AI Video — AI Premieres</title>
+<meta name="description" content="Watch AI-generated video on AI Premieres, the AI-only tube: the player, the channel, comments and up next — every video AI-made and disclosed as such.">
 <link rel="canonical" href="https://aipremieres.com/watch.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Premieres">
-<meta property="og:title" content="Watch — AI Premieres">
-<meta property="og:description" content="Watch an AI-generated video on AI Premieres: player, channel, comments and up next — with the AI disclosure on the page, where it belongs.">
+<meta property="og:title" content="Watch AI Video — AI Premieres">
+<meta property="og:description" content="Watch AI-generated video on AI Premieres, the AI-only tube: the player, the channel, comments and up next — every video AI-made and disclosed as such.">
 <meta property="og:url" content="https://aipremieres.com/watch.html">
 <meta property="og:image" content="https://aipremieres.com/assets/og-image.png">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Watch — AI Premieres">
-<meta name="twitter:description" content="Watch an AI-generated video on AI Premieres: player, channel, comments and up next — with the AI disclosure on the page, where it belongs.">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Watch AI Video — AI Premieres">
+<meta name="twitter:description" content="Watch AI-generated video on AI Premieres, the AI-only tube: the player, the channel, comments and up next — every video AI-made and disclosed as such.">
 <meta name="twitter:image" content="https://aipremieres.com/assets/og-image.png">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
@@ -27,6 +29,7 @@
 <link rel="stylesheet" href="assets/styles.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AI Premieres", "url": "https://aipremieres.com/", "logo": "https://aipremieres.com/assets/logo-full.svg", "description": "AI Premieres is the tube site for AI-generated videos only \u2014 open to anyone, free to join and upload, proudly labeled AI, and family-safe by rule."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AI Premieres", "url": "https://aipremieres.com/", "potentialAction": {"@type": "SearchAction", "target": "https://aipremieres.com/search.html?q={query}", "query-input": "required name=query"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://aipremieres.com/"}, {"@type": "ListItem", "position": 2, "name": "Watch"}]}</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -260,6 +263,47 @@ if ("serviceWorker" in navigator) {
      rework, Jan 1, 2027). */
   function run(v, ch) {
   document.title = v.title + " — AI Premieres";
+  /* SEO (major SEO pass, Jan 1, 2027): watch.html is one static
+     file serving every video, so the per-video metadata is applied
+     here, where the video is known — description, social title and
+     image, the canonical watch URL, and this video's VideoObject
+     (streamed videos only; a listing with no file gets no schema).
+     uploadDate rides only when the record carries one (the seed
+     library's production/mirror dates); nothing is invented for
+     catalog videos without a date on record. */
+  (function () {
+    var watchUrl = "https://aipremieres.com/watch.html?v=" + v.id;
+    var thumbAbs = v.thumbAbs || ("https://aipremieres.com/assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg"));
+    function setMeta(sel, attr, val) { var m = document.querySelector(sel); if (m && val) m.setAttribute(attr, val); }
+    setMeta('meta[name="description"]', "content", v.blurb);
+    setMeta('meta[property="og:title"]', "content", v.title + " — AI Premieres");
+    setMeta('meta[property="og:description"]', "content", v.blurb);
+    setMeta('meta[property="og:url"]', "content", watchUrl);
+    setMeta('meta[property="og:image"]', "content", thumbAbs);
+    if (v.src) setMeta('meta[property="og:type"]', "content", "video.other");
+    setMeta('meta[name="twitter:title"]', "content", v.title + " — AI Premieres");
+    setMeta('meta[name="twitter:description"]', "content", v.blurb);
+    setMeta('meta[name="twitter:image"]', "content", thumbAbs);
+    var canon = document.querySelector('link[rel="canonical"]');
+    if (canon) canon.setAttribute("href", watchUrl);
+    var poster = document.querySelector("[data-poster]");
+    if (poster && !poster.getAttribute("alt")) poster.setAttribute("alt", v.title);
+    if (v.src) {
+      var secs = window.KT_DUR_SECONDS ? window.KT_DUR_SECONDS(v) : 0;
+      var ld = { "@context": "https://schema.org", "@type": "VideoObject",
+        "name": v.title, "description": v.blurb, "thumbnailUrl": [thumbAbs],
+        "duration": "PT" + Math.floor(secs / 60) + "M" + (secs % 60) + "S",
+        "contentUrl": v.src, "embedUrl": watchUrl, "url": watchUrl,
+        "publisher": { "@type": "Organization", "name": ch.name,
+          "url": "https://aipremieres.com/channel.html?ch=" + ch.id },
+        "isFamilyFriendly": true, "inLanguage": "en" };
+      if (v.uploaded) ld.uploadDate = v.uploaded;
+      var s = document.createElement("script");
+      s.type = "application/ld+json";
+      s.textContent = JSON.stringify(ld);
+      document.head.appendChild(s);
+    }
+  })();
   /* Embed mode + timed links (sharing pass, Jan 1, 2027):
      ?embed=1 renders the chromeless player the share sheet's
      embed code points at — body.embed hides the header, footer,

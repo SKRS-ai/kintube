@@ -6,5 +6,7 @@ Disallow: /subscriptions.html
 Disallow: /library.html
 Disallow: /email-confirmed.html
 Disallow: /godmode.html
+Disallow: /join.html
+Disallow: /login.html
 
 Sitemap: https://aipremieres.com/sitemap.xml

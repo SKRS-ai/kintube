@@ -1,19 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://aipremieres.com/</loc></url>
-  <url><loc>https://aipremieres.com/trending.html</loc></url>
-  <url><loc>https://aipremieres.com/categories.html</loc></url>
-  <url><loc>https://aipremieres.com/category.html</loc></url>
-  <url><loc>https://aipremieres.com/watch.html</loc></url>
-  <url><loc>https://aipremieres.com/channel.html</loc></url>
-  <url><loc>https://aipremieres.com/channels.html</loc></url>
-  <url><loc>https://aipremieres.com/shorts.html</loc></url>
-  <url><loc>https://aipremieres.com/search.html</loc></url>
-  <url><loc>https://aipremieres.com/creators.html</loc></url>
-  <url><loc>https://aipremieres.com/about.html</loc></url>
-  <url><loc>https://aipremieres.com/content-rules.html</loc></url>
-  <url><loc>https://aipremieres.com/terms.html</loc></url>
-  <url><loc>https://aipremieres.com/privacy.html</loc></url>
-  <url><loc>https://aipremieres.com/dmca.html</loc></url>
-  <url><loc>https://aipremieres.com/contact.html</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url><loc>https://aipremieres.com/</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/trending.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/categories.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/watch.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/channel.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/channels.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/shorts.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/search.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/creators.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/about.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/content-rules.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/terms.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/privacy.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/dmca.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/contact.html</loc><lastmod>2027-01-01</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=animation</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=live-action-ai</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=music-videos</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=shorts</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=comedy</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=drama</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=sci-fi</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=documentary</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=ai-characters</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=trailers</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=tutorials</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/category.html?c=experimental</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/channel.html?ch=kinrealm-pictures</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/channel.html?ch=cast-ai-stars</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/channel.html?ch=solomon-kin-records</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/channel.html?ch=nehemiah-brown</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://aipremieres.com/watch.html?v=deadhead-teaser</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/deadhead-teaser.jpg</video:thumbnail_loc>
+      <video:title>DEADHEAD — Official Teaser | Ledger of Visions Ch. 1</video:title>
+      <video:description>The first chapter of the Ledger of Visions. A theatrical teaser for the certified treatment DEADHEAD — final cut, live on KinRealm Pictures.</video:description>
+      <video:content_loc>https://www.kinrealmpictures.com/videos/deadhead-teaser.mp4</video:content_loc>
+      <video:duration>131</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=excellence-tax-teaser</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/excellence-tax-teaser.jpg</video:thumbnail_loc>
+      <video:title>THE EXCELLENCE TAX — Official Teaser | Ledger of Visions Ch. 2</video:title>
+      <video:description>Darius Cole in his first credit, as The Lead. The theatrical teaser for THE EXCELLENCE TAX, Chapter 2 of the Ledger of Visions — approved and live on KinRealm Pictures.</video:description>
+      <video:content_loc>https://www.kinrealmpictures.com/videos/excellence-tax-teaser.mp4</video:content_loc>
+      <video:duration>101</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=lethal-ledger-teaser</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/lethal-ledger-teaser.jpg</video:thumbnail_loc>
+      <video:title>LETHAL LEDGER — Official Teaser | Ledger of Visions Ch. 16</video:title>
+      <video:description>Malachi and Black Beauty. The theatrical teaser for LETHAL LEDGER, Chapter 16 of the Ledger of Visions — final cut.</video:description>
+      <video:content_loc>https://www.kinrealmpictures.com/videos/lethal-ledger-teaser.mp4</video:content_loc>
+      <video:duration>142</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=mothers-mercy-teaser</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/mothers-mercy-teaser.jpg</video:thumbnail_loc>
+      <video:title>MOTHER'S MERCY — Official Teaser | Ledger of Visions Ch. 19</video:title>
+      <video:description>The theatrical teaser for MOTHER'S MERCY, Chapter 19 of the Ledger of Visions — approved and live.</video:description>
+      <video:content_loc>https://www.kinrealmpictures.com/videos/mothers-mercy-teaser.mp4</video:content_loc>
+      <video:duration>109</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=obsidian-teaser</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/obsidian-teaser.jpg</video:thumbnail_loc>
+      <video:title>OBSIDIAN: The Black Box — Official Teaser</video:title>
+      <video:description>Leo, the black cat, and the mirror that tells the truth. The official teaser for OBSIDIAN — now in production as the network's first full-length AI feature.</video:description>
+      <video:content_loc>https://www.kinrealmpictures.com/videos/obsidian-teaser.mp4</video:content_loc>
+      <video:duration>109</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=cast-presenter</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/cast-presenter.jpg</video:thumbnail_loc>
+      <video:title>Cast AI Stars — The Presenter Explains the Registry</video:title>
+      <video:description>The Cast AI Stars presenter walks the registry: how an AI character is certified, sealed, and credited — the birth record of a star.</video:description>
+      <video:content_loc>https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4</video:content_loc>
+      <video:duration>212</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=cast-artist-interview</loc><lastmod>2026-12-31</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/cast-artist-interview.jpg</video:thumbnail_loc>
+      <video:title>The Artist Interview — Why Creators Register Their Characters</video:title>
+      <video:description>An independent animator presents his character and the two years of craft behind him — and why he registered him with Cast AI Stars.</video:description>
+      <video:content_loc>https://skrs-ai.github.io/castaistars/videos/cast-artist-interview.mp4</video:content_loc>
+      <video:duration>141</video:duration>
+      <video:publication_date>2026-12-31</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=cast-original-film</loc><lastmod>2027-01-01</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/cast-original-film.jpg</video:thumbnail_loc>
+      <video:title>The Original Film — Where Cast AI Stars Began</video:title>
+      <video:description>The film that started Cast AI Stars: a director hunting for his lead discovers the registry of certified AI stars. The network's original film, screening on the Cast AI Stars About page — mirrored here under the network mirroring rule.</video:description>
+      <video:content_loc>https://skrs-ai.github.io/castaistars/videos/cast-original-film.mp4</video:content_loc>
+      <video:duration>158</video:duration>
+      <video:publication_date>2027-01-01</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url><loc>https://aipremieres.com/watch.html?v=kinrealm-hero-montage</loc><lastmod>2027-01-01</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://aipremieres.com/assets/thumbs/kinrealm-hero-montage.jpg</video:thumbnail_loc>
+      <video:title>The Ledger of Visions — Slate Montage</video:title>
+      <video:description>The KinRealm Pictures homepage hero: the five founding Ledger of Visions teasers — DEADHEAD, THE EXCELLENCE TAX, LETHAL LEDGER, MOTHER'S MERCY and OBSIDIAN — cut into one 33-second montage. Mirrored here as the founding short under the network mirroring rule (shorts surfacing pass, Jan 1, 2027).</video:description>
+      <video:content_loc>https://www.kinrealmpictures.com/videos/kinrealm-hero-montage.mp4</video:content_loc>
+      <video:duration>33</video:duration>
+      <video:publication_date>2027-01-01</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
 </urlset>
