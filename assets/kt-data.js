@@ -8,17 +8,6 @@
 window.KT_DATA = {
  "CHANNELS": [
   {
-   "id": "nehemiah-brown",
-   "name": "Nehemiah Brown",
-   "handle": "@NehemiahBrown",
-   "subs": "Owner \u00b7 Admin \u2014 Verified",
-   "founding": true,
-   "owner": true,
-   "role": "owner",
-   "verified": true,
-   "about": "Nehemiah M. Brown \u2014 founder of Solomon Kin LLC and the account holder of AI Premieres. This is the flagship channel of the tube, run by its owner: the founding library premieres here \u2014 the KinRealm Pictures teaser slate and the Cast AI Stars films \u2014 every one AI-generated, disclosed on the record, and carrying its thumbnail, the house rules from day one. KinRealm Pictures and Cast AI Stars are his studios; this channel is the man himself."
-  },
-  {
    "id": "kinrealm-pictures",
    "name": "KinRealm Pictures",
    "handle": "@KinRealmPictures",
@@ -41,6 +30,17 @@ window.KT_DATA = {
    "subs": "Founding channel",
    "founding": true,
    "about": "The music side of the house: AI-assisted music videos and visualizers from Solomon Kin Records Media Group."
+  },
+  {
+   "id": "nehemiah-brown",
+   "name": "Nehemiah Brown",
+   "handle": "@NehemiahBrown",
+   "subs": "Founding channel",
+   "founding": true,
+   "owner": true,
+   "role": "owner",
+   "verified": true,
+   "about": "AI filmmaker premiering original AI-generated work. The KinRealm Pictures teaser slate and the Cast AI Stars films screen here \u2014 every video AI-generated, disclosed as such, and carrying its thumbnail. New premieres as the slate grows."
   },
   {
    "id": "pixelforge-studio",

@@ -25,7 +25,7 @@
 <meta name="apple-mobile-web-app-title" content="AI Premieres">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/styles.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AI Premieres", "url": "https://aipremieres.com/", "logo": "https://aipremieres.com/assets/logo-full.svg", "description": "AI Premieres is the tube site for AI-generated videos only \u2014 open to anyone, free to join and upload, proudly labeled AI, and family-safe by rule. A Solomon Kin network property.", "parentOrganization": {"@type": "Organization", "name": "Solomon Kin LLC", "url": "https://www.solomonkinllc.com/"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AI Premieres", "url": "https://aipremieres.com/", "logo": "https://aipremieres.com/assets/logo-full.svg", "description": "AI Premieres is the tube site for AI-generated videos only \u2014 open to anyone, free to join and upload, proudly labeled AI, and family-safe by rule."}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "AI Premieres", "url": "https://aipremieres.com/", "potentialAction": {"@type": "SearchAction", "target": "https://aipremieres.com/search.html?q={query}", "query-input": "required name=query"}}</script>
 </head>
 <body>
@@ -83,7 +83,7 @@
     <div class="footer-grid">
       <div>
         <a class="brand" href="index.html"><img class="brand-logo foot" src="assets/logo-full.svg" alt="AI Premieres" width="262" height="30"></a>
-        <p style="margin-top:12px">The tube for AI-generated video — and nothing else. Every video here is AI-made and labeled AI, proudly. Open to anyone, free to join and upload, family-safe by rule. A Solomon Kin network property; a sibling of Cast AI Stars, not a part of it.</p>
+        <p style="margin-top:12px">The tube for AI-generated video — and nothing else. Open to anyone, free to join and upload, family-safe by rule.</p>
       </div>
       <div>
         <h4>Watch</h4>
@@ -118,7 +118,6 @@
       <div>
         <h4>The Network</h4>
         <ul>
-          <li><a href="https://www.solomonkinllc.com/">Solomon Kin LLC</a></li>
           <li><a href="https://castaistars.com/">Cast AI Stars</a></li>
           <li><a href="https://kinrealmpictures.com/">KinRealm Pictures</a></li>
           <li><a href="https://www.solomonkinrecords.com/">Solomon Kin Records</a></li>
@@ -127,7 +126,7 @@
       </div>
     </div>
     <div class="footer-base">
-      <p>AI Premieres is a Solomon Kin network property. Every video on AI Premieres is AI-generated and disclosed as such — that is the platform's founding rule, not fine print. · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="dmca.html">DMCA</a> · <a href="content-rules.html">Content Rules</a> · &copy; <span data-year>2026</span> Solomon Kin LLC</p>
+      <p><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="dmca.html">DMCA</a> · <a href="content-rules.html">Content Rules</a> · &copy; <span data-year>2026</span> AI Premieres</p>
     </div>
   </div>
 </footer>
@@ -155,7 +154,7 @@ if ("serviceWorker" in navigator) {
 
 <script>
 (function () {
-  var id = new URLSearchParams(location.search).get("ch") || "nehemiah-brown";
+  var id = new URLSearchParams(location.search).get("ch") || "kinrealm-pictures";
   var ch = window.KT_DATA.CHAN[id] || window.KT_DATA.CHANNELS[0];
   document.title = ch.name + " — AI Premieres";
   document.querySelector("[data-chan-avatar-lg]").src = "assets/avatars/" + ch.id + ".svg";
@@ -164,8 +163,8 @@ if ("serviceWorker" in navigator) {
   if (ch.verified) titleEl.insertAdjacentHTML("beforeend", ' <span class="verified-badge lg" title="Verified channel" aria-label="Verified channel">&#10003;</span>');
   var badges = "";
   if (ch.verified) badges += '<span class="verified-word">&#10003; Verified</span>';
-  if (ch.role === "owner") badges += ' <span class="role-pill">Owner</span> <span class="role-pill">Admin</span>';
-  else if (ch.role === "admin") badges += ' <span class="role-pill">Admin</span>';
+  /* Presentation correction (Neo, Jan 1, 2027): no role pills on
+     public surfaces — roles are back-end capability only. */
   document.querySelector("[data-chan-badges]").innerHTML = badges;
   document.querySelector("[data-chan-handle]").textContent = ch.handle + " · " + ch.subs + (ch.founding ? " · Founding channel" : " · Sample channel");
   document.querySelector("[data-chan-about]").textContent = ch.about;
@@ -193,10 +192,10 @@ if ("serviceWorker" in navigator) {
      badging stated as facts, never decoration. */
   document.querySelector("[data-about-text]").textContent = ch.about;
   var facts = ["Handle: " + ch.handle, "Videos: " + vids.length];
-  if (ch.role === "owner") facts.push("Role: Owner · Admin — this channel runs AI Premieres");
-  else if (ch.role === "admin") facts.push("Role: Admin");
+  /* Presentation correction (Neo, Jan 1, 2027): the About fact list
+     carries no role, owner, or founding-standing lines — plain
+     channel facts only, the same for every channel. */
   facts.push(ch.verified ? "Verified: yes — email confirmed, checkmark earned" : "Verified: not yet — the checkmark lands when the account's email is confirmed");
-  facts.push(ch.founding ? "Standing: Founding channel" : "Standing: Sample channel");
   document.querySelector("[data-fact-list]").innerHTML = facts.map(function (f) { return "<li>" + window.KT_ESC(f) + "</li>"; }).join("");
   document.querySelector("[data-subscribe]").addEventListener("click", function () {
     this.textContent = this.textContent === "Subscribe" ? "Subscribed" : "Subscribe";
