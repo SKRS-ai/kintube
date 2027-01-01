@@ -73,8 +73,8 @@
       <label for="up-tags">Tags (comma-separated, up to 12)</label>
       <input type="text" id="up-tags" placeholder="e.g. ai short, cyberpunk, character study">
       <fieldset class="thumb-box">
-        <legend>Thumbnail</legend>
-        <p class="form-note" style="margin-top:4px">Upload your own, or pick one of the three frames this page pulls from your video — the YouTube way. If you choose neither, the middle frame becomes the thumbnail when the pipeline processes the upload.</p>
+        <legend>Thumbnail — required</legend>
+        <p class="form-note" style="margin-top:4px">Every video on AI Premieres carries a thumbnail — no exceptions, anywhere on the site. Upload your own, or pick one of the three frames this page pulls from your video — the YouTube way. A video cannot be published without a thumbnail, so choose one before you upload.</p>
         <label for="up-thumb">Custom thumbnail (PNG or JPG, 1280&times;720 recommended)</label>
         <input type="file" id="up-thumb" accept="image/png,image/jpeg">
         <img class="thumb-preview" id="up-thumb-preview" alt="Custom thumbnail preview" hidden>
@@ -271,11 +271,12 @@
     if (!file) { show("Choose the video file first.", false); return; }
     if (!title) { show("Give the video a title.", false); return; }
     if (tags.length > 12) { show("Keep tags to 12 or fewer.", false); return; }
+    if (!thumbChoice) { show("Every video on AI Premieres carries a thumbnail — upload your own above, or click one of the frames pulled from your video. A video can't be published without one.", false); return; }
     if (!document.getElementById("up-ai").checked) { show("The AI disclosure is mandatory on AI Premieres — it is the whole idea of the place.", false); return; }
     if (!document.getElementById("up-tools").value.trim()) { show("Name the AI tools and process you used — the disclosure names them, on the record.", false); return; }
     if (!document.getElementById("up-rights").checked) { show("Confirm you hold the rights and follow the Content Rules.", false); return; }
     var vis = form.querySelector('input[name="up-vis"]:checked');
-    show("Held at the storage step: the AI Premieres video pipeline (storage bucket + video tables) is the build's documented follow-on. Your complete record — file, title, category, " + tags.length + " tag(s), " + (vis ? vis.value : "public") + " visibility, thumbnail " + (thumbChoice ? "(" + thumbChoice.label + ")" : "(auto middle frame)") + " and the signed AI disclosure — is exactly what the pipeline will take. Nothing was published, nothing was charged.", true);
+    show("Held at the storage step: the AI Premieres video pipeline (storage bucket + video tables) is the build's documented follow-on. Your complete record — file, title, category, " + tags.length + " tag(s), " + (vis ? vis.value : "public") + " visibility, thumbnail (" + thumbChoice.label + ") and the signed AI disclosure — is exactly what the pipeline will take. Nothing was published, nothing was charged.", true);
   });
 })();
 </script>
