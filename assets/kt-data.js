@@ -85,6 +85,16 @@ window.KT_DATA = {
    "blurb": "The first chapter of the Ledger of Visions. A theatrical teaser for the certified treatment DEADHEAD \u2014 final cut, live on KinRealm Pictures."
   },
   {
+   "id": "excellence-tax-teaser",
+   "title": "THE EXCELLENCE TAX \u2014 Official Teaser | Ledger of Visions Ch. 2",
+   "channel": "kinrealm-pictures",
+   "category": "trailers",
+   "duration": "1:41",
+   "age": "Founding upload",
+   "founding": true,
+   "blurb": "Darius Cole in his first credit, as The Lead. The theatrical teaser for THE EXCELLENCE TAX, Chapter 2 of the Ledger of Visions \u2014 approved and live on KinRealm Pictures."
+  },
+  {
    "id": "lethal-ledger-teaser",
    "title": "LETHAL LEDGER \u2014 Official Teaser | Ledger of Visions Ch. 16",
    "channel": "kinrealm-pictures",
@@ -244,7 +254,7 @@ window.KT_ESC = function (s) { return String(s).replace(/[&<>"']/g, function (m)
 window.KT_CARD = function (v) {
   var ch = window.KT_DATA.CHAN[v.channel];
   var badge = v.founding ? '<span class="badge founding">Founding upload</span>' : '<span class="badge sample">Sample</span>';
-  return '<article class="vcard"><a class="thumb" href="watch.html?v=' + v.id + '"><img src="assets/thumbs/' + v.id + '.svg" alt="' + window.KT_ESC(v.title) + '" loading="lazy"><span class="dur">' + v.duration + '</span>' + badge + '</a>' +
+  return '<article class="vcard"><a class="thumb" href="watch.html?v=' + v.id + '"><img src="assets/thumbs/' + v.id + (v.founding ? '.jpg' : '.svg') + '" alt="' + window.KT_ESC(v.title) + '" loading="lazy"><span class="dur">' + v.duration + '</span>' + badge + '</a>' +
     '<div class="vmeta"><a href="channel.html?ch=' + ch.id + '"><img class="avatar" src="assets/avatars/' + ch.id + '.svg" alt="" width="36" height="36"></a>' +
     '<div><h3><a href="watch.html?v=' + v.id + '">' + window.KT_ESC(v.title) + '</a></h3>' +
     '<p class="chan"><a href="channel.html?ch=' + ch.id + '">' + window.KT_ESC(ch.name) + '</a></p>' +
@@ -252,7 +262,7 @@ window.KT_CARD = function (v) {
 };
 window.KT_RAIL = function (v) {
   var ch = window.KT_DATA.CHAN[v.channel];
-  return '<a class="rail-item" href="watch.html?v=' + v.id + '"><span class="rail-thumb"><img src="assets/thumbs/' + v.id + '.svg" alt="" loading="lazy"><span class="dur">' + v.duration + '</span></span>' +
+  return '<a class="rail-item" href="watch.html?v=' + v.id + '"><span class="rail-thumb"><img src="assets/thumbs/' + v.id + (v.founding ? '.jpg' : '.svg') + '" alt="" loading="lazy"><span class="dur">' + v.duration + '</span></span>' +
     '<span class="rail-meta"><strong>' + window.KT_ESC(v.title) + '</strong><small>' + window.KT_ESC(ch.name) + ' · AI-generated</small></span></a>';
 };
 window.KT_CHIPS = function (active) {

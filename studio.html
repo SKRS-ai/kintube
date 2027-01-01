@@ -29,7 +29,7 @@
     <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Open navigation">&#9776;</button>
     <a class="brand" href="index.html" aria-label="KinTube home">
       <img src="assets/logo-mark.svg" alt="KinTube mark" width="38" height="38">
-      <span class="brand-name">Kin<em>Tube</em></span>
+      <span class="brand-text"><span class="brand-name">Kin<em>Tube</em></span><span class="tagline">Every video here is made by AI</span></span>
     </a>
     <form class="searchbar" action="search.html" method="get" role="search">
       <input type="search" name="q" placeholder="Search AI videos" aria-label="Search AI videos">
@@ -58,10 +58,34 @@
     <p class="lede">Signed in as <strong data-member-email></strong>. Your channel home on the tube: uploads, disclosures, and the audience you build — every video labeled AI, because that&rsquo;s the brand.</p>
     <div class="grid c3">
       <div class="card"><h3>Upload</h3><p>Put a new AI video on the tube. Disclosure first, always.</p><p><a class="btn small gold" href="upload.html">Upload a video</a></p></div>
-      <div class="card"><h3>Your videos</h3><p>Your uploads list here when the video pipeline lands — titles, categories, disclosures and view counts, managed by you.</p></div>
-      <div class="card"><h3>Your channel</h3><p>Your channel page is your public home: banner, avatar, about, and every video under your name.</p></div>
+      <div class="card"><h3>Your channel</h3><p>Your channel page is your public home: avatar, banner, about, and every video under your name. Set it up below.</p><p><a href="#channel-editor">Edit channel</a></p></div>
+      <div class="card"><h3>Your audience</h3><p>Subscribers and watch activity appear here when the platform&rsquo;s video pipeline opens. The studio never shows numbers it doesn&rsquo;t have.</p></div>
     </div>
-    <p class="form-note">Launch state: accounts are real platform accounts today; the video tables and storage bucket are the documented follow-on (see the build notes). The studio never shows numbers it doesn&rsquo;t have.</p>
+    <h2 style="margin-top:30px">Your videos</h2>
+    <div class="table-shell">
+      <table class="studio-table">
+        <thead><tr><th>Video</th><th>Visibility</th><th>Disclosure</th><th>Date</th><th>Views</th></tr></thead>
+        <tbody><tr><td colspan="5" class="empty-cell">No uploads yet. Your videos list here — title, thumbnail, visibility, disclosure state and views — the moment the video pipeline takes your first upload. <a href="upload.html">Upload one</a>.</td></tr></tbody>
+      </table>
+    </div>
+    <h2 style="margin-top:30px" id="channel-editor">Your channel</h2>
+    <form id="kt-channel" class="form-card" novalidate>
+      <label for="ch-name">Channel name</label>
+      <input type="text" id="ch-name" maxlength="60" placeholder="The name your videos publish under">
+      <label for="ch-handle">Handle</label>
+      <input type="text" id="ch-handle" maxlength="30" placeholder="@YourHandle">
+      <label for="ch-avatar">Avatar image (square PNG or JPG)</label>
+      <input type="file" id="ch-avatar" accept="image/png,image/jpeg">
+      <img class="avatar-preview" id="ch-avatar-preview" alt="Avatar preview" hidden>
+      <label for="ch-banner">Banner image (wide PNG or JPG, 2560&times;1440 recommended)</label>
+      <input type="file" id="ch-banner" accept="image/png,image/jpeg">
+      <img class="thumb-preview" id="ch-banner-preview" alt="Banner preview" hidden>
+      <label for="ch-about">About your channel</label>
+      <textarea id="ch-about" rows="4" maxlength="1000" placeholder="What you make, how you make it, and the AI tools you work with."></textarea>
+      <p style="margin-top:18px"><button class="btn gold" type="submit" id="ch-btn">Save channel</button></p>
+      <div class="form-msg" id="ch-msg" role="status"></div>
+    </form>
+    <p class="form-note">Launch state: accounts are real platform accounts today; the channel record, video tables and storage buckets are the documented follow-on (see the build notes) — every field above binds to that channel record the moment it lands. Until then, saving is held at this step and says so.</p>
     <p><button class="btn ghost" type="button" data-signout>Sign out</button></p>
   </div>
 </section>
@@ -120,15 +144,7 @@
     </div>
   </div>
 </footer>
-<!--SK-NETWORK-BAND-V5-->
-<aside class="sknb" aria-label="The Solomon Kin Network"><span class="sknb-adlabel">Advertisement</span>
-<style>.sknb{margin:0;padding:28px 16px 32px;border-top:1px solid rgba(140,140,140,.35);text-align:center;font-family:inherit;box-sizing:border-box}.sknb *{box-sizing:border-box}.sknb-title{font-size:12px;letter-spacing:.30em;text-transform:uppercase;font-weight:600;opacity:.72;margin:0 0 6px}.sknb-sub{font-size:12.5px;opacity:.62;margin:0 0 18px}.sknb-row{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 12px;max-width:1120px;margin:0 auto}.sknb-tile{display:flex;flex-direction:column;align-items:center;gap:7px;text-decoration:none;color:inherit;width:106px}.sknb-chip{display:flex;align-items:center;justify-content:center;width:98px;height:58px;background:#ffffff;border:1px solid rgba(120,120,120,.35);border-radius:10px;padding:7px;transition:transform .15s ease,box-shadow .15s ease}.sknb-tile:hover .sknb-chip,.sknb-tile:focus .sknb-chip{transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,0,0,.20)}.sknb-chip img{max-width:100%;max-height:100%;object-fit:contain;display:block}.sknb-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:12.5px;line-height:1.3;text-align:center;padding:0 2px}.sknb-name{font-size:10.5px;letter-spacing:.03em;line-height:1.35;opacity:.85;text-align:center}.sknb-sig{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 0 4px}.sknb-sig-rule{display:block;width:52px;height:2px;background:linear-gradient(90deg,transparent,#c9a227);border-radius:2px}.sknb-sig-rule:last-child{background:linear-gradient(90deg,#c9a227,transparent)}.sknb-signame{font-family:Georgia,'Times New Roman',serif;font-size:22px;font-weight:700;letter-spacing:.05em;margin:0;line-height:1.25}.sknb-ky{position:relative;max-width:760px;margin:22px auto 0;padding:18px 18px 20px;border:1px solid rgba(201,162,39,.55);border-radius:12px;background:rgba(201,162,39,.06);text-align:center}.sknb-ky-ad{position:absolute;top:-8px;right:14px;background:#111;color:#f2c230;font-size:9px;letter-spacing:.28em;text-transform:uppercase;padding:2px 8px;border-radius:8px;font-family:Arial,Helvetica,sans-serif}.sknb-ky-brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.sknb-ky-chip{display:flex;align-items:center;justify-content:center;width:40px;height:40px;background:#000;border:1px solid rgba(201,162,39,.7);border-radius:9px;padding:4px}.sknb-ky-chip img{max-width:100%;max-height:100%;display:block}.sknb-ky-powered{font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.85}.sknb-ky-powered strong{font-family:Georgia,'Times New Roman',serif;font-size:16px;letter-spacing:.02em;text-transform:none;opacity:1;color:inherit}.sknb-ky-line{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-style:italic;margin:12px 0 14px}.sknb-ky-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.sknb-ky-btn{display:inline-block;padding:10px 18px;border-radius:8px;text-decoration:none;font-size:13.5px;font-weight:700;letter-spacing:.02em;line-height:1.3;transition:transform .15s ease,box-shadow .15s ease}.sknb-ky-btn:hover,.sknb-ky-btn:focus{transform:translateY(-2px);box-shadow:0 5px 16px rgba(0,0,0,.22)}.sknb-ky-btn-solid{background:#f2c230;color:#111;border:1px solid #f2c230}.sknb-ky-btn-line{background:transparent;color:inherit;border:1px solid #c9a227}@media (max-width:560px){.sknb-signame{font-size:18px}.sknb-sig-rule{width:30px}.sknb-ky-btn{width:100%;max-width:340px}}.sknb{position:relative;margin:30px auto 38px;width:calc(100% - 32px);max-width:1180px;border:1px solid rgba(140,140,140,.45);border-radius:14px;background:rgba(127,127,127,.055);padding:32px 18px 36px}.sknb-adlabel{position:absolute;top:-9px;left:20px;background:#111;color:#f2c230;font-size:9.5px;letter-spacing:.30em;text-transform:uppercase;padding:3px 10px;border-radius:9px;font-family:Arial,Helvetica,sans-serif;font-weight:700}/* V4 logo legibility (Neo, Dec 31 2026) */.sknb-tile--tall .sknb-chip{height:94px;padding:6px}.sknb-tile--dark .sknb-chip{background:#062a44;border-color:rgba(6,42,68,.55)}.sknb-tile--wide{width:158px}.sknb-tile--wide .sknb-chip{width:150px;background:#0a0f1e;border-color:rgba(10,15,30,.55);padding:0;overflow:hidden}.sknb-tile--wide .sknb-chip img{width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;object-position:center}/* V5 tile standard (Neo, Dec 31 2026): logo only, no chip; contrast per ground */.sknb-chip{background:transparent;border:none;border-radius:0;padding:0;box-shadow:none}.sknb-tile:hover .sknb-chip,.sknb-tile:focus .sknb-chip{transform:translateY(-2px);box-shadow:none}.sknb-tile--tall .sknb-chip{height:94px;padding:0}.sknb-tile--dark .sknb-chip{background:transparent;border-color:transparent}.sknb-tile--wide .sknb-chip{width:150px;background:transparent;border-color:transparent;padding:0;overflow:hidden}</style>
-<div class="sknb-sig"><span class="sknb-sig-rule"></span><p class="sknb-signame">The Solomon Kin Network</p><span class="sknb-sig-rule"></span></div>
-<p class="sknb-sub">One family of brands — visit our sister companies.</p>
-<div class="sknb-row"><a class="sknb-tile" href="https://www.solomonkinllc.com/" aria-label="Solomon Kin LLC"><span class="sknb-chip"><img src="assets/llc-seal-light.png" alt="Solomon Kin LLC logo" loading="lazy"></span><span class="sknb-name">Solomon Kin LLC</span></a><a class="sknb-tile" href="https://www.solomonkinrecords.com/" aria-label="Solomon Kin Records"><span class="sknb-chip"><span class="sknb-word" style="color:#f0ead8">Solomon Kin Records</span></span><span class="sknb-name">Solomon Kin Records</span></a><a class="sknb-tile" href="https://solomonkinconstruction.com/" aria-label="Solomon Kin Construction"><span class="sknb-chip"><img src="https://solomonkinconstruction.com/favicon.svg" alt="Solomon Kin Construction logo" loading="lazy"></span><span class="sknb-name">Solomon Kin Construction</span></a><a class="sknb-tile sknb-tile--tall" href="https://harborlinkpartners.com/" aria-label="HarborLink Partners"><span class="sknb-chip"><img src="https://harborlinkpartners.com/HarborLinkPartners1.png" alt="HarborLink Partners logo" loading="lazy"></span><span class="sknb-name">HarborLink Partners</span></a><a class="sknb-tile sknb-tile--tall" href="https://realaiid.com/" aria-label="REALAiiD"><span class="sknb-chip"><img src="assets/realaiid-logo.png" alt="REALAiiD logo" loading="lazy"></span><span class="sknb-name">REALAiiD</span></a><a class="sknb-tile" href="https://realaimachines.com/" aria-label="REALAi Machines"><span class="sknb-chip"><img src="https://realaimachines.com/AIM.png" alt="REALAi Machines logo" loading="lazy"></span><span class="sknb-name">REALAi Machines</span></a><a class="sknb-tile" href="https://realaiterravc.com/" aria-label="REALAi Terra"><span class="sknb-chip"><img src="https://realaiterravc.com/terra-mark.svg" alt="REALAi Terra logo" loading="lazy"></span><span class="sknb-name">REALAi Terra</span></a><a class="sknb-tile" href="https://aiipvb.com/" aria-label="AI-IPVB"><span class="sknb-chip"><img src="https://aiipvb.com/favicon.svg" alt="AI-IPVB logo" loading="lazy"></span><span class="sknb-name">AI-IPVB</span></a><a class="sknb-tile" href="https://kinrealmpictures.com/" aria-label="KinRealm Pictures"><span class="sknb-chip"><img src="https://kinrealmpictures.com/assets/kinrealm-logo.svg" alt="KinRealm Pictures logo" loading="lazy"></span><span class="sknb-name">KinRealm Pictures</span></a><a class="sknb-tile" href="https://kinyellow.com/" aria-label="Kin Yellow"><span class="sknb-chip"><img src="https://kinyellow.com/favicon.svg" alt="Kin Yellow logo" loading="lazy"></span><span class="sknb-name">Kin Yellow</span></a><a class="sknb-tile" href="https://gcjcoffee.com/" aria-label="Global Citizen Joe"><span class="sknb-chip"><span class="sknb-word" style="color:#efe6da">Global Citizen Joe</span></span><span class="sknb-name">Global Citizen Joe</span></a><a class="sknb-tile sknb-tile--tall" href="https://tbblusa.org/" aria-label="Thin Black &amp; Brown Lines USA"><span class="sknb-chip"><img src="https://tbblusa.org/tbblusalogo.png" alt="Thin Black &amp; Brown Lines USA logo" loading="lazy"></span><span class="sknb-name">Thin Black &amp; Brown Lines USA</span></a></div>
-<div class="sknb-ky"><a class="sknb-ky-brand" href="https://kinyellow.com/" aria-label="Kin Yellow"><span class="sknb-ky-chip"><img src="https://kinyellow.com/favicon.svg" alt="Kin Yellow logo" loading="lazy"></span><span class="sknb-ky-powered">Powered by <strong>Kin Yellow</strong></span></a><p class="sknb-ky-line">Interested in advertising with Kin Yellow?</p><div class="sknb-ky-ctas"><a class="sknb-ky-btn sknb-ky-btn-solid" href="https://kinyellow.com/kinos-intake?type=registry">Register your business with Kin Yellow</a><a class="sknb-ky-btn sknb-ky-btn-line" href="https://kinyellow.com/advertise">Advertise with Kin Yellow</a></div></div>
-</aside>
-<!--/SK-NETWORK-BAND--><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="assets/kt-config.js"></script>
 <script src="assets/kt-auth.js"></script>
 <script src="assets/kt-data.js"></script>
@@ -158,6 +174,31 @@
 document.querySelector("[data-signout]").addEventListener("click", function () {
   if (window.KT) KT.signOut().then(function () { location.href = "index.html"; });
 });
+(function () {
+  function preview(inputId, imgId) {
+    var inp = document.getElementById(inputId), img = document.getElementById(imgId);
+    if (!inp || !img) return;
+    inp.addEventListener("change", function () {
+      var f = inp.files[0];
+      if (!f) { img.hidden = true; return; }
+      img.src = URL.createObjectURL(f); img.hidden = false;
+    });
+  }
+  preview("ch-avatar", "ch-avatar-preview");
+  preview("ch-banner", "ch-banner-preview");
+  var form = document.getElementById("kt-channel");
+  if (!form) return;
+  form.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var msg = document.getElementById("ch-msg");
+    function show(t, ok) { msg.textContent = t; msg.className = "form-msg " + (ok ? "ok" : "err"); }
+    var name = document.getElementById("ch-name").value.trim();
+    var handle = document.getElementById("ch-handle").value.trim();
+    if (!name) { show("Give your channel a name first.", false); return; }
+    if (handle && handle.charAt(0) !== "@") { show("Handles start with @ — e.g. @YourHandle.", false); return; }
+    show("Held at the channel step: the KinTube channel record (platform channel table + image storage) is the build's documented follow-on. Your channel name, handle, images and about text are exactly what that record will take — nothing was published or changed yet.", true);
+  });
+})();
 </script>
 </body>
 </html>

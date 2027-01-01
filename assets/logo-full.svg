@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 96" role="img" aria-label="KinTube">
-<rect x="4" y="14" width="88" height="68" rx="16" fill="#0d1330"/>
-<rect x="4" y="14" width="88" height="68" rx="16" fill="none" stroke="#d4af37" stroke-width="3"/>
-<path d="M40 32 L68 48 L40 64 Z" fill="#f2c230"/>
-<text x="112" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#f5f1e6">Kin<tspan fill="#f2c230">Tube</tspan></text>
+<rect x="4" y="14" width="88" height="68" rx="16" fill="#000000"/>
+<rect x="4" y="14" width="88" height="68" rx="16" fill="none" stroke="#ffd21f" stroke-width="3"/>
+<path d="M40 32 L68 48 L40 64 Z" fill="#ffd21f"/>
+<text x="112" y="62" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" fill="#f5f1e6">Kin<tspan fill="#ffd21f">Tube</tspan></text>
 </svg>

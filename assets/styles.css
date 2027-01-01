@@ -1,9 +1,11 @@
-/* KinTube — tube-native dark theme. Navy-black ground, Kin gold
-   signal, white text. One stylesheet for the whole property. */
+/* KinTube — tube-native dark theme. Pure black ground (Neo's
+   directive, Jan 1, 2027), bright-yellow signal, white text.
+   Navy survives only as an accent inside artwork, never as the
+   page ground. One stylesheet for the whole property. */
 :root{
-  --bg:#0b0e17; --bg2:#0d1330; --panel:#12172a; --panel2:#171e38;
-  --line:rgba(160,170,220,.16); --text:#f2f0e9; --muted:#a7adc4;
-  --gold:#d4af37; --gold2:#f2c230; --gold-ink:#11131f;
+  --bg:#000000; --bg2:#0a0a0c; --panel:#101012; --panel2:#17171a;
+  --line:rgba(255,255,255,.14); --text:#f2f0e9; --muted:#a3a3ab;
+  --gold:#d4af37; --gold2:#ffd21f; --gold-ink:#11131f;
   --radius:12px; --wrap:1280px;
 }
 *{box-sizing:border-box}
@@ -26,13 +28,15 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .empty-note{color:var(--muted);border:1px dashed var(--line);border-radius:var(--radius);padding:16px}
 
 /* ---------- header ---------- */
-.site-header{position:sticky;top:0;z-index:50;background:rgba(11,14,23,.96);
+.site-header{position:sticky;top:0;z-index:50;background:rgba(0,0,0,.96);
   border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
 .header-inner{display:flex;align-items:center;gap:16px;max-width:1440px;margin:0 auto;padding:10px 18px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--text)}
 .brand:hover{text-decoration:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
 .brand-name{font-family:Georgia,serif;font-weight:700;font-size:1.45rem;color:var(--text)}
 .brand-name em{font-style:normal;color:var(--gold2)}
+.tagline{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold2);font-weight:700;white-space:nowrap}
 .searchbar{display:flex;flex:1;max-width:560px;margin:0 auto}
 .searchbar input{flex:1;background:var(--panel);border:1px solid var(--line);border-right:none;
   border-radius:20px 0 0 20px;padding:9px 16px;color:var(--text);font-size:.95rem}
@@ -53,10 +57,12 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .btn.light{background:#e9e6da;color:var(--gold-ink);border-color:#e9e6da}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
 
-/* ---------- hero & chips ---------- */
-.hero-strip{background:linear-gradient(135deg,var(--bg2),#131c48 55%,#0b0e17);
-  border-bottom:1px solid var(--line);padding:44px 0 36px}
-.hero-strip h1 em{font-style:normal;color:var(--gold2)}
+/* ---------- chips & front-page heading ---------- */
+/* The front page opens on the videos (Neo's directive, Jan 1,
+   2027): header, category chips, then the grid — no hero block.
+   The founding grid's heading carries the page's single H1,
+   sized like a section heading. */
+.section-h1{font-size:1.45rem;margin-top:8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;max-width:var(--wrap);margin:18px auto 0;padding:0 20px}
 .chip{background:var(--panel2);color:var(--text);border:1px solid var(--line);
   border-radius:8px;padding:6px 13px;font-size:.88rem}
@@ -73,7 +79,7 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .badge{position:absolute;left:8px;bottom:8px;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;
   padding:3px 8px;border-radius:6px;font-weight:700}
 .badge.founding{background:var(--gold2);color:var(--gold-ink)}
-.badge.sample{background:rgba(10,12,24,.85);color:#cfd4ea;border:1px solid var(--line)}
+.badge.sample{background:rgba(0,0,0,.85);color:#e6e6e6;border:1px solid var(--line)}
 .vmeta{display:flex;gap:11px;margin-top:11px}
 .avatar{border-radius:50%;flex:none}
 .vmeta h3{font-family:inherit;font-size:.98rem;margin:0 0 3px;line-height:1.35}
@@ -165,6 +171,24 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .form-msg.ok{color:#8fe3a8}.form-msg.err{color:#ff9d9d}
 .disclosure-box{border:1px solid rgba(212,175,55,.5);border-radius:var(--radius);margin-top:22px;padding:6px 18px 18px}
 .disclosure-box legend{color:var(--gold2);font-weight:700;padding:0 8px}
+.thumb-box,.vis-box{border:1px solid var(--line);border-radius:var(--radius);margin-top:22px;padding:6px 18px 18px}
+.thumb-box legend,.vis-box legend{color:var(--text);font-weight:700;padding:0 8px}
+.dropzone{border:2px dashed rgba(255,210,31,.45);border-radius:var(--radius);padding:22px;text-align:center;background:#050505}
+.dropzone.over{border-color:var(--gold2);background:#0d0d05}
+.dz-title{font-weight:700;font-size:1.05rem;margin:0 0 4px}
+.dz-sub{color:var(--muted);font-size:.88rem;margin:0 0 12px}
+.file-meta{color:var(--muted);font-size:.88rem;margin:10px 0 0}
+.thumb-preview{display:block;max-width:320px;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;margin-top:12px;border:1px solid var(--line)}
+.avatar-preview{display:block;width:96px;height:96px;object-fit:cover;border-radius:50%;margin-top:12px;border:1px solid var(--line)}
+.frame-choices{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.frame-choices img{width:160px;aspect-ratio:16/9;object-fit:cover;border-radius:9px;border:2px solid var(--line);cursor:pointer}
+.frame-choices img:hover{border-color:var(--gold)}
+.frame-choices img.sel{border-color:var(--gold2)}
+.table-shell{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+.studio-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.studio-table th{text-align:left;padding:12px 16px;color:var(--gold2);border-bottom:1px solid var(--line);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.studio-table td{padding:12px 16px;border-bottom:1px solid var(--line)}
+.studio-table .empty-cell{color:var(--muted);text-align:center;padding:26px 16px}
 .check{display:flex;gap:10px;align-items:flex-start;font-weight:400}
 .check input{margin-top:4px}
 .textlink{background:none;border:none;color:var(--gold2);cursor:pointer;font:inherit;padding:0}
@@ -173,7 +197,7 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 [data-gate].open{display:block}
 
 /* ---------- footer ---------- */
-.site-footer{border-top:1px solid var(--line);margin-top:44px;background:#090c14}
+.site-footer{border-top:1px solid var(--line);margin-top:44px;background:#000000}
 .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:26px;padding:34px 0 10px}
 .site-footer h4{font-size:.85rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin:0 0 12px}
 .site-footer ul{list-style:none;margin:0;padding:0}
@@ -191,7 +215,7 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
   .nav-toggle{display:block}
   .searchbar{display:none}
   .searchbar.big{display:flex}
-  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#0d1120;
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;background:#050505;
     flex-direction:column;align-items:flex-start;padding:16px 20px;border-bottom:1px solid var(--line)}
   .nav-links.open{display:flex}
   .site-header{position:relative}

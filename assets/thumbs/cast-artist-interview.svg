@@ -4,10 +4,10 @@
 </linearGradient></defs>
 <rect width="640" height="360" fill="url(#g)"/>
 <circle cx="530" cy="70" r="120" fill="hsl(24,70%,45%)" opacity="0.16"/>
-<circle cx="90" cy="300" r="90" fill="#d4af37" opacity="0.10"/>
+<circle cx="90" cy="300" r="90" fill="#ffd21f" opacity="0.10"/>
 <text x="36" y="150" font-family="Georgia,serif" font-size="40" font-weight="700" fill="#f5f1e6">The Artist Interview</text>
-<text x="36" y="196" font-family="Arial,sans-serif" font-size="21" letter-spacing="3" fill="#d4af37">AI CHARACTERS</text>
-<rect x="36" y="286" width="52" height="38" rx="9" fill="#d4af37"/>
-<path d="M54 296 L76 305 L54 314 Z" fill="#0b0e17"/>
+<text x="36" y="196" font-family="Arial,sans-serif" font-size="21" letter-spacing="3" fill="#ffd21f">AI CHARACTERS</text>
+<rect x="36" y="286" width="52" height="38" rx="9" fill="#ffd21f"/>
+<path d="M54 296 L76 305 L54 314 Z" fill="#000000"/>
 <text x="100" y="312" font-family="Arial,sans-serif" font-size="19" fill="#e8e4d8">KinTube · AI Video</text>
 </svg>
