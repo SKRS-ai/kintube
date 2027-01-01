@@ -32,6 +32,15 @@
       same treatment — there is one watch template and one layer.
    6. LABELED: "Advertisement · <the promoted video's title>", and
       clicking the promo opens that video's watch page.
+   7. SOUND (Neo, Jan 1, 2027, 1:53 AM): promos play WITH SOUND —
+      the promoted video's own audio (score + narration) is heard
+      for the segment, at full volume. The promo player offers NO
+      mute/volume control; the viewer's only control during the
+      promo is the skip. The feature player behind it keeps its
+      full native controls, volume included, untouched. (If a
+      browser rejects unmuted playback despite the click-led watch
+      flow, the layer falls back to muted playback rather than no
+      playback — see playPreroll.)
 
    PRECEDENCE: God Mode campaigns still rule when they are real.
    An active EXTERNAL (non-house) campaign for the placement serves
@@ -235,8 +244,26 @@
       } else {
         els.adVideo.src = ad.creative_url;
       }
+      /* SOUND (doctrine rule 7): force the ad element unmuted at
+         full volume, and strip any controls so no mute/volume
+         affordance exists during the promo — the skip control is
+         the viewer's only control. The watch flow starts from a
+         viewer click, so unmuted playback should be permitted; if
+         the browser still rejects the unmuted play(), fall back
+         to muted playback rather than no playback (the segment
+         still runs; the skip timer and the safety net carry it). */
+      els.adVideo.removeAttribute("muted");
+      els.adVideo.muted = false;
+      els.adVideo.defaultMuted = false;
+      try { els.adVideo.volume = 1; } catch (e) {}
+      els.adVideo.removeAttribute("controls");
+      els.adVideo.controls = false;
       var p = els.adVideo.play();
-      if (p && p.catch) p.catch(function () { /* muted-autoplay rules: the skip timer and the safety net carry it */ });
+      if (p && p.catch) p.catch(function () {
+        els.adVideo.muted = true; /* unmuted play rejected — muted fallback, see note above */
+        var p2 = els.adVideo.play();
+        if (p2 && p2.catch) p2.catch(function () { /* the skip timer and the safety net carry it */ });
+      });
     });
   }
 
