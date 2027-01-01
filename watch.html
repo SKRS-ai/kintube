@@ -101,7 +101,7 @@
             <button class="pc-btn pc-text-btn" type="button" data-cc-btn aria-haspopup="true" aria-expanded="false">CC</button>
             <span class="pc-menu" data-cc-menu role="menu" hidden></span>
           </span>
-          <button class="pc-btn pc-text-btn" type="button" data-autoplay-btn aria-pressed="true" title="Autoplay — roll the top suggestion when this video ends">Autoplay</button>
+          <button class="pc-btn pc-text-btn" type="button" data-autoplay-btn aria-pressed="true" title="Autoplay — when this video ends, roll the next from the site-wide shuffle: every video on the site, in random order, none repeated until all have played">Autoplay</button>
           <button class="pc-btn" type="button" data-theater-btn aria-pressed="false" aria-label="Theater mode" title="Theater mode">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>
           </button>
@@ -239,6 +239,7 @@
 <script src="assets/kt-ask.js"></script>
 <script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
+<script src="assets/kt-queue.js"></script>
 <script src="assets/site.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -252,8 +253,12 @@ if ("serviceWorker" in navigator) {
 (function () {
   var params = new URLSearchParams(location.search);
   var id = params.get("v");
-  var v = window.KT_DATA.BY_ID[id] || window.KT_DATA.VIDEOS[0];
-  var ch = window.KT_DATA.CHAN[v.channel];
+  /* The page renders around one video + its channel, resolved at
+     the foot of this script: a seed id renders at once; an id
+     with no seed entry is a catalog id (a member upload) and
+     resolves against the platform catalog first (autoplay
+     rework, Jan 1, 2027). */
+  function run(v, ch) {
   document.title = v.title + " — AI Premieres";
   /* Embed mode + timed links (sharing pass, Jan 1, 2027):
      ?embed=1 renders the chromeless player the share sheet's
@@ -274,16 +279,27 @@ if ("serviceWorker" in navigator) {
       if (el2) el2.href = "watch.html?v=" + v.id;
     }
   }
-  /* Up-next suggestions (watch-experience pass, Jan 1, 2027):
-     this channel's other videos first, then the wider library,
-     the current video always excluded. The rail below renders
-     this list; its first PLAYABLE entry is also the autoplay
-     target the player rolls when this feature ends. */
-  var next = window.KT_DATA.VIDEOS.filter(function (x) { return x.id !== v.id && x.channel === v.channel; })
-    .concat(window.KT_DATA.VIDEOS.filter(function (x) { return x.id !== v.id && x.channel !== v.channel; }))
-    .slice(0, 8);
-  var autoNext = next.filter(function (x) { return !!x.src; })[0] || null;
-  var thumbUrl = "assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg");
+  /* Autoplay + Up next (AUTOPLAY REWORK, Jan 1, 2027; Neo's
+     direction, 2:58 AM): the queue is a SITE-WIDE SHUFFLE-BAG —
+     every playable video on the site (the seed library plus the
+     platform's live catalog, member uploads included), in random
+     order, none repeated until all have played. assets/
+     kt-queue.js owns it: prepare() marks this video played,
+     absorbs any new arrivals into the running cycle, and answers
+     with the autoplay target and the rail's contents — the
+     queue's actual upcoming order, so what the viewer sees is
+     what will play. The same-channel suggestion list this
+     replaces is gone. Embed mode never queues. */
+  var queueReady = (!embedMode && window.KT_QUEUE)
+    ? window.KT_QUEUE.prepare(v.id)
+    : Promise.resolve(null);
+  queueReady.then(function (q) {
+    var railEl = document.querySelector("[data-upnext]");
+    if (railEl && q && q.upcoming.length) {
+      railEl.innerHTML = q.upcoming.map(window.KT_QUEUE.railItem).join("");
+    }
+  });
+  var thumbUrl = v.thumbAbs || "assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg");
   document.querySelector("[data-poster]").src = thumbUrl;
   document.querySelector("[data-poster]").alt = v.title;
   /* Real playback (master-profile pass, Jan 1, 2027): a video with a
@@ -342,8 +358,14 @@ if ("serviceWorker" in navigator) {
       var bar = document.querySelector("[data-controls]");
       if (bar && window.KT_PLAYER) {
         bar.hidden = false;
-        window.KT_PLAYER.attach(vid, bar, document.querySelector("[data-player]"), {
-          nextUrl: embedMode ? null : (autoNext ? "watch.html?v=" + autoNext.id : null)
+        /* The bar waits for the queue: the autoplay target is the
+           shuffle-bag's head, known once prepare() settles (the
+           pre-roll above usually covers the wait; the promise is
+           seed-fast when the platform is silent). */
+        queueReady.then(function (q) {
+          window.KT_PLAYER.attach(vid, bar, document.querySelector("[data-player]"), {
+            nextUrl: embedMode ? null : (q ? q.nextUrl : null)
+          });
         });
       }
     };
@@ -366,7 +388,15 @@ if ("serviceWorker" in navigator) {
   document.querySelector("[data-vtitle]").textContent = v.title;
   var chip = document.querySelector("[data-chan-chip]");
   chip.href = "channel.html?ch=" + ch.id;
-  document.querySelector("[data-chan-avatar]").src = "assets/avatars/" + ch.id + ".svg";
+  var chanAvatar = document.querySelector("[data-chan-avatar]");
+  chanAvatar.src = "assets/avatars/" + ch.id + ".svg";
+  if (ch.catalog) {
+    /* A member channel has no seed avatar file and no seed
+       channel page: the chip shows the site mark instead, and
+       does not link into a seed channel that is not theirs. */
+    chanAvatar.onerror = function () { chanAvatar.onerror = null; chanAvatar.src = "assets/logo-mark.svg"; };
+    chip.removeAttribute("href");
+  }
   var nameEl = document.querySelector("[data-chan-name]");
   nameEl.textContent = ch.name;
   if (ch.verified) nameEl.insertAdjacentHTML("beforeend", ' <span class="verified-badge" title="Verified channel" aria-label="Verified channel">&#10003;</span>');
@@ -421,7 +451,23 @@ if ("serviceWorker" in navigator) {
     ev.preventDefault();
     document.querySelector("[data-comment-note]").textContent = "Comments open with the video pipeline — your account is ready when it does.";
   });
-  document.querySelector("[data-upnext]").innerHTML = next.map(window.KT_RAIL).join("");
+  }
+  /* Resolution: a seed id renders now; an unknown id is a
+     catalog id (a member upload) when the platform knows it,
+     and otherwise lands on the founding fallback this page has
+     always used for a bad id. */
+  var seedV = id ? window.KT_DATA.BY_ID[id] : null;
+  if (seedV) {
+    run(seedV, window.KT_DATA.CHAN[seedV.channel]);
+  } else if (id && window.KT_QUEUE) {
+    window.KT_QUEUE.catalogVideo(id).then(function (pair) {
+      if (pair) run(pair.v, pair.ch);
+      else { var f = window.KT_DATA.VIDEOS[0]; run(f, window.KT_DATA.CHAN[f.channel]); }
+    });
+  } else {
+    var f0 = window.KT_DATA.VIDEOS[0];
+    run(f0, window.KT_DATA.CHAN[f0.channel]);
+  }
 })();
 </script>
 </body>
