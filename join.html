@@ -53,20 +53,35 @@
   <p class="eyebrow">Join</p>
   <h1>Join AI Premieres — free</h1>
   <p class="lede">One account on the Solomon Kin platform — the same identity the whole network knows — and a channel of your own on the AI-only tube. Joining is free, uploading is free, and there is no card step. Ever.</p>
+  <div class="verify-steps">
+    <p><strong>How joining works — the YouTube way, in three steps:</strong></p>
+    <ol>
+      <li><strong>Create your account</strong> with the customary information below — your name, email, password, channel name, your unique @handle, and your date of birth.</li>
+      <li><strong>Verify your email.</strong> We send a confirmation email; follow its link. Until then your account is <em>unverified</em>.</li>
+      <li><strong>Verified means verified.</strong> A confirmed email puts the checkmark on your channel — and only verified accounts can upload. No checkmark, no upload: that rule protects the whole tube.</li>
+    </ol>
+  </div>
   <div class="form-card" style="margin-top:24px">
     <form id="kt-join" novalidate>
-      <label for="rg-name">Your name</label>
+      <label for="rg-name">Your full name</label>
       <input type="text" id="rg-name" autocomplete="name" required>
-      <label for="rg-channel">Channel name</label>
-      <input type="text" id="rg-channel" autocomplete="organization" placeholder="The name your videos publish under">
       <label for="rg-email">Email</label>
       <input type="email" id="rg-email" autocomplete="email" required>
       <label for="rg-pass">Password</label>
       <input type="password" id="rg-pass" autocomplete="new-password" required>
+      <label for="rg-channel">Channel name</label>
+      <input type="text" id="rg-channel" autocomplete="organization" placeholder="The name your videos publish under">
+      <label for="rg-handle">Your @handle</label>
+      <input type="text" id="rg-handle" autocomplete="username" placeholder="@YourHandle" required>
+      <p class="form-note" id="rg-handle-note">3–24 characters: letters, numbers and underscores. It is uniquely yours — the form checks the format and the handles already on the tube; the platform database enforces uniqueness for every account when your channel is created.</p>
+      <label for="rg-dob">Date of birth</label>
+      <input type="date" id="rg-dob" autocomplete="bday" required>
+      <p class="form-note">You must be at least 13 to hold an AI Premieres account — the customary rule, and ours.</p>
+      <label class="check"><input type="checkbox" id="rg-terms" required> <span>I accept the <a href="terms.html">Terms</a> and the <a href="content-rules.html">Content Rules</a> — AI-only, disclosed, all-ages — and I understand my email must be verified before I can upload.</span></label>
       <p style="margin-top:18px"><button class="btn gold" type="submit" id="rg-btn">Create my account</button></p>
       <div class="form-msg" id="rg-msg" role="status"></div>
     </form>
-    <p class="form-note">Already registered — here or on any network site? The account is one and the same: <a href="login.html">sign in</a>. By joining you accept the <a href="terms.html">Terms</a> and the <a href="content-rules.html">Content Rules</a> — AI-only, disclosed, all-ages.</p>
+    <p class="form-note">Already registered — here or on any network site? The account is one and the same: <a href="login.html">sign in</a>.</p>
   </div>
 </section>
 
@@ -135,7 +150,22 @@
   var form = document.getElementById("kt-join");
   var msg = document.getElementById("rg-msg");
   var btn = document.getElementById("rg-btn");
+  var handleInput = document.getElementById("rg-handle");
+  var handleNote = document.getElementById("rg-handle-note");
+  var TAKEN = ["nehemiahbrown", "kinrealmpictures", "castaistars", "solomonkinrecords", "pixelforge", "auntiebot", "deepfielddocs"];
   function show(t, ok) { msg.textContent = t; msg.className = "form-msg " + (ok ? "ok" : "err"); }
+  function cleanHandle(raw) { return raw.trim().replace(/^@+/, ""); }
+  function handleProblem(raw) {
+    var h = cleanHandle(raw);
+    if (!h) return "Choose your @handle — it is your channel's permanent address on the tube.";
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(h)) return "Handles run 3–24 characters: letters, numbers and underscores only.";
+    if (TAKEN.indexOf(h.toLowerCase()) !== -1) return "@" + h + " is already on the tube — handles are unique; pick another.";
+    return null;
+  }
+  handleInput.addEventListener("blur", function () {
+    var p = handleProblem(handleInput.value);
+    handleNote.textContent = p || ("@" + cleanHandle(handleInput.value) + " — format good, and not among the handles already on the tube. Final uniqueness is enforced by the platform when your channel is created.");
+  });
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     if (!window.KT || !KT.isConfigured()) { show(KT ? KT.configProblem() : "The member platform could not be loaded.", false); return; }
@@ -143,16 +173,26 @@
     var chan = document.getElementById("rg-channel").value.trim();
     var email = document.getElementById("rg-email").value.trim();
     var pass = document.getElementById("rg-pass").value;
+    var dob = document.getElementById("rg-dob").value;
     if (!name || !email || !pass) { show("Complete your name, email and password, then create the account.", false); return; }
+    var hp = handleProblem(handleInput.value);
+    if (hp) { show(hp, false); handleInput.focus(); return; }
+    var handle = "@" + cleanHandle(handleInput.value);
+    if (!dob) { show("Add your date of birth — it is part of the customary account record.", false); return; }
+    var born = new Date(dob + "T00:00:00");
+    var age = (Date.now() - born.getTime()) / 31557600000;
+    if (isNaN(age) || age < 13) { show("You must be at least 13 to hold an AI Premieres account.", false); return; }
+    if (age > 120) { show("That date of birth doesn't look right — check it and try again.", false); return; }
+    if (!document.getElementById("rg-terms").checked) { show("Accept the Terms and Content Rules to create the account.", false); return; }
     btn.disabled = true;
-    KT.signUp(name, email, pass, chan).then(function (res) {
+    KT.signUp(name, email, pass, chan, { handle: handle, dob: dob }).then(function (res) {
       btn.disabled = false;
       if (res.error) { show(KT.friendlyError(res.error), false); return; }
       if (res.data && res.data.session) {
-        show("Your account is created and confirmed. Opening your studio…", true);
+        show("Your account is created and your email is confirmed — the checkmark is yours and uploads are unlocked. Opening your studio…", true);
         setTimeout(function () { location.href = "studio.html"; }, 900);
       } else {
-        show("Your account is created. Open the confirmation email we just sent and follow its link, then sign in.", true);
+        show("Account created — step 2: verify your email. Open the confirmation email we just sent and follow its link; your channel carries the verified checkmark once you do, and uploads unlock then. Then sign in.", true);
         form.reset();
       }
     }).catch(function (e) { btn.disabled = false; show(KT.friendlyError(e), false); });

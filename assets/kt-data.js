@@ -8,6 +8,17 @@
 window.KT_DATA = {
  "CHANNELS": [
   {
+   "id": "nehemiah-brown",
+   "name": "Nehemiah Brown",
+   "handle": "@NehemiahBrown",
+   "subs": "Owner \u00b7 Admin \u2014 Verified",
+   "founding": true,
+   "owner": true,
+   "role": "owner",
+   "verified": true,
+   "about": "Nehemiah M. Brown \u2014 founder of Solomon Kin LLC and the account holder of AI Premieres. This is the flagship channel of the tube, run by its owner: the founding library premieres here \u2014 the KinRealm Pictures teaser slate and the Cast AI Stars films \u2014 every one AI-generated, disclosed on the record, and carrying its thumbnail, the house rules from day one. KinRealm Pictures and Cast AI Stars are his studios; this channel is the man himself."
+  },
+  {
    "id": "kinrealm-pictures",
    "name": "KinRealm Pictures",
    "handle": "@KinRealmPictures",
@@ -77,72 +88,79 @@ window.KT_DATA = {
   {
    "id": "deadhead-teaser",
    "title": "DEADHEAD \u2014 Official Teaser | Ledger of Visions Ch. 1",
-   "channel": "kinrealm-pictures",
+   "channel": "nehemiah-brown",
    "category": "trailers",
    "duration": "2:11",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "The first chapter of the Ledger of Visions. A theatrical teaser for the certified treatment DEADHEAD \u2014 final cut, live on KinRealm Pictures."
+   "blurb": "The first chapter of the Ledger of Visions. A theatrical teaser for the certified treatment DEADHEAD \u2014 final cut, live on KinRealm Pictures.",
+   "src": "https://www.kinrealmpictures.com/videos/deadhead-teaser.mp4"
   },
   {
    "id": "excellence-tax-teaser",
    "title": "THE EXCELLENCE TAX \u2014 Official Teaser | Ledger of Visions Ch. 2",
-   "channel": "kinrealm-pictures",
+   "channel": "nehemiah-brown",
    "category": "trailers",
    "duration": "1:41",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "Darius Cole in his first credit, as The Lead. The theatrical teaser for THE EXCELLENCE TAX, Chapter 2 of the Ledger of Visions \u2014 approved and live on KinRealm Pictures."
+   "blurb": "Darius Cole in his first credit, as The Lead. The theatrical teaser for THE EXCELLENCE TAX, Chapter 2 of the Ledger of Visions \u2014 approved and live on KinRealm Pictures.",
+   "src": "https://www.kinrealmpictures.com/videos/excellence-tax-teaser.mp4"
   },
   {
    "id": "lethal-ledger-teaser",
    "title": "LETHAL LEDGER \u2014 Official Teaser | Ledger of Visions Ch. 16",
-   "channel": "kinrealm-pictures",
+   "channel": "nehemiah-brown",
    "category": "trailers",
    "duration": "2:22",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "Malachi and Black Beauty. The theatrical teaser for LETHAL LEDGER, Chapter 16 of the Ledger of Visions \u2014 final cut."
+   "blurb": "Malachi and Black Beauty. The theatrical teaser for LETHAL LEDGER, Chapter 16 of the Ledger of Visions \u2014 final cut.",
+   "src": "https://www.kinrealmpictures.com/videos/lethal-ledger-teaser.mp4"
   },
   {
    "id": "mothers-mercy-teaser",
    "title": "MOTHER'S MERCY \u2014 Official Teaser | Ledger of Visions Ch. 19",
-   "channel": "kinrealm-pictures",
+   "channel": "nehemiah-brown",
    "category": "trailers",
    "duration": "1:49",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "The theatrical teaser for MOTHER'S MERCY, Chapter 19 of the Ledger of Visions \u2014 approved and live."
+   "blurb": "The theatrical teaser for MOTHER'S MERCY, Chapter 19 of the Ledger of Visions \u2014 approved and live.",
+   "src": "https://www.kinrealmpictures.com/videos/mothers-mercy-teaser.mp4"
   },
   {
    "id": "obsidian-teaser",
    "title": "OBSIDIAN: The Black Box \u2014 Official Teaser",
-   "channel": "kinrealm-pictures",
+   "channel": "nehemiah-brown",
    "category": "trailers",
    "duration": "1:49",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "Leo, the black cat, and the mirror that tells the truth. The official teaser for OBSIDIAN \u2014 now in production as the network's first full-length AI feature."
+   "blurb": "Leo, the black cat, and the mirror that tells the truth. The official teaser for OBSIDIAN \u2014 now in production as the network's first full-length AI feature.",
+   "src": "https://www.kinrealmpictures.com/videos/obsidian-teaser.mp4"
   },
   {
    "id": "cast-presenter",
    "title": "Cast AI Stars \u2014 The Presenter Explains the Registry",
-   "channel": "cast-ai-stars",
+   "channel": "nehemiah-brown",
    "category": "ai-characters",
    "duration": "3:32",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "The Cast AI Stars presenter walks the registry: how an AI character is certified, sealed, and credited \u2014 the birth record of a star."
+   "blurb": "The Cast AI Stars presenter walks the registry: how an AI character is certified, sealed, and credited \u2014 the birth record of a star.",
+   "src": "https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4"
   },
   {
    "id": "cast-artist-interview",
    "title": "The Artist Interview \u2014 Why Creators Register Their Characters",
-   "channel": "cast-ai-stars",
+   "channel": "nehemiah-brown",
    "category": "ai-characters",
    "duration": "2:21",
    "age": "Founding upload",
    "founding": true,
-   "blurb": "An independent animator presents his character and the two years of craft behind him \u2014 and why he registered him with Cast AI Stars."
+   "blurb": "An independent animator presents his character and the two years of craft behind him \u2014 and why he registered him with Cast AI Stars.",
+   "src": "https://skrs-ai.github.io/castaistars/videos/cast-artist-interview.mp4"
   },
   {
    "id": "rubicon-theme",
@@ -152,7 +170,8 @@ window.KT_DATA = {
    "duration": "1:58",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample listing \u2014 a music-video preview in the Rubicon world, shown as an example of a founding-network music upload."
+   "blurb": "Sample listing \u2014 a music-video preview in the Rubicon world, shown as an example of a founding-network music upload.",
+   "src": null
   },
   {
    "id": "pf-clockwork-fox",
@@ -162,7 +181,8 @@ window.KT_DATA = {
    "duration": "4:07",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a wordless AI animated short about a fox who winds the moon, shown as an example upload."
+   "blurb": "Sample video \u2014 a wordless AI animated short about a fox who winds the moon, shown as an example upload.",
+   "src": null
   },
   {
    "id": "pf-fox-making",
@@ -172,7 +192,8 @@ window.KT_DATA = {
    "duration": "8:44",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a behind-the-scenes tour of an AI animation pipeline, shown as an example upload."
+   "blurb": "Sample video \u2014 a behind-the-scenes tour of an AI animation pipeline, shown as an example upload.",
+   "src": null
   },
   {
    "id": "ab-pancake-song",
@@ -182,7 +203,8 @@ window.KT_DATA = {
    "duration": "3:15",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a family-safe AI cooking comedy, shown as an example upload."
+   "blurb": "Sample video \u2014 a family-safe AI cooking comedy, shown as an example upload.",
+   "src": null
   },
   {
    "id": "ab-60sec-soup",
@@ -192,7 +214,8 @@ window.KT_DATA = {
    "duration": "0:58",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a one-minute AI cooking short, shown as an example upload."
+   "blurb": "Sample video \u2014 a one-minute AI cooking short, shown as an example upload.",
+   "src": null
   },
   {
    "id": "df-tide-lines",
@@ -202,7 +225,8 @@ window.KT_DATA = {
    "duration": "2:34",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a short AI documentary portrait of a working coastline, shown as an example upload."
+   "blurb": "Sample video \u2014 a short AI documentary portrait of a working coastline, shown as an example upload.",
+   "src": null
   },
   {
    "id": "pf-neon-harbor",
@@ -212,7 +236,8 @@ window.KT_DATA = {
    "duration": "5:21",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a photoreal live-action AI scene study, shown as an example upload."
+   "blurb": "Sample video \u2014 a photoreal live-action AI scene study, shown as an example upload.",
+   "src": null
   },
   {
    "id": "pf-static-bloom",
@@ -222,7 +247,8 @@ window.KT_DATA = {
    "duration": "1:37",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 an experimental AI visual study, shown as an example upload."
+   "blurb": "Sample video \u2014 an experimental AI visual study, shown as an example upload.",
+   "src": null
   },
   {
    "id": "df-fathers-workshop",
@@ -232,7 +258,8 @@ window.KT_DATA = {
    "duration": "6:02",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a short AI drama about a father's workshop, shown as an example upload."
+   "blurb": "Sample video \u2014 a short AI drama about a father's workshop, shown as an example upload.",
+   "src": null
   },
   {
    "id": "pf-starlight-parade",
@@ -242,7 +269,33 @@ window.KT_DATA = {
    "duration": "3:48",
    "age": "Sample",
    "founding": false,
-   "blurb": "Sample video \u2014 a brief AI sci-fi vignette, shown as an example upload."
+   "blurb": "Sample video \u2014 a brief AI sci-fi vignette, shown as an example upload.",
+   "src": null
+  }
+ ],
+ "PLAYLISTS": [
+  {
+   "id": "kinrealm-teasers",
+   "title": "KinRealm Teasers",
+   "channel": "nehemiah-brown",
+   "note": "The Ledger of Visions teaser slate from KinRealm Pictures \u2014 premiered here, on the founder's own channel.",
+   "videos": [
+    "deadhead-teaser",
+    "excellence-tax-teaser",
+    "lethal-ledger-teaser",
+    "mothers-mercy-teaser",
+    "obsidian-teaser"
+   ]
+  },
+  {
+   "id": "cast-ai-stars-films",
+   "title": "Cast AI Stars Films",
+   "channel": "nehemiah-brown",
+   "note": "Films from Cast AI Stars, the certified AI character registry \u2014 the registry explainer and the Artist Interview.",
+   "videos": [
+    "cast-presenter",
+    "cast-artist-interview"
+   ]
   }
  ]
 };

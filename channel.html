@@ -54,6 +54,7 @@
     <img data-chan-avatar-lg alt="" width="88" height="88">
     <div>
       <h1 data-chan-title>Channel</h1>
+      <p class="chan-badges" data-chan-badges></p>
       <p class="chan-handle" data-chan-handle></p>
       <p data-chan-about></p>
       <button class="btn small gold" type="button" data-subscribe>Subscribe</button>
@@ -62,6 +63,12 @@
   <h2>Videos</h2>
   <div class="vgrid" data-chan-grid></div>
   <p class="empty-note" data-chan-empty hidden>No uploads yet — this channel is new to the tube.</p>
+  <div data-playlists></div>
+  <h2>About</h2>
+  <div class="about-box">
+    <p data-about-text></p>
+    <ul class="fact-list" data-fact-list></ul>
+  </div>
 </section>
 
 </main>
@@ -126,16 +133,41 @@
 
 <script>
 (function () {
-  var id = new URLSearchParams(location.search).get("ch") || "kinrealm-pictures";
+  var id = new URLSearchParams(location.search).get("ch") || "nehemiah-brown";
   var ch = window.KT_DATA.CHAN[id] || window.KT_DATA.CHANNELS[0];
   document.title = ch.name + " — AI Premieres";
   document.querySelector("[data-chan-avatar-lg]").src = "assets/avatars/" + ch.id + ".svg";
-  document.querySelector("[data-chan-title]").textContent = ch.name;
+  var titleEl = document.querySelector("[data-chan-title]");
+  titleEl.textContent = ch.name;
+  if (ch.verified) titleEl.insertAdjacentHTML("beforeend", ' <span class="verified-badge lg" title="Verified channel" aria-label="Verified channel">&#10003;</span>');
+  var badges = "";
+  if (ch.verified) badges += '<span class="verified-word">&#10003; Verified</span>';
+  if (ch.role === "owner") badges += ' <span class="role-pill">Owner</span> <span class="role-pill">Admin</span>';
+  else if (ch.role === "admin") badges += ' <span class="role-pill">Admin</span>';
+  document.querySelector("[data-chan-badges]").innerHTML = badges;
   document.querySelector("[data-chan-handle]").textContent = ch.handle + " · " + ch.subs + (ch.founding ? " · Founding channel" : " · Sample channel");
   document.querySelector("[data-chan-about]").textContent = ch.about;
   var vids = window.KT_DATA.VIDEOS.filter(function (v) { return v.channel === ch.id; });
   document.querySelector("[data-chan-grid]").innerHTML = vids.map(window.KT_CARD).join("");
   if (!vids.length) document.querySelector("[data-chan-empty]").hidden = false;
+  /* Playlists (Lists) — every list the channel keeps, each video
+     with its thumbnail, the profile rule (Neo, Jan 1, 2027). */
+  var lists = (window.KT_DATA.PLAYLISTS || []).filter(function (p) { return p.channel === ch.id; });
+  if (lists.length) {
+    document.querySelector("[data-playlists]").innerHTML = "<h2>Playlists</h2>" + lists.map(function (p) {
+      var items = p.videos.map(function (vid) { return window.KT_DATA.BY_ID[vid]; }).filter(Boolean);
+      return '<div class="playlist-block"><h3>' + window.KT_ESC(p.title) + '</h3><p class="section-sub">' + window.KT_ESC(p.note) + '</p><div class="vgrid">' + items.map(window.KT_CARD).join("") + "</div></div>";
+    }).join("");
+  }
+  /* About — the full section: the story plus the channel's facts,
+     badging stated as facts, never decoration. */
+  document.querySelector("[data-about-text]").textContent = ch.about;
+  var facts = ["Handle: " + ch.handle, "Videos: " + vids.length];
+  if (ch.role === "owner") facts.push("Role: Owner · Admin — this channel runs AI Premieres");
+  else if (ch.role === "admin") facts.push("Role: Admin");
+  facts.push(ch.verified ? "Verified: yes — email confirmed, checkmark earned" : "Verified: not yet — the checkmark lands when the account's email is confirmed");
+  facts.push(ch.founding ? "Standing: Founding channel" : "Standing: Sample channel");
+  document.querySelector("[data-fact-list]").innerHTML = facts.map(function (f) { return "<li>" + window.KT_ESC(f) + "</li>"; }).join("");
   document.querySelector("[data-subscribe]").addEventListener("click", function () {
     this.textContent = this.textContent === "Subscribe" ? "Subscribed" : "Subscribe";
   });

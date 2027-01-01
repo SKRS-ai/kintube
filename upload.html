@@ -55,6 +55,9 @@
   <h1>Upload a video</h1>
   <p data-gate-wait>Checking your account…</p>
   <div data-gate hidden>
+    <div class="verify-box" data-verify-box hidden>
+      <p><strong>Email verification required.</strong> Your account is signed in but not yet verified — and on AI Premieres, only verified accounts upload. Open the confirmation email we sent when you joined, follow its link, then reload this page: the verified checkmark lands on your channel and this form opens. No confirmation email? Check spam, or write the desk from the <a href="contact.html">Contact page</a>.</p>
+    </div>
     <p class="lede">Signed in as <strong data-member-email></strong>. One rule before anything else: if it wasn&rsquo;t generated with AI, it doesn&rsquo;t go up. The disclosure below is mandatory — it is the platform&rsquo;s founding rule, and it travels with your video everywhere.</p>
     <form id="kt-upload" class="form-card" novalidate>
       <label for="up-file">Video file</label>
@@ -182,6 +185,31 @@
 })();
 </script>
 
+<script>
+/* Verification gate (master-profile pass, Jan 1, 2027): a live
+   session is necessary but not sufficient for upload — the
+   account's email must be CONFIRMED (the same fact that earns the
+   channel its verified checkmark). An unconfirmed session sees the
+   verification notice and no form. The fact comes from the auth
+   record itself (email_confirmed_at), never from page state. */
+(function () {
+  function check() {
+    if (!window.KT || !KT.isConfigured()) return;
+    KT.getSession().then(function (s) {
+      if (!s) return; /* the gate script owns the signed-out path */
+      var u = s.user || {};
+      var verified = !!(u.email_confirmed_at || u.confirmed_at);
+      if (!verified) {
+        var box = document.querySelector("[data-verify-box]");
+        var form = document.getElementById("kt-upload");
+        if (box) box.hidden = false;
+        if (form) form.hidden = true;
+      }
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", check); else check();
+})();
+</script>
 <script>
 (function () {
   var form = document.getElementById("kt-upload");

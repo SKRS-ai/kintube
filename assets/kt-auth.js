@@ -13,7 +13,19 @@
        property's domain — the brand key, see kt-config.js) +
        app_id "kintube" (the internal platform slug, unchanged by
        the Jan 1, 2027 rename to AI Premieres) and a channel_name
-       (the name the member's videos publish under).
+       (the name the member's videos publish under). Since the
+       master-profile pass (Jan 1, 2027) signups ALSO pass the
+       YouTube-customary record: channel_handle (the member's
+       unique @handle, format-validated on join.html; uniqueness
+       enforced by the platform — kt_channels.handle is UNIQUE in
+       draft migration 0019) and date_of_birth (13+ validated on
+       join.html, re-validated when the channel is created).
+     * VERIFICATION CONTRACT: an account is UNVERIFIED until its
+       email is confirmed (auth record email_confirmed_at). The
+       verified checkmark on a channel derives from that fact, and
+       upload.html refuses its form to unconfirmed sessions. When
+       migration 0019 lands, kt_channels.verified mirrors the same
+       fact (see the amendment in the draft + BUILD-NOTES).
      * CONFIRM_URL is empty until the aipremieres.com wiring pass
        lands (domain purchase + Supabase allowlist): while empty,
        signUp OMITS emailRedirectTo and Supabase falls back to the
@@ -87,16 +99,20 @@
   function signIn(email, password) {
     return client.auth.signInWithPassword({ email: email, password: password });
   }
-  function signUp(displayName, email, password, channelName) {
+  function signUp(displayName, email, password, channelName, extras) {
     var opts = {
       /* app_domain is the network-wide brand key for the per-domain
          confirmation email (the property's domain,
          aipremieres.com); app_id is this property's internal
          platform slug (unchanged by the rename); channel_name is
-         the member's channel on the tube. */
+         the member's channel on the tube; channel_handle +
+         date_of_birth are the customary account record (join.html
+         validates both before this call). */
       data: {
         display_name: displayName,
         channel_name: channelName || "",
+        channel_handle: (extras && extras.handle) || "",
+        date_of_birth: (extras && extras.dob) || "",
         app_domain: cfg.APP_DOMAIN || "aipremieres.com",
         app_id: cfg.APP_ID || "kintube"
       }

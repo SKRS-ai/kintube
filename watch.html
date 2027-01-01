@@ -52,8 +52,9 @@
 <section class="wrap watch-wrap">
   <div class="watch-main">
     <div class="player" data-player>
+      <video data-video controls preload="metadata" playsinline hidden></video>
       <img data-poster alt="">
-      <div class="player-veil">
+      <div class="player-veil" data-veil>
         <span class="player-play">&#9654;</span>
         <p data-player-note>Founding-library playback activates with the AI Premieres video pipeline. The work itself is finished and on the record — see the channel for its home page.</p>
       </div>
@@ -72,6 +73,7 @@
     <div class="desc-box">
       <p class="desc-meta" data-vmeta></p>
       <p data-vdesc></p>
+      <p class="src-note" data-src-note hidden></p>
       <p class="ai-disclosure"><strong>AI disclosure (mandatory on AI Premieres):</strong> this video was generated with AI tools, as declared by its channel at upload. AI Premieres is an AI-only tube — the disclosure travels with every video, on every page, in every embed.</p>
     </div>
     <section class="comments">
@@ -156,14 +158,37 @@
   var v = window.KT_DATA.BY_ID[id] || window.KT_DATA.VIDEOS[0];
   var ch = window.KT_DATA.CHAN[v.channel];
   document.title = v.title + " — AI Premieres";
-  document.querySelector("[data-poster]").src = "assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg");
+  var thumbUrl = "assets/thumbs/" + v.id + (v.founding ? ".jpg" : ".svg");
+  document.querySelector("[data-poster]").src = thumbUrl;
   document.querySelector("[data-poster]").alt = v.title;
+  /* Real playback (master-profile pass, Jan 1, 2027): a video with a
+     stream source gets a real <video> player — the founding library
+     streams from the MP4s at their network homes. A video without a
+     source (the labeled samples — no file exists) keeps the poster
+     and an honest note; no stream is ever simulated. */
+  var vid = document.querySelector("[data-video]");
+  if (v.src) {
+    vid.src = v.src;
+    vid.poster = thumbUrl;
+    vid.hidden = false;
+    document.querySelector("[data-poster]").hidden = true;
+    document.querySelector("[data-veil]").hidden = true;
+    var home = v.src.indexOf("kinrealmpictures.com") !== -1 ? "KinRealm Pictures (kinrealmpictures.com)"
+      : v.src.indexOf("castaistars") !== -1 ? "Cast AI Stars (castaistars.com)" : "its home channel";
+    var sn = document.querySelector("[data-src-note]");
+    sn.hidden = false;
+    sn.textContent = "Now playing from its home on " + home + " — the founding library streams from the network's own pages until the AI Premieres pipeline opens.";
+  } else {
+    document.querySelector("[data-player-note]").textContent = "Sample listing — this example upload has no stream behind it. Member uploads play here the moment the AI Premieres video pipeline opens; the founding library above already plays.";
+  }
   document.querySelector("[data-vtitle]").textContent = v.title;
   var chip = document.querySelector("[data-chan-chip]");
   chip.href = "channel.html?ch=" + ch.id;
   document.querySelector("[data-chan-avatar]").src = "assets/avatars/" + ch.id + ".svg";
-  document.querySelector("[data-chan-name]").textContent = ch.name;
-  document.querySelector("[data-chan-subs]").textContent = ch.subs;
+  var nameEl = document.querySelector("[data-chan-name]");
+  nameEl.textContent = ch.name;
+  if (ch.verified) nameEl.insertAdjacentHTML("beforeend", ' <span class="verified-badge" title="Verified channel" aria-label="Verified channel">&#10003;</span>');
+  document.querySelector("[data-chan-subs]").textContent = ch.subs + (ch.role === "owner" ? " · Owner · Admin" : "");
   document.querySelector("[data-vmeta]").textContent = v.age + " · " + v.duration + " · " + window.KT_DATA.CATNAME[v.category] + " · AI-generated";
   document.querySelector("[data-vdesc]").textContent = v.blurb;
   var likes = 0;
