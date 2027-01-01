@@ -35,7 +35,7 @@ window.KT_DATA = {
    "id": "nehemiah-brown",
    "name": "Nehemiah Brown",
    "handle": "@NehemiahBrown",
-   "subs": "Founding channel",
+   "subs": "KinRealm Pictures",
    "founding": true,
    "owner": true,
    "role": "owner",
