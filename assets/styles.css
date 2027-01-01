@@ -343,3 +343,44 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .gm-inline-select{background:var(--bg);border:1px solid var(--line);border-radius:7px;
   color:var(--text);padding:6px 8px;font-size:.88rem;max-width:170px}
 [data-gm-panel]{margin-top:10px}
+
+/* ---------- custom player controls (player pass, Jan 1, 2027) ----------
+   The watch page's feature player runs the tube's own control bar
+   (assets/kt-player.js): play/pause, seek, time, volume, a playback
+   SPEED menu and a closed-CAPTION menu, in the black/crimson house
+   styling. The bar sits UNDER the ad layer (z-index 5) so the
+   pre-roll's no-controls rule is never disturbed — during a promo
+   the feature's bar is covered, and it is also `hidden` until the
+   feature is revealed. */
+.player-controls{position:absolute;left:0;right:0;bottom:0;z-index:3;
+  padding:22px 12px 8px;color:#fff;
+  background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.82) 55%);
+  transition:opacity .25s ease}
+.player-controls[hidden]{display:none}
+.player-controls.idle{opacity:0;pointer-events:none}
+.pc-seek{display:block;width:100%;margin:0 0 6px;height:18px;background:transparent;
+  accent-color:var(--red);cursor:pointer}
+.pc-row{display:flex;align-items:center;gap:6px}
+.pc-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:transparent;border:none;color:#fff;cursor:pointer;
+  padding:6px;border-radius:8px;font-size:.9rem;line-height:1}
+.pc-btn:hover{background:rgba(255,255,255,.12);color:var(--accent-soft)}
+.pc-text-btn{font-weight:700;letter-spacing:.04em;padding:7px 10px}
+.pc-text-btn.on{color:var(--accent)}
+.pc-time{font-size:.85rem;color:#e8e4d8;font-variant-numeric:tabular-nums;margin-left:2px}
+.pc-spacer{flex:1}
+.pc-volume{width:72px;accent-color:var(--red);cursor:pointer}
+.pc-menu-wrap{position:relative;display:inline-flex}
+.pc-menu{position:absolute;right:0;bottom:calc(100% + 10px);min-width:150px;
+  background:var(--panel2);border:1px solid var(--line);border-radius:10px;
+  padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:6}
+.pc-menu[hidden]{display:none}
+.pc-menu-item{display:block;width:100%;text-align:left;background:transparent;border:none;
+  color:var(--text);font-size:.9rem;padding:7px 10px;border-radius:7px;cursor:pointer}
+.pc-menu-item:hover{background:rgba(255,255,255,.1)}
+.pc-menu-item.on{color:var(--accent);font-weight:700}
+.pc-menu-item.on::after{content:" \2713";color:var(--accent)}
+.pc-menu-note{display:block;color:var(--muted);font-size:.85rem;padding:7px 10px;max-width:210px}
+.player:fullscreen{aspect-ratio:auto;border-radius:0}
+.player:fullscreen video{height:100%}
+@media (max-width:760px){ .pc-volume{display:none} .pc-time{font-size:.78rem} }

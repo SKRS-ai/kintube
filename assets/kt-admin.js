@@ -230,12 +230,17 @@
   /* ---------- member upload writer (the wizard's publish step) ----
      rec: { file, thumbFile|null, thumbFrameBlob|null, title,
             description, category, language, tags[], aiTools,
-            visibility }
+            visibility, captionFile|null, captionLang|null }
      Steps: resolve my channel (must exist + be verified — the same
      rules the RLS insert policy enforces) → upload video to
-     kt-videos/<uid>/<ts>-<name> → upload thumbnail to
-     kt-thumbs/<uid>/... → insert the kt_videos row. Approval: when
-     the uploads_require_approval setting is on (the default), the
+     kt-videos/<uid>/<ts>-<name> → upload the optional caption track
+     beside it (kt-videos/<uid>/<ts>-captions-<lang>.vtt — the same
+     stamp as the video, so the watch player's CC menu can derive
+     it; migration 0019's kt_videos has no caption column, so the
+     track rides in storage next to its video and no unknown key is
+     ever sent to the row) → upload thumbnail to kt-thumbs/<uid>/...
+     → insert the kt_videos row. Approval: when the
+     uploads_require_approval setting is on (the default), the
      row lands 'pending' in draft; when off, 'approved' + live.
      Any platform error aborts with the error attached — the wizard
      states the storage hold and keeps the member's full record. */
@@ -257,6 +262,13 @@
           var videoPath = uid + "/" + stamp + "-" + safe(rec.file && rec.file.name);
           return c.storage.from("kt-videos").upload(videoPath, rec.file, { upsert: false }).then(function (up) {
             if (up.error) return { ok: false, missing: isMissing(up.error), error: up.error };
+            var captionStep = Promise.resolve(null);
+            if (rec.captionFile) {
+              var captionPath = uid + "/" + stamp + "-captions-" + String(rec.captionLang || "en").replace(/[^A-Za-z0-9_-]+/g, "-") + ".vtt";
+              captionStep = c.storage.from("kt-videos").upload(captionPath, rec.captionFile, { upsert: false, contentType: "text/vtt" });
+            }
+            return captionStep.then(function (cu) {
+            if (cu && cu.error) return { ok: false, missing: isMissing(cu.error), error: cu.error };
             var thumbBlob = rec.thumbFile || rec.thumbFrameBlob || null;
             var thumbPath = "";
             var thumbStep = Promise.resolve(null);
@@ -288,6 +300,7 @@
                 if (ins.error) return { ok: false, missing: isMissing(ins.error), error: ins.error };
                 return { ok: true, video: ins.data, approval: row.approval_status };
               });
+            });
             });
           });
         });

@@ -119,6 +119,29 @@
           <div class="frame-choices" id="up-frames"></div>
           <p class="file-meta" id="up-thumb-choice" hidden></p>
         </fieldset>
+        <fieldset class="thumb-box">
+          <legend>Captions — optional</legend>
+          <p class="form-note" style="margin-top:4px">Got a caption file? Attach a WebVTT (.vtt) track and your viewers get it in the player&rsquo;s CC menu, beside Off — selectable while they watch. No file, no problem: the video simply carries no caption track, and nothing is ever generated or guessed in your name.</p>
+          <label for="up-captions">Caption track (WebVTT .vtt)</label>
+          <input type="file" id="up-captions" accept=".vtt,text/vtt">
+          <label for="up-cap-lang">Caption language</label>
+          <select id="up-cap-lang">
+            <option value="en" selected>English</option>
+            <option value="es">Spanish</option>
+            <option value="fr">French</option>
+            <option value="de">German</option>
+            <option value="pt">Portuguese</option>
+            <option value="it">Italian</option>
+            <option value="ja">Japanese</option>
+            <option value="ko">Korean</option>
+            <option value="zh">Chinese</option>
+            <option value="hi">Hindi</option>
+            <option value="ar">Arabic</option>
+            <option value="ru">Russian</option>
+            <option value="other">Other</option>
+          </select>
+          <p class="file-meta" id="up-captions-meta" hidden></p>
+        </fieldset>
         <p class="wiz-nav"><button class="btn" type="button" data-wiz-back="1">Back</button><button class="btn gold" type="button" data-wiz-next="3">Continue to checks</button></p>
       </div>
       <div data-wiz-panel="3" hidden>
@@ -146,7 +169,7 @@
         <p class="wiz-nav"><button class="btn" type="button" data-wiz-back="3">Back</button><span></span></p>
       </div>
     </form>
-    <p class="form-note">How publishing works, stated plainly: the Publish step writes your video to the platform&rsquo;s storage and creates its record with everything above — disclosure, rights, thumbnail, SEO set, visibility. If the site&rsquo;s approval setting is on, a new video waits in the owner&rsquo;s approval queue before it goes live; the publish step tells you which happened. If the video pipeline has not landed yet, the publish step says so — nothing is silently queued, published, or charged.</p>
+    <p class="form-note">How publishing works, stated plainly: the Publish step writes your video to the platform&rsquo;s storage and creates its record with everything above — disclosure, rights, thumbnail, SEO set, visibility, and your caption track when you attached one (it lands beside the video file, under the same stamp, so the player&rsquo;s CC menu can find it). If the site&rsquo;s approval setting is on, a new video waits in the owner&rsquo;s approval queue before it goes live; the publish step tells you which happened. If the video pipeline has not landed yet, the publish step says so — nothing is silently queued, published, or charged.</p>
   </div>
 </section>
 
@@ -215,6 +238,7 @@
 <script src="assets/kt-auth.js"></script>
 <script src="assets/kt-admin.js"></script>
 <script src="assets/kt-ads.js"></script>
+<script src="assets/kt-player.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -286,6 +310,9 @@ if ("serviceWorker" in navigator) {
   var choiceNote = document.getElementById("up-thumb-choice");
   var msg = document.getElementById("up-msg");
   var videoURL = null, thumbChoice = null, fileDuration = null; // thumbChoice: {kind, label, dataUrl?}
+  var captionInput = document.getElementById("up-captions");
+  var captionMeta = document.getElementById("up-captions-meta");
+  var captionFile = null; // optional WebVTT track (player pass, Jan 1, 2027)
 
   function show(t, ok) { msg.textContent = t; msg.className = "form-msg " + (ok ? "ok" : "err"); }
   function fmtBytes(b) { if (!b && b !== 0) return ""; var u = ["B","KB","MB","GB"], i = 0; while (b >= 1024 && i < 3) { b /= 1024; i++; } return b.toFixed(b >= 10 || i === 0 ? 0 : 1) + " " + u[i]; }
@@ -346,6 +373,25 @@ if ("serviceWorker" in navigator) {
     if (f) { try { fileInput.files = e.dataTransfer.files; } catch (err) {} onFile(); }
   });
 
+  /* Captions (player pass, Jan 1, 2027): an optional WebVTT file.
+     Optional means optional — no validation gate anywhere; a wrong
+     file type is refused with a plain note, and publishing carries
+     the file with the video when one is attached. */
+  captionInput.addEventListener("change", function () {
+    var f = captionInput.files[0];
+    captionFile = null;
+    if (!f) { captionMeta.hidden = true; return; }
+    if (!/\.vtt$/i.test(f.name)) {
+      captionMeta.hidden = false;
+      captionMeta.textContent = "That file is not a WebVTT track — captions ride as .vtt files. The video can still publish without captions.";
+      captionInput.value = "";
+      return;
+    }
+    captionFile = f;
+    captionMeta.hidden = false;
+    captionMeta.textContent = "Captions: " + f.name + " (" + fmtBytes(f.size) + ") — viewers will find it in the CC menu.";
+  });
+
   thumbInput.addEventListener("change", function () {
     var f = thumbInput.files[0];
     if (!f) { thumbPreview.hidden = true; if (thumbChoice && thumbChoice.kind === "custom") setChoice(null); return; }
@@ -396,6 +442,7 @@ if ("serviceWorker" in navigator) {
       "Category: " + cat.options[cat.selectedIndex].text + " · Language: " + lang.options[lang.selectedIndex].text,
       "Tags: " + (tags().length ? tags().join(", ") : "none"),
       "Thumbnail: " + (thumbChoice ? thumbChoice.label : "—"),
+      "Captions: " + (captionFile ? captionFile.name + " (WebVTT, " + document.getElementById("up-cap-lang").options[document.getElementById("up-cap-lang").selectedIndex].text + ")" : "none — the CC menu will offer Off only"),
       "AI tools: " + (document.getElementById("up-tools").value.trim() || "—"),
       "Visibility: " + (vis ? vis.value : "public")
     ];
@@ -433,7 +480,9 @@ if ("serviceWorker" in navigator) {
       tags: tags(),
       aiTools: document.getElementById("up-tools").value.trim(),
       visibility: vis ? vis.value : "public",
-      durationSeconds: fileDuration
+      durationSeconds: fileDuration,
+      captionFile: captionFile,
+      captionLang: captionFile ? document.getElementById("up-cap-lang").value : null
     };
     if (!window.KT_ADMIN || !window.KT || !KT.isConfigured()) {
       show(KT ? KT.configProblem() : "The member platform could not be loaded.", false);
@@ -455,11 +504,11 @@ if ("serviceWorker" in navigator) {
         } else {
           show("Published — your video is live on AI Premieres, with your disclosure, thumbnail and SEO set on the record.", true);
         }
-        form.reset(); setChoice(null); framesBox.innerHTML = ""; goStep(1);
+        form.reset(); setChoice(null); framesBox.innerHTML = ""; captionFile = null; captionMeta.hidden = true; goStep(1);
         return;
       }
       if (res.missing) {
-        show("Held at the publish step: the AI Premieres video pipeline (storage buckets + video tables — platform migration 0019) has not landed yet, so there is nowhere for the file to go. Your complete record — file, title, description, category, language, " + rec.tags.length + " tag(s), " + rec.visibility + " visibility, thumbnail (" + thumbChoice.label + ") and the signed AI disclosure — is exactly what the pipeline takes the moment it applies. Nothing was published, nothing was charged.", false);
+        show("Held at the publish step: the AI Premieres video pipeline (storage buckets + video tables — platform migration 0019) has not landed yet, so there is nowhere for the file to go. Your complete record — file, title, description, category, language, " + rec.tags.length + " tag(s), " + rec.visibility + " visibility, thumbnail (" + thumbChoice.label + ")" + (rec.captionFile ? ", caption track (" + rec.captionFile.name + ")" : "") + " and the signed AI disclosure — is exactly what the pipeline takes the moment it applies. Nothing was published, nothing was charged.", false);
         return;
       }
       var m = (res.error && res.error.message) || "publish-failed";
