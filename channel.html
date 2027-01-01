@@ -178,11 +178,14 @@ if ("serviceWorker" in navigator) {
     document.querySelector("[data-playlists]").innerHTML = "<h2>Playlists</h2>" + lists.map(function (p) {
       var items = p.videos.map(function (vid) { return window.KT_DATA.BY_ID[vid]; }).filter(Boolean);
       var cards = items.map(window.KT_CARD);
-      /* Between-videos ad slot (God Mode pass, Jan 1, 2027): one
-         labeled campaign card sits between playlist items — the
-         mid-playlist placement from the ad layer. */
+      /* Between-videos ad slot (God Mode pass, Jan 1, 2027;
+         cross-promotion pass, Jan 1, 2027): one labeled card sits
+         between playlist items. The ad layer draws from the same
+         cross-promotion pool as the pre-roll and is handed this
+         playlist's own video ids as exclusions, so the card never
+         promotes a video already in the list it sits inside. */
       if (cards.length > 1 && window.KT_ADS) {
-        var slot = window.KT_ADS.betweenCardHTML();
+        var slot = window.KT_ADS.betweenCardHTML(p.videos);
         if (slot) cards.splice(1, 0, slot);
       }
       return '<div class="playlist-block"><h3>' + window.KT_ESC(p.title) + '</h3><p class="section-sub">' + window.KT_ESC(p.note) + '</p><div class="vgrid">' + cards.join("") + "</div></div>";

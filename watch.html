@@ -202,10 +202,14 @@ if ("serviceWorker" in navigator) {
     var sn = document.querySelector("[data-src-note]");
     sn.hidden = false;
     sn.textContent = "Now playing from its home on " + home + " — the founding library streams from the network's own pages until the AI Premieres pipeline opens.";
-    /* Pre-roll (God Mode pass, Jan 1, 2027): an active campaign from
-       the ad layer plays before the feature, with a skip control
-       that arms after 5 seconds. The feature reveals when the ad
-       ends, is skipped, or when no campaign serves. */
+    /* Pre-roll (God Mode pass, Jan 1, 2027; cross-promotion pass,
+       Jan 1, 2027): before the feature, the ad layer serves either
+       an active external campaign or — the default — a 20-second
+       cross-promotion of ANOTHER of the tube's own videos, never
+       this one (the layer is told which video this page is showing
+       via currentId). Skip arms after 5 seconds; the feature
+       reveals when the promo/campaign ends or is skipped, or when
+       nothing serves. */
     var showFeature = function () {
       vid.hidden = false;
       document.querySelector("[data-poster]").hidden = true;
@@ -215,6 +219,7 @@ if ("serviceWorker" in navigator) {
     };
     if (window.KT_ADS) {
       window.KT_ADS.playPreroll({
+        currentId: v.id,
         wrap: document.querySelector("[data-ad-layer]"),
         adVideo: document.querySelector("[data-ad-video]"),
         adImage: document.querySelector("[data-ad-image]"),

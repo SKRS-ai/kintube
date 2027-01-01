@@ -94,7 +94,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "The first chapter of the Ledger of Visions. A theatrical teaser for the certified treatment DEADHEAD \u2014 final cut, live on KinRealm Pictures.",
-   "src": "https://www.kinrealmpictures.com/videos/deadhead-teaser.mp4"
+   "src": "https://www.kinrealmpictures.com/videos/deadhead-teaser.mp4",
+   "promo_at": 65
   },
   {
    "id": "excellence-tax-teaser",
@@ -105,7 +106,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "Darius Cole in his first credit, as The Lead. The theatrical teaser for THE EXCELLENCE TAX, Chapter 2 of the Ledger of Visions \u2014 approved and live on KinRealm Pictures.",
-   "src": "https://www.kinrealmpictures.com/videos/excellence-tax-teaser.mp4"
+   "src": "https://www.kinrealmpictures.com/videos/excellence-tax-teaser.mp4",
+   "promo_at": 30
   },
   {
    "id": "lethal-ledger-teaser",
@@ -116,7 +118,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "Malachi and Black Beauty. The theatrical teaser for LETHAL LEDGER, Chapter 16 of the Ledger of Visions \u2014 final cut.",
-   "src": "https://www.kinrealmpictures.com/videos/lethal-ledger-teaser.mp4"
+   "src": "https://www.kinrealmpictures.com/videos/lethal-ledger-teaser.mp4",
+   "promo_at": 42
   },
   {
    "id": "mothers-mercy-teaser",
@@ -127,7 +130,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "The theatrical teaser for MOTHER'S MERCY, Chapter 19 of the Ledger of Visions \u2014 approved and live.",
-   "src": "https://www.kinrealmpictures.com/videos/mothers-mercy-teaser.mp4"
+   "src": "https://www.kinrealmpictures.com/videos/mothers-mercy-teaser.mp4",
+   "promo_at": 54
   },
   {
    "id": "obsidian-teaser",
@@ -138,7 +142,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "Leo, the black cat, and the mirror that tells the truth. The official teaser for OBSIDIAN \u2014 now in production as the network's first full-length AI feature.",
-   "src": "https://www.kinrealmpictures.com/videos/obsidian-teaser.mp4"
+   "src": "https://www.kinrealmpictures.com/videos/obsidian-teaser.mp4",
+   "promo_at": 76
   },
   {
    "id": "cast-presenter",
@@ -149,7 +154,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "The Cast AI Stars presenter walks the registry: how an AI character is certified, sealed, and credited \u2014 the birth record of a star.",
-   "src": "https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4"
+   "src": "https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4",
+   "promo_at": 63
   },
   {
    "id": "cast-artist-interview",
@@ -160,7 +166,8 @@ window.KT_DATA = {
    "age": "Founding upload",
    "founding": true,
    "blurb": "An independent animator presents his character and the two years of craft behind him \u2014 and why he registered him with Cast AI Stars.",
-   "src": "https://skrs-ai.github.io/castaistars/videos/cast-artist-interview.mp4"
+   "src": "https://skrs-ai.github.io/castaistars/videos/cast-artist-interview.mp4",
+   "promo_at": 42
   },
   {
    "id": "rubicon-theme",
@@ -171,7 +178,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample listing \u2014 a music-video preview in the Rubicon world, shown as an example of a founding-network music upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "pf-clockwork-fox",
@@ -182,7 +190,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a wordless AI animated short about a fox who winds the moon, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "pf-fox-making",
@@ -193,7 +202,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a behind-the-scenes tour of an AI animation pipeline, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "ab-pancake-song",
@@ -204,7 +214,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a family-safe AI cooking comedy, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "ab-60sec-soup",
@@ -215,7 +226,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a one-minute AI cooking short, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "df-tide-lines",
@@ -226,7 +238,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a short AI documentary portrait of a working coastline, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "pf-neon-harbor",
@@ -237,7 +250,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a photoreal live-action AI scene study, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "pf-static-bloom",
@@ -248,7 +262,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 an experimental AI visual study, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "df-fathers-workshop",
@@ -259,7 +274,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a short AI drama about a father's workshop, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   },
   {
    "id": "pf-starlight-parade",
@@ -270,7 +286,8 @@ window.KT_DATA = {
    "age": "Sample",
    "founding": false,
    "blurb": "Sample video \u2014 a brief AI sci-fi vignette, shown as an example upload.",
-   "src": null
+   "src": null,
+   "promo_at": null
   }
  ],
  "PLAYLISTS": [

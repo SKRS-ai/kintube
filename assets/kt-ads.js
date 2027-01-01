@@ -5,85 +5,190 @@
    front and back, because on a tube site that is where the revenue
    is. Campaigns live in public.kt_ads (migration 0019, Amendment B)
    and are managed from the God Mode Ad Manager. The player reads
-   ACTIVE campaigns through KT_ADMIN.activeAds — real platform
-   reads, RLS-public for active rows.
+   ACTIVE campaigns through KT_ADMIN — real platform reads,
+   RLS-public for active rows.
 
-   FALLBACK, stated plainly: until migration 0019 is applied, the
-   platform cannot answer, so the player falls back to the SEEDED
-   house campaigns in kt-data.js (window.KT_DATA.ADS — the same two
-   house campaigns the migration seeds, creatives = founding
-   streams). The fallback is house advertising only — AI Premieres
-   promoting AI Premieres — never an invented third-party advertiser.
+   CROSS-PROMOTION DOCTRINE (Neo, Jan 1, 2027 — after watching the
+   house pre-roll play the SAME video he had just selected): while
+   the tube is small, the pre-roll slot advertises the tube's OWN
+   videos. Advertising stays inside the domain until real campaigns
+   exist. The rules, exactly as directed:
 
-   Placements:
-   * preroll — plays (video creative) or renders (image creative)
-     before the feature on watch pages, with a skip control that
-     arms after 5 seconds, a click-through, and an honest label
-     ("House ad" for house campaigns, "Advertisement" otherwise).
-   * between — a labeled ad card the playlist surfaces render
-     between items (channel playlists today; the same component
-     serves any list the tube grows).
+   1. The pool is the founding library — every video with a real
+      stream (KT_DATA.VIDEOS with a src).
+   2. NEVER promote the video the viewer just selected. The watch
+      page hands the layer its video id (els.currentId) and that
+      video is excluded from its own pre-roll. The pool ROTATES
+      (the last-served promo is remembered for the session), so the
+      same promo never plays back-to-back for a viewer.
+   3. A promo is a SEGMENT, not the whole video: 20 seconds,
+      starting at the video's strong moment — promo_at, the very
+      timestamp its thumbnail frame was grabbed at — then it ends
+      automatically into the selected feature.
+   4. SKIPPABLE: the skip control arms after 5 seconds (the
+      behavior Neo saw and approved); skipping jumps straight to
+      the selected video.
+   5. CONSISTENT: every watch page with a real stream runs this
+      same treatment — there is one watch template and one layer.
+   6. LABELED: "Advertisement · <the promoted video's title>", and
+      clicking the promo opens that video's watch page.
+
+   PRECEDENCE: God Mode campaigns still rule when they are real.
+   An active EXTERNAL (non-house) campaign for the placement serves
+   as a campaign (full creative, its own click-through). House
+   campaigns and an unanswerable platform fall through to the
+   cross-promotion rotation — the house seed's fixed creative (the
+   Deadhead teaser before everything, including Deadhead itself)
+   is exactly what this doctrine replaces.
+
+   The between-videos card draws from the same pool with the same
+   exclusion logic: a playlist hands over its own video ids and
+   the card never promotes a video already in that list.
+
    The ads_enabled site setting (kt_site_settings) turns the whole
    layer off; the seed default is on.
    ===================================================================== */
 (function () {
   "use strict";
 
+  var PROMO_SECONDS = 20;   /* Neo: "only play like 30 seconds of it or 15 seconds" — 20s segment */
+  var SKIP_AFTER = 5;       /* skip arms after 5 seconds, as built and approved */
+
+  /* ---------------- the cross-promotion pool ---------------- */
+
+  function promoPool() {
+    var vids = (window.KT_DATA && window.KT_DATA.VIDEOS) || [];
+    return vids.filter(function (v) { return !!v.src; });
+  }
+
+  /* Rotation state: the last promo this viewer was served, kept
+     for the session so consecutive watch pages open with different
+     promos and nothing repeats back-to-back. */
+  var lastPromoId = null;
+  try { lastPromoId = window.sessionStorage.getItem("kt_promo_last") || null; } catch (e) {}
+  function rememberPromo(id) {
+    lastPromoId = id;
+    try { window.sessionStorage.setItem("kt_promo_last", id); } catch (e) {}
+  }
+
+  /* Pick the next promo in pool order after the last-served one,
+     skipping every excluded id. Returns null when the pool has
+     nothing eligible (e.g. the only streamed video is the one
+     being watched). */
+  function pickPromo(excludeIds) {
+    var full = promoPool();
+    if (!full.length) return null;
+    var excluded = {};
+    (excludeIds || []).forEach(function (id) { excluded[id] = true; });
+    var start = 0;
+    if (lastPromoId) {
+      for (var i = 0; i < full.length; i++) {
+        if (full[i].id === lastPromoId) { start = (i + 1) % full.length; break; }
+      }
+    }
+    for (var j = 0; j < full.length; j++) {
+      var cand = full[(start + j) % full.length];
+      if (!excluded[cand.id]) { rememberPromo(cand.id); return cand; }
+    }
+    return null;
+  }
+
+  /* ---------------- campaigns (God Mode) ---------------- */
+
   function seedAds(placement) {
     var all = (window.KT_DATA && window.KT_DATA.ADS) || [];
     return all.filter(function (a) { return a.active && (!placement || a.placement === placement); });
   }
 
-  /* Resolve the campaign to serve: live platform first, seeded
-     house campaigns while the platform cannot answer. Resolves
-     { ad, live } — live=false means the seed fallback served. */
+  function label(ad) { return ad && ad.house ? "House ad" : "Advertisement"; }
+
+  /* Resolve what the pre-roll serves for the watch page showing
+     currentId. Resolves one of:
+       { type: "campaign", ad }  — an active external campaign
+       { type: "promo", video }  — the cross-promotion rotation
+       { type: "none" }          — ads off, or nothing eligible
+     External campaigns take precedence; house campaigns and an
+     unanswerable platform fall through to the rotation. */
+  function resolvePreroll(currentId) {
+    function promo() {
+      var v = pickPromo(currentId ? [currentId] : []);
+      return v ? { type: "promo", video: v } : { type: "none" };
+    }
+    if (!window.KT_ADMIN || !window.KT || !window.KT.isConfigured()) {
+      return Promise.resolve(promo());
+    }
+    return window.KT_ADMIN.getSettings().then(function (st) {
+      if (!st.error && st.data && st.data.ads_enabled === false) return { type: "none", disabled: true };
+      return window.KT_ADMIN.activeAdsList("preroll").then(function (r) {
+        if (r.error || !r.data) return promo();
+        var external = r.data.filter(function (a) { return !a.house; });
+        if (external.length) return { type: "campaign", ad: external[0] };
+        return promo();
+      });
+    }).catch(promo);
+  }
+
+  /* Back-compat resolver: the campaign that would serve for a
+     placement, or null. (The player's own path is resolvePreroll.) */
   function fetchAd(placement) {
     function fromSeed() {
-      var s = seedAds(placement);
+      var s = seedAds(placement).filter(function (a) { return !a.house; });
       return { ad: s.length ? s[0] : null, live: false };
     }
     if (!window.KT_ADMIN || !window.KT || !window.KT.isConfigured()) {
       return Promise.resolve(fromSeed());
     }
-    return window.KT_ADMIN.getSettings().then(function (st) {
-      if (!st.error && st.data && st.data.ads_enabled === false) return { ad: null, live: true, disabled: true };
-      return window.KT_ADMIN.activeAds(placement).then(function (r) {
-        if (r.error || !r.data || !r.data.length) return fromSeed();
-        return { ad: r.data[0], live: true };
-      });
+    return window.KT_ADMIN.activeAdsList(placement).then(function (r) {
+      if (r.error || !r.data) return fromSeed();
+      var external = r.data.filter(function (a) { return !a.house; });
+      return { ad: external.length ? external[0] : null, live: true };
     }).catch(fromSeed);
   }
 
-  function label(ad) { return ad && ad.house ? "House ad" : "Advertisement"; }
+  /* ---------------- the player ---------------- */
 
   /* Pre-roll against a watch page's player elements.
-     els: { wrap, adVideo, adImage, skipBtn, labelEl, noteEl,
+     els: { currentId, wrap, adVideo, adImage, skipBtn, labelEl,
             showFeature } — showFeature() reveals the real player.
-     If no campaign serves, showFeature() runs immediately. */
+     If nothing serves, showFeature() runs immediately. */
   function playPreroll(els) {
-    return fetchAd("preroll").then(function (res) {
-      var ad = res.ad;
-      if (!ad || !ad.creative_url) { els.showFeature(); return; }
+    return resolvePreroll(els.currentId).then(function (res) {
+      if (res.type === "none") { els.showFeature(); return; }
+      var isPromo = res.type === "promo";
+      var ad = isPromo ? null : res.ad;
+      var video = isPromo ? res.video : null;
+      if (!isPromo && (!ad || !ad.creative_url)) { els.showFeature(); return; }
+      if (isPromo && (!video || !video.src)) { els.showFeature(); return; }
+
       els.wrap.hidden = false;
-      els.labelEl.textContent = label(ad) + " · " + (ad.name || "AI Premieres");
-      var click = function () { window.open(ad.click_url, "_blank", "noopener"); };
+      els.labelEl.textContent = isPromo
+        ? "Advertisement · " + video.title
+        : label(ad) + " · " + (ad.name || "AI Premieres");
+      var clickUrl = isPromo ? ("watch.html?v=" + video.id) : ad.click_url;
       els.wrap.addEventListener("click", function (ev) {
-        if (ev.target !== els.skipBtn) click();
+        if (ev.target !== els.skipBtn) window.open(clickUrl, "_blank", "noopener");
       });
+
       var done = false;
+      var timers = [];
+      function later(fn, ms) { var t = setTimeout(fn, ms); timers.push(t); return t; }
       function finish() {
         if (done) return; done = true;
+        timers.forEach(clearTimeout);
+        clearInterval(countdown);
         try { els.adVideo.pause(); } catch (e) {}
         els.wrap.hidden = true;
         els.showFeature();
       }
-      var remain = 5;
+
+      /* Skip control: counts down, arms at SKIP_AFTER seconds. */
+      var remain = SKIP_AFTER;
       els.skipBtn.disabled = true;
       els.skipBtn.textContent = "Skip in " + remain + "s";
-      var timer = setInterval(function () {
+      var countdown = setInterval(function () {
         remain -= 1;
         if (remain <= 0) {
-          clearInterval(timer);
+          clearInterval(countdown);
           els.skipBtn.disabled = false;
           els.skipBtn.textContent = "Skip ad »";
         } else {
@@ -92,48 +197,89 @@
       }, 1000);
       els.skipBtn.addEventListener("click", function (ev) {
         ev.stopPropagation();
-        if (!els.skipBtn.disabled) { clearInterval(timer); finish(); }
+        if (!els.skipBtn.disabled) finish();
       });
-      if (ad.creative_type === "image") {
+
+      if (!isPromo && ad.creative_type === "image") {
         els.adVideo.hidden = true;
         els.adImage.hidden = false;
         els.adImage.src = ad.creative_url;
-        setTimeout(function () { if (!els.skipBtn.disabled) return; }, 0);
-        setTimeout(finish, 15000); /* image pre-roll: 15s or skip */
-      } else {
-        els.adImage.hidden = true;
-        els.adVideo.hidden = false;
-        els.adVideo.src = ad.creative_url;
-        els.adVideo.addEventListener("ended", finish);
-        els.adVideo.addEventListener("error", finish);
-        var p = els.adVideo.play();
-        if (p && p.catch) p.catch(function () { /* muted-autoplay rules: let the skip timer carry it */ });
+        later(finish, 15000); /* image pre-roll: 15s or skip */
+        return;
       }
+
+      els.adImage.hidden = true;
+      els.adVideo.hidden = false;
+      els.adVideo.addEventListener("ended", finish);
+      els.adVideo.addEventListener("error", finish);
+
+      if (isPromo) {
+        /* The 20-second segment: seek to the strong moment
+           (promo_at — the thumbnail's frame timestamp), play
+           PROMO_SECONDS of it, then hand over to the feature. */
+        var startAt = Math.max(0, video.promo_at || 0);
+        var seeked = false;
+        els.adVideo.addEventListener("loadedmetadata", function () {
+          var dur = els.adVideo.duration;
+          if (isFinite(dur) && dur > 0 && startAt + PROMO_SECONDS > dur) {
+            startAt = Math.max(0, dur - PROMO_SECONDS);
+          }
+          try { els.adVideo.currentTime = startAt; seeked = true; } catch (e) {}
+        });
+        els.adVideo.addEventListener("timeupdate", function () {
+          if (!seeked) return;
+          if (els.adVideo.currentTime >= startAt + PROMO_SECONDS) finish();
+        });
+        later(finish, (PROMO_SECONDS + 20) * 1000); /* stall safety net */
+        els.adVideo.src = video.src;
+      } else {
+        els.adVideo.src = ad.creative_url;
+      }
+      var p = els.adVideo.play();
+      if (p && p.catch) p.catch(function () { /* muted-autoplay rules: the skip timer and the safety net carry it */ });
     });
   }
 
+  /* ---------------- between-videos ---------------- */
+
   /* The between-videos slot: an HTML card string for list surfaces
-     (playlists). Renders from the seed synchronously (lists render
-     synchronously from kt-data); when the platform answers, the
-     live 'between' campaign replaces the seed on the next load —
-     same component, same label rule. */
-  function betweenCardHTML() {
-    var s = seedAds("between");
-    if (!s.length) return "";
-    var ad = s[0];
-    var media = ad.creative_type === "image"
-      ? '<img src="' + ad.creative_url + '" alt="" loading="lazy">'
-      : '<video src="' + ad.creative_url + '" muted loop autoplay playsinline preload="metadata"></video>';
-    return '<article class="vcard ad-card"><a class="thumb" href="' + ad.click_url + '" target="_blank" rel="noopener sponsored">'
-      + media + '<span class="badge ad-badge">' + label(ad) + "</span></a>"
-      + '<div class="vmeta"><div><h3><a href="' + ad.click_url + '" target="_blank" rel="noopener sponsored">'
-      + window.KT_ESC(ad.name) + '</a></h3><p class="sub-meta">Advertising on AI Premieres — the house supports the tube.</p></div></div></article>';
+     (playlists). Same pool, same exclusion logic as the pre-roll:
+     the caller hands over the ids already in its list, and the
+     card promotes a different video from the tube's own library,
+     labeled "Advertisement", linking to that video's watch page.
+     An active EXTERNAL 'between' campaign mirrored in the seed
+     data would render as a campaign card instead — precedence,
+     same as the pre-roll. */
+  function betweenCardHTML(excludeIds) {
+    var external = seedAds("between").filter(function (a) { return !a.house; });
+    if (external.length) {
+      var ad = external[0];
+      var media = ad.creative_type === "image"
+        ? '<img src="' + ad.creative_url + '" alt="" loading="lazy">'
+        : '<video src="' + ad.creative_url + '" muted loop autoplay playsinline preload="metadata"></video>';
+      return '<article class="vcard ad-card"><a class="thumb" href="' + ad.click_url + '" target="_blank" rel="noopener sponsored">'
+        + media + '<span class="badge ad-badge">' + label(ad) + "</span></a>"
+        + '<div class="vmeta"><div><h3><a href="' + ad.click_url + '" target="_blank" rel="noopener sponsored">'
+        + window.KT_ESC(ad.name) + '</a></h3><p class="sub-meta">Advertising on AI Premieres.</p></div></div></article>';
+    }
+    var v = pickPromo(excludeIds || []);
+    if (!v) return "";
+    var at = Math.max(0, v.promo_at || 0);
+    return '<article class="vcard ad-card"><a class="thumb" href="watch.html?v=' + v.id + '">'
+      + '<video src="' + v.src + "#t=" + at + '" muted loop autoplay playsinline preload="metadata" poster="assets/thumbs/' + v.id + '.jpg"></video>'
+      + '<span class="badge ad-badge">Advertisement</span></a>'
+      + '<div class="vmeta"><div><h3><a href="watch.html?v=' + v.id + '">'
+      + window.KT_ESC(v.title) + '</a></h3><p class="sub-meta">More premieres from the tube&rsquo;s own library — tap to watch.</p></div></div></article>';
   }
 
   window.KT_ADS = {
     fetchAd: fetchAd,
     playPreroll: playPreroll,
     betweenCardHTML: betweenCardHTML,
-    seedAds: seedAds
+    seedAds: seedAds,
+    pickPromo: pickPromo,
+    promoPool: promoPool,
+    PROMO_SECONDS: PROMO_SECONDS,
+    SKIP_AFTER: SKIP_AFTER
   };
 })();

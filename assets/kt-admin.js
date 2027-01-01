@@ -180,6 +180,17 @@
     if (placement) q = q.eq("placement", placement);
     return wrap(q);
   }
+  /* Every active campaign for a placement, in Ad Manager order.
+     The ad layer (kt-ads.js) reads the full list so it can apply
+     the cross-promotion precedence: an active EXTERNAL campaign
+     outranks the house rows no matter where the house seed sits in
+     the sort order (cross-promotion pass, Jan 1, 2027). */
+  function activeAdsList(placement) {
+    var c = db(); if (!c) return unavailable();
+    var q = c.from("kt_ads").select("*").eq("active", true).order("sort", { ascending: true }).limit(50);
+    if (placement) q = q.eq("placement", placement);
+    return wrap(q);
+  }
   function createAd(rec) {
     var c = db(); if (!c) return unavailable();
     return window.KT.getCustomerId().then(function (cid) {
@@ -312,6 +323,7 @@
     fileReport: fileReport,
     allAds: allAds,
     activeAds: activeAds,
+    activeAdsList: activeAdsList,
     createAd: createAd,
     updateAd: updateAd,
     deleteAd: deleteAd,
