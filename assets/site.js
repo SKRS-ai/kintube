@@ -48,4 +48,31 @@
       }
     });
   }
+
+  /* Dashboard entry (God Mode) — back-end only, never advertised
+     (Admin 1 pass, Neo, Jan 1, 2027): the header carries the link
+     hidden on every page, beside the account button. It is
+     revealed ONLY when the signed-in session's own channel
+     carries an admin/owner role — the same fact the platform's
+     public.kt_is_admin() enforces in RLS, read through
+     KT_ADMIN.myRole (the God Mode page's own gate). Signed-out
+     and non-admin sessions never see it anywhere, and any
+     platform failure leaves it hidden. */
+  var dashLinks = document.querySelectorAll("[data-dashboard-link]");
+  if (dashLinks.length && window.KT && window.KT.isConfigured() && window.KT_ADMIN) {
+    var setDash = function (show) {
+      dashLinks.forEach(function (el) {
+        el.hidden = !show;
+        el.style.display = show ? "" : "none";
+      });
+    };
+    var checkDash = function (session) {
+      if (!session) { setDash(false); return; }
+      window.KT_ADMIN.myRole().then(function (r) {
+        setDash(!r.error && window.KT_ADMIN.isAdminRole(r.role));
+      }).catch(function () { setDash(false); });
+    };
+    window.KT.getSession().then(checkDash).catch(function () { setDash(false); });
+    window.KT.onAuthChange(checkDash);
+  }
 })();

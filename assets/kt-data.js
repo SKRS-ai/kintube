@@ -33,7 +33,7 @@ window.KT_DATA = {
   },
   {
    "id": "nehemiah-brown",
-   "name": "Nehemiah Brown",
+   "name": "Admin 1",
    "handle": "@NehemiahBrown",
    "subs": "KinRealm Pictures",
    "founding": true,
