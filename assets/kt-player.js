@@ -29,6 +29,17 @@
    The PRE-ROLL promo element is a different element, owned by
    kt-ads.js, and is never touched here: it keeps its no-controls,
    sound-on, skip-at-5s rule exactly as built.
+
+   SHARING-PASS additions (Jan 1, 2027, Neo's directive, 2:43 AM —
+   the standard platform capabilities a viewer expects, added with
+   the share system): a PICTURE-IN-PICTURE button (shown only where
+   the browser supports PiP on the element); KEYBOARD SHORTCUTS
+   while the player is hovered or holds focus (Space/K play-pause,
+   J/L ∓10s, arrows seek/volume, M mute, F full screen, C captions)
+   with the list printed in the CC menu; and DOUBLE-TAP side seeks
+   on touch (left side back 10s, right side forward 10s) — the tap
+   logic lives on the feature element only, so the promo element's
+   isolation is untouched.
    ===================================================================== */
 (function () {
   "use strict";
@@ -102,6 +113,7 @@
     var ccBtn = q("[data-cc-btn]"), ccMenu = q("[data-cc-menu]");
     var autoplayBtn = q("[data-autoplay-btn]");
     var theaterBtn = q("[data-theater-btn]");
+    var pipBtn = q("[data-pip]");
     var fsBtn = q("[data-fs]");
 
     /* ---- speed: apply the session's rate up front ---- */
@@ -221,6 +233,13 @@
         applyCcSettings();
         buildCcMenu();
       }, true));
+      /* Keyboard shortcuts hint (sharing pass): the keys wired
+         below, printed where a viewer looks for player settings. */
+      ccMenu.appendChild(menuNote("Keyboard shortcuts"));
+      var hint = document.createElement("span");
+      hint.className = "pc-menu-note";
+      hint.textContent = "Space / K — play · pause · J / L — back / forward 10s · ← → — seek 5s · ↑ ↓ — volume · M — mute · F — full screen · C — captions";
+      ccMenu.appendChild(hint);
     }
     buildCcMenu();
     /* Tracks can register a beat after attach; refresh the menu
@@ -250,7 +269,14 @@
       else video.pause();
     }
     playBtn.addEventListener("click", toggle);
-    video.addEventListener("click", toggle);
+    /* Clicking the feature toggles play — except the click that
+       follows a touch tap, which the double-tap logic below owns
+       (it swallows that click and decides for itself). */
+    var suppressClick = false;
+    video.addEventListener("click", function () {
+      if (suppressClick) { suppressClick = false; return; }
+      toggle();
+    });
     video.addEventListener("play", syncPlayIcon);
     video.addEventListener("pause", syncPlayIcon);
     video.addEventListener("ended", syncPlayIcon);
@@ -305,13 +331,121 @@
     syncVol();
 
     /* ---- fullscreen: the whole player frame, controls included ---- */
-    if (fsBtn) fsBtn.addEventListener("click", function () {
+    function toggleFullscreen() {
       var el = wrap;
       if (!el) return;
       if (document.fullscreenElement) { document.exitFullscreen(); return; }
       if (el.requestFullscreen) el.requestFullscreen();
       else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+    }
+    if (fsBtn) fsBtn.addEventListener("click", toggleFullscreen);
+
+    /* ---- seek helper (keyboard + double-tap ride it) ---- */
+    function seekBy(delta) {
+      if (!isFinite(video.duration) || video.duration <= 0) return;
+      try { video.currentTime = Math.min(Math.max(0, video.currentTime + delta), video.duration); } catch (e) {}
+      syncTime();
+      wake();
+    }
+    function bumpVolume(d) {
+      try {
+        video.volume = Math.min(1, Math.max(0, (video.muted ? 0 : video.volume) + d));
+        video.muted = video.volume === 0;
+      } catch (e) {}
+      syncVol();
+    }
+    function cycleCaptions() {
+      var ts = tracks();
+      if (!ts.length) return;
+      var cur = activeTrack();
+      ts.forEach(function (t) { t.mode = "disabled"; });
+      if (cur) ccBtn.classList.remove("on");
+      else { ts[0].mode = "showing"; ccBtn.classList.add("on"); }
+      buildCcMenu();
+    }
+
+    /* ---- picture-in-picture (sharing pass): offered only where
+       the browser supports it on this element; the button ships
+       hidden in the markup and is revealed here, or stays hidden
+       forever — never a dead button. ---- */
+    var pipSupported = !!(document.pictureInPictureEnabled && video.requestPictureInPicture);
+    function paintPip() {
+      if (pipBtn) pipBtn.classList.toggle("on", document.pictureInPictureElement === video);
+    }
+    if (pipBtn) {
+      if (pipSupported) {
+        pipBtn.hidden = false;
+        pipBtn.addEventListener("click", function () {
+          try {
+            if (document.pictureInPictureElement) document.exitPictureInPicture();
+            else { var pp = video.requestPictureInPicture(); if (pp && pp.catch) pp.catch(function () {}); }
+          } catch (e) {}
+        });
+        video.addEventListener("enterpictureinpicture", paintPip);
+        video.addEventListener("leavepictureinpicture", paintPip);
+      } else {
+        pipBtn.hidden = true;
+      }
+    }
+
+    /* ---- keyboard shortcuts (sharing pass): live while the
+       player is hovered or holds focus; form fields and the bar's
+       own buttons keep their native keys. ---- */
+    var hovering = false, focusIn = false;
+    if (wrap) {
+      wrap.addEventListener("mouseenter", function () { hovering = true; });
+      wrap.addEventListener("mouseleave", function () { hovering = false; });
+      wrap.addEventListener("focusin", function () { focusIn = true; });
+      wrap.addEventListener("focusout", function () { focusIn = false; });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!hovering && !focusIn) return;
+      var t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      var k = e.key;
+      if (k === " " && t && t.tagName === "BUTTON") return;
+      switch (k) {
+        case " ": case "k": e.preventDefault(); toggle(); break;
+        case "j": seekBy(-10); break;
+        case "l": seekBy(10); break;
+        case "ArrowLeft": e.preventDefault(); seekBy(-5); break;
+        case "ArrowRight": e.preventDefault(); seekBy(5); break;
+        case "ArrowUp": e.preventDefault(); bumpVolume(0.05); break;
+        case "ArrowDown": e.preventDefault(); bumpVolume(-0.05); break;
+        case "m": try { video.muted = !video.muted; } catch (err) {} syncVol(); break;
+        case "f": toggleFullscreen(); break;
+        case "c": cycleCaptions(); break;
+        default: return;
+      }
+      wake();
     });
+
+    /* ---- double-tap side seeks (sharing pass, touch only): a
+       second tap on the same side within the beat seeks 10s
+       instead of toggling; a lone tap toggles after the beat, so
+       a double-tap never pauses the feature on its way through.
+       The promo element is a different element and never hears
+       any of this. ---- */
+    var lastTapAt = 0, lastTapSide = 0, tapTimer = null;
+    video.addEventListener("touchend", function (e) {
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 600);
+      var touch = e.changedTouches && e.changedTouches[0];
+      if (!touch || !video.getBoundingClientRect) return;
+      var rect = video.getBoundingClientRect();
+      var x = rect.width > 0 ? (touch.clientX - rect.left) / rect.width : 0.5;
+      var side = x < 0.4 ? -1 : (x > 0.6 ? 1 : 0);
+      var now = Date.now();
+      if (side !== 0 && side === lastTapSide && now - lastTapAt < 320) {
+        if (tapTimer) { clearTimeout(tapTimer); tapTimer = null; }
+        lastTapAt = 0; lastTapSide = 0;
+        seekBy(side * 10);
+        return;
+      }
+      lastTapAt = now; lastTapSide = side;
+      if (tapTimer) clearTimeout(tapTimer);
+      tapTimer = setTimeout(function () { tapTimer = null; toggle(); }, 280);
+    }, { passive: true });
 
     /* ---- autoplay next (watch-experience pass): the toggle
        lives in the bar; when the feature ends with autoplay on,

@@ -104,6 +104,9 @@
           <button class="pc-btn" type="button" data-theater-btn aria-pressed="false" aria-label="Theater mode" title="Theater mode">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/></svg>
           </button>
+          <button class="pc-btn" type="button" data-pip aria-label="Picture in picture" title="Picture in picture" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12.5" y="11.5" width="6" height="4.5" rx="1" fill="currentColor" stroke="none"/></svg>
+          </button>
           <button class="pc-btn" type="button" data-fs aria-label="Full screen">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>
           </button>
@@ -111,6 +114,7 @@
       </div>
       <span class="ai-flag">AI-GENERATED VIDEO</span>
     </div>
+    <p class="embed-note" data-embed-note hidden>AI-generated video, disclosed as such on AI Premieres — <a data-embed-link href="watch.html">watch it on AI Premieres</a>.</p>
     <h1 data-vtitle>Video</h1>
     <div class="watch-actions">
       <a class="chan-chip" data-chan-chip href="channels.html"><img data-chan-avatar alt="" width="40" height="40"><span><strong data-chan-name>Channel</strong><small data-chan-subs></small></span></a>
@@ -230,6 +234,7 @@
 <script src="assets/kt-player.js"></script>
 <script src="assets/kt-social.js"></script>
 <script src="assets/kt-ask.js"></script>
+<script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -242,10 +247,30 @@ if ("serviceWorker" in navigator) {
 
 <script>
 (function () {
-  var id = new URLSearchParams(location.search).get("v");
+  var params = new URLSearchParams(location.search);
+  var id = params.get("v");
   var v = window.KT_DATA.BY_ID[id] || window.KT_DATA.VIDEOS[0];
   var ch = window.KT_DATA.CHAN[v.channel];
   document.title = v.title + " — AI Premieres";
+  /* Embed mode + timed links (sharing pass, Jan 1, 2027):
+     ?embed=1 renders the chromeless player the share sheet's
+     embed code points at — body.embed hides the header, footer,
+     comments and page chrome in the stylesheet, the pre-roll
+     promo does not run, and autoplay has no next page to roll to
+     inside an iframe. ?t=<seconds> is the share sheet's "copy
+     link at current time": the feature seeks there once its
+     metadata lands. */
+  var embedMode = params.get("embed") === "1";
+  var startAt = parseFloat(params.get("t")) || 0;
+  if (embedMode) {
+    document.body.classList.add("embed");
+    var en = document.querySelector("[data-embed-note]");
+    if (en) {
+      en.hidden = false;
+      var el2 = en.querySelector("[data-embed-link]");
+      if (el2) el2.href = "watch.html?v=" + v.id;
+    }
+  }
   /* Up-next suggestions (watch-experience pass, Jan 1, 2027):
      this channel's other videos first, then the wider library,
      the current video always excluded. The rail below renders
@@ -267,6 +292,14 @@ if ("serviceWorker" in navigator) {
   if (v.src) {
     vid.src = v.src;
     vid.poster = thumbUrl;
+    /* Timed links (?t=): start where the sharer was standing. */
+    if (startAt > 0) {
+      vid.addEventListener("loadedmetadata", function () {
+        if (isFinite(vid.duration) && vid.duration > 0) {
+          try { vid.currentTime = Math.min(startAt, Math.max(0, vid.duration - 1)); } catch (e) {}
+        }
+      });
+    }
     /* Caption tracks (player pass, Jan 1, 2027): the seed data
        names each video's WebVTT tracks; they are attached to the
        element here so the custom player's CC menu can offer them.
@@ -307,11 +340,11 @@ if ("serviceWorker" in navigator) {
       if (bar && window.KT_PLAYER) {
         bar.hidden = false;
         window.KT_PLAYER.attach(vid, bar, document.querySelector("[data-player]"), {
-          nextUrl: autoNext ? "watch.html?v=" + autoNext.id : null
+          nextUrl: embedMode ? null : (autoNext ? "watch.html?v=" + autoNext.id : null)
         });
       }
     };
-    if (window.KT_ADS) {
+    if (window.KT_ADS && !embedMode) {
       window.KT_ADS.playPreroll({
         currentId: v.id,
         wrap: document.querySelector("[data-ad-layer]"),
@@ -364,11 +397,16 @@ if ("serviceWorker" in navigator) {
       log: document.querySelector("[data-ask-log]")
     }, v, ch);
   }
-  document.querySelector("[data-share]").addEventListener("click", function () {
-    var t = document.querySelector("[data-comment-note]");
-    if (navigator.clipboard) navigator.clipboard.writeText(location.href);
-    t.textContent = "Link copied — share it anywhere. The AI disclosure travels with the video.";
-  });
+  /* Share system (sharing pass, Jan 1, 2027): the Share pill opens
+     the share sheet in assets/kt-share.js — platform intents,
+     copy link, copy link at the current time (the feature's own
+     clock), and the embed code. It replaces the copy-link-only
+     handler that stood here. */
+  if (window.KT_SHARE) {
+    window.KT_SHARE.wireButton(document.querySelector("[data-share]"), v, {
+      getTime: function () { return vid && isFinite(vid.currentTime) ? vid.currentTime : 0; }
+    });
+  }
   var samples = [
     { who: "Sample viewer", text: "Sample comment — the room fills in when comments open with the video pipeline." },
     { who: "Sample viewer", text: "Sample comment — every video here being AI is exactly why I came. No guessing." }

@@ -68,6 +68,8 @@
   <h1>Welcome back</h1>
   <p class="lede">One account, the whole network: if you registered on Cast AI Stars, KinRealm, REALAiiD or any sister site, you already have a AI Premieres account.</p>
   <div class="form-card" style="margin-top:24px">
+    <button class="btn google-btn" type="button" id="li-google"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M23.5 12.27c0-.85-.08-1.66-.22-2.45H12v4.64h6.45a5.52 5.52 0 0 1-2.4 3.58v2.97h3.88c2.28-2.1 3.57-5.19 3.57-8.74z"/><path fill="#34A853" d="M12 24c3.24 0 5.96-1.07 7.94-2.91l-3.88-2.97c-1.08.72-2.45 1.15-4.06 1.15-3.12 0-5.77-2.11-6.71-4.96H1.28v3.07A11.99 11.99 0 0 0 12 24z"/><path fill="#FBBC05" d="M5.29 14.31A7.2 7.2 0 0 1 4.91 12c0-.8.14-1.58.38-2.31V6.62H1.28a12 12 0 0 0 0 10.76l4.01-3.07z"/><path fill="#EA4335" d="M12 4.74c1.76 0 3.34.6 4.58 1.8l3.44-3.44C17.95 1.18 15.24 0 12 0A11.99 11.99 0 0 0 1.28 6.62l4.01 3.07C6.23 6.85 8.88 4.74 12 4.74z"/></svg> Continue with Google</button>
+    <p class="or-divider"><span>or sign in with email</span></p>
     <form id="kt-login" novalidate>
       <label for="li-email">Email</label>
       <input type="email" id="li-email" autocomplete="email" required>
@@ -77,6 +79,19 @@
       <div class="form-msg" id="li-msg" role="status"></div>
     </form>
     <p class="form-note">New to the tube? <a href="join.html">Join free</a>. Forgot your password? <button type="button" class="textlink" id="li-reset">Email me a reset link</button>.</p>
+  </div>
+  <div class="form-card" id="kt-finish" hidden style="margin-top:24px">
+    <h2 style="margin-top:0">Finish your channel</h2>
+    <p class="form-note" style="margin-top:0">You&rsquo;re signed in — one step left. Google gives us your name and email, but your channel is yours to name: the name your videos publish under, and your unique @handle.</p>
+    <form id="kt-finish-form" novalidate>
+      <label for="fc-name">Channel name</label>
+      <input type="text" id="fc-name" maxlength="60" required>
+      <label for="fc-handle">Your @handle</label>
+      <input type="text" id="fc-handle" maxlength="30" placeholder="@YourHandle" required>
+      <p class="form-note">3–24 characters: letters, numbers and underscores. Uniqueness is enforced by the platform when your channel is created.</p>
+      <p style="margin-top:18px"><button class="btn gold" type="submit" id="fc-btn">Create my channel</button></p>
+      <div class="form-msg" id="fc-msg" role="status"></div>
+    </form>
   </div>
 </section>
 
@@ -149,6 +164,7 @@
 <script src="assets/kt-player.js"></script>
 <script src="assets/kt-social.js"></script>
 <script src="assets/kt-ask.js"></script>
+<script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
 <script src="assets/site.js"></script>
 <script>
@@ -186,6 +202,67 @@ if ("serviceWorker" in navigator) {
       show("Reset link sent — check your email.", true);
     });
   });
+
+  /* ---- Google sign-in + the OAuth return (sharing pass,
+     Jan 1, 2027) ---- */
+  if (window.KT && KT.oauthReturnError) {
+    var oauthErr = KT.oauthReturnError();
+    if (oauthErr) show(KT.friendlyError({ message: oauthErr }), false);
+  }
+  var googleBtn = document.getElementById("li-google");
+  if (googleBtn) googleBtn.addEventListener("click", function () {
+    if (!window.KT || !KT.isConfigured()) { show(KT ? KT.configProblem() : "The member platform could not be loaded.", false); return; }
+    googleBtn.disabled = true;
+    var nx = new URLSearchParams(location.search).get("next");
+    var back = KT.pageUrl("login.html") + (nx ? "?next=" + encodeURIComponent(nx) : "");
+    KT.signInWithGoogle(back).then(function (res) {
+      googleBtn.disabled = false;
+      if (res && res.error) show(KT.friendlyError(res.error), false);
+      /* on success the browser is on its way to Google */
+    }).catch(function (e) { googleBtn.disabled = false; show(KT.friendlyError(e), false); });
+  });
+  /* The finish-your-channel step, and routing a member who just
+     returned from Google: same contract as the join page. */
+  function showFinish(session) {
+    var card = document.getElementById("kt-finish");
+    if (!card) return;
+    card.hidden = false;
+    var meta = (session.user && session.user.user_metadata) || {};
+    var nameEl = document.getElementById("fc-name");
+    if (nameEl && !nameEl.value) nameEl.value = meta.full_name || meta.name || "";
+    if (card.scrollIntoView) card.scrollIntoView();
+  }
+  var finishForm = document.getElementById("kt-finish-form");
+  if (finishForm) finishForm.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var fmsg = document.getElementById("fc-msg");
+    function fshow(t, ok) { fmsg.textContent = t; fmsg.className = "form-msg " + (ok ? "ok" : "err"); }
+    var name = document.getElementById("fc-name").value.trim();
+    var raw = document.getElementById("fc-handle").value.trim().replace(/^@+/, "");
+    if (!name) { fshow("Name your channel — it is the name your videos publish under.", false); return; }
+    if (!/^[A-Za-z0-9_]{3,24}$/.test(raw)) { fshow("Handles run 3–24 characters: letters, numbers and underscores only.", false); return; }
+    var fbtn = document.getElementById("fc-btn");
+    fbtn.disabled = true;
+    KT.createChannel(name, "@" + raw).then(function (res) {
+      fbtn.disabled = false;
+      if (res.error) { fshow(KT.friendlyError(res.error), false); return; }
+      fshow("Channel created — welcome to the tube. Opening your studio…", true);
+      var nx = new URLSearchParams(location.search).get("next");
+      setTimeout(function () { location.href = nx ? nx : "studio.html"; }, 900);
+    }).catch(function (e) { fbtn.disabled = false; fshow(KT.friendlyError(e), false); });
+  });
+  if (window.KT && KT.isConfigured()) {
+    KT.getSession().then(function (session) {
+      if (!session) return;
+      KT.needsChannel().then(function (need) {
+        if (need) { showFinish(session); return; }
+        var nx = new URLSearchParams(location.search).get("next");
+        var returned = /access_token=|code=/.test(location.hash + location.search);
+        if (nx) location.href = nx;
+        else if (returned) location.href = "studio.html";
+      });
+    }).catch(function () { /* stay on the page */ });
+  }
 })();
 </script>
 </body>

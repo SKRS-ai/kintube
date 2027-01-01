@@ -39,6 +39,13 @@
        (draft migration 0019), their reads/writes run under
        owner/member RLS — this file adds no video data surface
        until then (launch state, stated plainly on the pages).
+     * GOOGLE SIGN-IN (sharing pass, Jan 1, 2027): signInWithGoogle
+       runs the platform OAuth flow from the sign-in/join pages; a
+       first-time Google member has no channel row, so the pages
+       route them through the "finish your channel" step backed by
+       needsChannel()/createChannel() below. Until the provider is
+       enabled in the dashboard, refusals surface as one calm
+       notice (see friendlyError) — never a raw error.
 
    Requires, in order:
      1. the supabase-js v2 browser bundle (window.supabase)
@@ -70,8 +77,10 @@
   /* ---------- error wording: plain language, no raw codes ---------- */
   function friendlyError(err) {
     if (!err) return "Something went wrong. Please try again.";
-    var msg = (err.message || String(err)).toString();
+    var msg = ((err.message || String(err)) + " " + (err.code || "")).toString();
     var low = msg.toLowerCase();
+    if (isProviderDisabled(err)) return "Google sign-in is being switched on — please use email for now.";
+    if (low.indexOf("duplicate key") !== -1 || low.indexOf("23505") !== -1) return "That @handle is already taken on the tube — handles are unique; pick another.";
     if (low.indexOf("invalid login credentials") !== -1) return "That email and password do not match an account. Check both and try again — or join below if you are new.";
     if (low.indexOf("email not confirmed") !== -1) return "Your account is created but not confirmed yet. Open the confirmation email we sent and follow its link, then sign in.";
     if (low.indexOf("already registered") !== -1 || low.indexOf("already been registered") !== -1) return "An account with this email already exists — on AI Premieres, Cast AI Stars, REALAiiD or any network site, the account is one and the same. Sign in instead.";
@@ -130,6 +139,83 @@
     if (!client) return Promise.resolve();
     return client.auth.signOut();
   }
+
+  /* ---------- Google sign-in (sharing pass, Jan 1, 2027) ----------
+     "Continue with Google" on the sign-in and join pages runs the
+     platform's OAuth flow (supabase-js signInWithOAuth). The Google
+     provider is switched on in the Supabase dashboard as its own
+     step; until it is, the back end refuses, and this layer turns
+     that refusal into the calm notice in friendlyError — never a
+     raw error, never a dead button. When GoTrue can answer in-page
+     it returns an "unsupported provider" error; when it cannot, it
+     sends the browser back to redirectTo carrying the refusal in
+     the URL, which oauthReturnError() reads on arrival. */
+  function isProviderDisabled(err) {
+    if (!err) return false;
+    if (err.ktProviderDisabled) return true;
+    var m = ((err.message || "") + " " + (err.code || "")).toLowerCase();
+    return m.indexOf("provider is not enabled") !== -1 || m.indexOf("unsupported provider") !== -1;
+  }
+  function signInWithGoogle(returnTo) {
+    if (!client) return Promise.resolve({ data: null, error: { message: "platform-unconfigured" } });
+    return client.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: returnTo || loginUrl() }
+    }).then(function (res) {
+      if (res && res.error && isProviderDisabled(res.error)) {
+        return { data: null, error: { ktProviderDisabled: true, message: res.error.message } };
+      }
+      return res;
+    }, function (e) {
+      if (isProviderDisabled(e)) return { data: null, error: { ktProviderDisabled: true, message: e.message } };
+      return { data: null, error: e };
+    });
+  }
+  function oauthReturnError() {
+    var raw = (window.location.hash || "") + "&" + (window.location.search || "");
+    var m = raw.match(/error_description=([^&]+)/) || raw.match(/error=([^&]+)/);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1].replace(/\+/g, " ")); } catch (e) { return m[1]; }
+  }
+
+  /* ---------- the channel step after an OAuth return ----------
+     Google supplies a name and an email — never a channel name or
+     an @handle — so a first-time Google member's account exists
+     with NO kt_channels row (the 0019 creation trigger only fires
+     for signups carrying channel metadata). needsChannel() tells
+     the sign-in/join pages to show the "finish your channel" step;
+     createChannel() writes the row under the member-insert RLS
+     policy. The platform silent or the tables absent → "cannot
+     tell" → false: the member is never trapped in a step that
+     cannot save. */
+  function needsChannel() {
+    return getSession().then(function (s) {
+      if (!s) return false;
+      if (!window.KT_ADMIN || !window.KT_ADMIN.myChannel) return false;
+      return window.KT_ADMIN.myChannel().then(function (r) {
+        if (!r || r.error || r.missing) return false;
+        return !r.data;
+      }, function () { return false; });
+    });
+  }
+  function createChannel(name, handle) {
+    if (!client) return Promise.resolve({ data: null, error: { message: "platform-unconfigured" } });
+    return getUser().then(function (user) {
+      return getCustomerId().then(function (cid) {
+        if (!cid) return { data: null, error: { message: "Your account records are still being provisioned. Sign out and back in, then try again." } };
+        var row = { customer_id: cid, name: name, handle: handle, approval_status: "pending" };
+        /* verified mirrors the member's confirmed email — the same
+           fact public.kt_sync_channel_verified maintains for the
+           email flow. A Google account arrives email-confirmed, so
+           its channel is born carrying the checkmark it earned. */
+        var confirmed = user && (user.email_confirmed_at || user.confirmed_at);
+        if (confirmed) { row.verified = true; row.verified_at = confirmed; }
+        return client.from("kt_channels").insert(row).select().single().then(
+          function (r) { return r; },
+          function (e) { return { data: null, error: e }; });
+      }, function (e) { return { data: null, error: e }; });
+    });
+  }
   function onAuthChange(cb) {
     if (client) client.auth.onAuthStateChange(function (_evt, session) { cb(session); });
   }
@@ -181,6 +267,12 @@
     signUp: signUp,
     resetPassword: resetPassword,
     signOut: signOut,
+    signInWithGoogle: signInWithGoogle,
+    isProviderDisabled: isProviderDisabled,
+    oauthReturnError: oauthReturnError,
+    needsChannel: needsChannel,
+    createChannel: createChannel,
+    pageUrl: pageUrl,
     onAuthChange: onAuthChange,
     loginUrl: loginUrl,
     joinUrl: joinUrl,

@@ -467,3 +467,68 @@ a.bell-item:hover{background:var(--panel2);text-decoration:none}
 .ask-qa{border-top:1px solid var(--line);padding:10px 0 2px}
 .ask-qa .q{font-weight:700;margin:0}
 .ask-qa .a{color:#dcd8cb;margin:4px 0 8px;line-height:1.5}
+
+/* ------------------------------------------------------------------
+   Sharing pass (Jan 1, 2027): the share sheet (assets/kt-share.js),
+   the card share button, Google sign-in + the finish-your-channel
+   step, embed mode, and the player's PiP state.
+   ------------------------------------------------------------------ */
+
+/* Card share button: the save button's sibling, same corner. */
+.card-share{position:absolute;top:8px;right:50px;z-index:3;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(0,0,0,.72);color:#fff;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;padding:0}
+.card-share svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.card-share:hover{border-color:var(--accent)}
+
+/* The share sheet: centered modal; a bottom sheet on small
+   screens; anchored under its button on desktop when the module
+   positions it (the .anchored class + inline top/left). */
+.share-overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:90;
+  display:flex;align-items:center;justify-content:center;padding:16px}
+.share-panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;
+  width:min(430px,94vw);max-height:88vh;overflow:auto;padding:18px;
+  box-shadow:0 20px 50px rgba(0,0,0,.7)}
+.share-panel.anchored{position:fixed;margin:0}
+.share-head{display:flex;align-items:center;justify-content:space-between}
+.share-head h2{margin:0;font-size:1.15rem}
+.share-title{color:var(--muted);font-size:.9rem;margin:6px 0 12px}
+.share-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-bottom:6px}
+.share-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;
+  border:1px solid var(--line);border-radius:10px;color:var(--text);font-size:.78rem;
+  background:var(--panel2);cursor:pointer;font-family:inherit}
+.share-tile:hover{border-color:var(--accent);text-decoration:none}
+.share-glyph{width:34px;height:34px;border-radius:50%;background:var(--bg);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;color:var(--accent-soft)}
+.share-row{display:flex;gap:8px;margin-top:10px;align-items:flex-start}
+.share-row input,.share-row textarea{flex:1;background:var(--bg);border:1px solid var(--line);
+  border-radius:9px;padding:9px 11px;color:var(--text);font-size:.85rem;font-family:inherit;min-width:0}
+.share-row textarea{resize:vertical}
+.share-embed-label{display:block;font-weight:600;margin:16px 0 0;font-size:.93rem}
+.share-note{color:var(--accent-soft);font-size:.88rem;min-height:1.1em;margin:10px 0 0}
+@media (max-width:760px){
+  .share-overlay{align-items:flex-end;padding:0}
+  .share-panel{width:100%;max-height:92vh;border-radius:16px 16px 0 0}
+  .share-panel.anchored{position:static}
+}
+
+/* Google sign-in: the white button + divider on the auth pages,
+   and the finish-your-channel card rides the form-card styling. */
+.google-btn{background:#fff;color:#1f1f1f;border:1px solid #dadce0;width:100%;
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;font-weight:600;cursor:pointer}
+.google-btn:hover{background:#f1f3f4;color:#1f1f1f}
+.google-btn[disabled]{opacity:.6;cursor:default}
+.google-btn svg{flex:none}
+.or-divider{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:.85rem;margin:18px 0 0}
+.or-divider::before,.or-divider::after{content:"";flex:1;border-top:1px solid var(--line)}
+
+/* Embed mode (?embed=1): the chromeless player an <iframe> embed
+   shows — no header, footer, nav, comments or page chrome; the
+   player, its controls and the disclosure line only. The pre-roll
+   promo never runs in embed mode (watch page script). */
+body.embed .site-header,body.embed .site-footer,body.embed .bottom-nav,
+body.embed .comments,body.embed .upnext,body.embed .ask-panel,
+body.embed .watch-actions,body.embed .desc-box,body.embed .skip-link{display:none}
+body.embed .watch-wrap{grid-template-columns:minmax(0,1fr);padding-top:10px}
+.embed-note{color:var(--muted);font-size:.85rem;margin-top:10px}
+.embed-note[hidden]{display:none}
