@@ -79,6 +79,7 @@
   <h2>Videos</h2>
   <div class="vgrid" data-chan-grid></div>
   <p class="empty-note" data-chan-empty hidden>No uploads yet — this channel is new to the tube.</p>
+  <div data-chan-shorts></div>
   <div data-playlists></div>
   <h2>About</h2>
   <div class="about-box">
@@ -160,6 +161,7 @@
 <script src="assets/kt-ask.js"></script>
 <script src="assets/kt-share.js"></script>
 <script src="assets/kt-data.js"></script>
+<script src="assets/kt-queue.js"></script>
 <script src="assets/site.js"></script>
 <script>
 if ("serviceWorker" in navigator) {
@@ -251,7 +253,17 @@ if ("serviceWorker" in navigator) {
      for this channel's rows and writes each card's true view
      count into its meta line. No platform answer → no number:
      a card never carries an invented count. */
+  /* Shorts shelf (shorts surfacing pass, Jan 1, 2027): the
+     channel's own shorts — duration-derived by the shared rule
+     in kt-data.js — surface on the channel page too. A channel
+     with no shorts renders nothing: no empty shelf, no heading. */
+  var chanShorts = window.KT_SHORTS ? window.KT_SHORTS(vids) : [];
+  var shelfHost = document.querySelector("[data-chan-shorts]");
+  if (shelfHost && chanShorts.length && window.KT_SHORTS_SHELF) {
+    shelfHost.innerHTML = window.KT_SHORTS_SHELF(chanShorts);
+  }
   if (window.KT_STATS) window.KT_STATS.annotateChannelCards(ch, vids);
+  if (window.KT_STATS && window.KT_STATS.annotateShorts && shelfHost) window.KT_STATS.annotateShorts(shelfHost);
 })();
 </script>
 </body>

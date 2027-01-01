@@ -277,6 +277,40 @@
     });
   }
 
+  /* ---------- shorts shelf wiring ---------- */
+
+  /* Shorts shelf counts (shorts surfacing pass, Jan 1, 2027):
+     every [data-views-for="<seed id>"] span under root gets its
+     video's REAL view count — one catalog read for all of them.
+     Same honesty as annotateChannelCards: a successful answer is
+     the whole truth (a db-backed video with no row yet reads
+     zero); an error or an unconfigured platform paints nothing,
+     and a video with no platform row (samples) never gains a
+     number. */
+  function annotateShorts(root) {
+    var scope = root || document;
+    var spans = scope.querySelectorAll ? scope.querySelectorAll("[data-views-for]") : [];
+    if (!spans.length || !db()) return;
+    var byDb = {};
+    Array.prototype.forEach.call(spans, function (span) {
+      var v = window.KT_DATA && window.KT_DATA.BY_ID[span.getAttribute("data-views-for")];
+      if (v && v.db_id) { byDb[v.db_id] = byDb[v.db_id] || []; byDb[v.db_id].push(span); }
+    });
+    var ids = Object.keys(byDb);
+    if (!ids.length) return;
+    var c = db();
+    wrap(c.from("kt_catalog").select("id, views").in("id", ids)).then(function (r) {
+      if (r.error) return;
+      var views = {};
+      (r.data || []).forEach(function (row) { views[row.id] = row.views; });
+      ids.forEach(function (id) {
+        byDb[id].forEach(function (span) {
+          span.textContent = " · " + formatCount(views[id] != null ? views[id] : 0) + " views";
+        });
+      });
+    });
+  }
+
   window.KT_STATS = {
     available: function () { return !!db(); },
     formatCount: formatCount,
@@ -286,6 +320,7 @@
     countView: countView,
     setReaction: setReaction,
     wireWatch: wireWatch,
-    annotateChannelCards: annotateChannelCards
+    annotateChannelCards: annotateChannelCards,
+    annotateShorts: annotateShorts
   };
 })();

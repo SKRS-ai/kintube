@@ -166,6 +166,15 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .chan-card p{margin:4px 0;color:#dcd8cb}
 
 /* ---------- shorts ---------- */
+/* Shorts shelf (surfacing pass, Jan 1, 2027): the same vertical
+   cards as the Shorts page, in a horizontal-scrolling row under a
+   linked "Shorts" heading — home page, categories, channel pages. */
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.shelf-head h2{margin:0}
+.shelf-link{font-weight:600;white-space:nowrap}
+.shorts-row{display:flex;gap:14px;overflow-x:auto;padding:14px 2px 12px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.shorts-row .short-card{flex:0 0 172px;scroll-snap-align:start}
+@media (max-width:640px){.shorts-row .short-card{flex-basis:148px}}
 .shorts-rail{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px;margin-top:20px}
 .short-card{position:relative;color:var(--text);border-radius:var(--radius);overflow:hidden;background:var(--panel)}
 .short-card:hover{text-decoration:none}

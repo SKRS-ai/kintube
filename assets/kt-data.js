@@ -99,6 +99,7 @@ window.KT_DATA = {
    "blurb": "The first chapter of the Ledger of Visions. A theatrical teaser for the certified treatment DEADHEAD \u2014 final cut, live on KinRealm Pictures.",
    "src": "https://www.kinrealmpictures.com/videos/deadhead-teaser.mp4",
    "promo_at": 65,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/deadhead-teaser.en.vtt",
@@ -119,6 +120,7 @@ window.KT_DATA = {
    "blurb": "Darius Cole in his first credit, as The Lead. The theatrical teaser for THE EXCELLENCE TAX, Chapter 2 of the Ledger of Visions \u2014 approved and live on KinRealm Pictures.",
    "src": "https://www.kinrealmpictures.com/videos/excellence-tax-teaser.mp4",
    "promo_at": 30,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/excellence-tax-teaser.en.vtt",
@@ -139,6 +141,7 @@ window.KT_DATA = {
    "blurb": "Malachi and Black Beauty. The theatrical teaser for LETHAL LEDGER, Chapter 16 of the Ledger of Visions \u2014 final cut.",
    "src": "https://www.kinrealmpictures.com/videos/lethal-ledger-teaser.mp4",
    "promo_at": 42,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/lethal-ledger-teaser.en.vtt",
@@ -159,6 +162,7 @@ window.KT_DATA = {
    "blurb": "The theatrical teaser for MOTHER'S MERCY, Chapter 19 of the Ledger of Visions \u2014 approved and live.",
    "src": "https://www.kinrealmpictures.com/videos/mothers-mercy-teaser.mp4",
    "promo_at": 54,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/mothers-mercy-teaser.en.vtt",
@@ -179,6 +183,7 @@ window.KT_DATA = {
    "blurb": "Leo, the black cat, and the mirror that tells the truth. The official teaser for OBSIDIAN \u2014 now in production as the network's first full-length AI feature.",
    "src": "https://www.kinrealmpictures.com/videos/obsidian-teaser.mp4",
    "promo_at": 76,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/obsidian-teaser.en.vtt",
@@ -199,6 +204,7 @@ window.KT_DATA = {
    "blurb": "The Cast AI Stars presenter walks the registry: how an AI character is certified, sealed, and credited \u2014 the birth record of a star.",
    "src": "https://skrs-ai.github.io/castaistars/videos/cast-explainer-presenter.mp4",
    "promo_at": 63,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/cast-presenter.en.vtt",
@@ -219,6 +225,7 @@ window.KT_DATA = {
    "blurb": "An independent animator presents his character and the two years of craft behind him \u2014 and why he registered him with Cast AI Stars.",
    "src": "https://skrs-ai.github.io/castaistars/videos/cast-artist-interview.mp4",
    "promo_at": 42,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/cast-artist-interview.en.vtt",
@@ -239,6 +246,7 @@ window.KT_DATA = {
    "blurb": "The film that started Cast AI Stars: a director hunting for his lead discovers the registry of certified AI stars. The network's original film, screening on the Cast AI Stars About page \u2014 mirrored here under the network mirroring rule.",
    "src": "https://skrs-ai.github.io/castaistars/videos/cast-original-film.mp4",
    "promo_at": 44,
+   "promo_exclude": false,
    "captions": [
     {
      "src": "assets/captions/cast-original-film.en.vtt",
@@ -247,6 +255,27 @@ window.KT_DATA = {
     }
    ],
    "db_id": "f0000002-0000-4000-8000-000000000008"
+  },
+  {
+   "id": "kinrealm-hero-montage",
+   "title": "The Ledger of Visions \u2014 Slate Montage",
+   "channel": "kinrealm-pictures",
+   "category": "trailers",
+   "duration": "0:33",
+   "age": "Network mirror",
+   "founding": true,
+   "blurb": "The KinRealm Pictures homepage hero: the five founding Ledger of Visions teasers \u2014 DEADHEAD, THE EXCELLENCE TAX, LETHAL LEDGER, MOTHER'S MERCY and OBSIDIAN \u2014 cut into one 33-second montage. Mirrored here as the founding short under the network mirroring rule (shorts surfacing pass, Jan 1, 2027).",
+   "src": "https://www.kinrealmpictures.com/videos/kinrealm-hero-montage.mp4",
+   "promo_at": null,
+   "promo_exclude": true,
+   "captions": [
+    {
+     "src": "assets/captions/kinrealm-hero-montage.en.vtt",
+     "srclang": "en",
+     "label": "English"
+    }
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000010"
   },
   {
    "id": "rubicon-theme",
@@ -259,6 +288,7 @@ window.KT_DATA = {
    "blurb": "Sample listing \u2014 a music-video preview in the Rubicon world, shown as an example of a founding-network music upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -273,6 +303,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a wordless AI animated short about a fox who winds the moon, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -287,6 +318,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a behind-the-scenes tour of an AI animation pipeline, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -301,6 +333,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a family-safe AI cooking comedy, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -315,6 +348,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a one-minute AI cooking short, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -329,6 +363,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a short AI documentary portrait of a working coastline, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -343,6 +378,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a photoreal live-action AI scene study, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -357,6 +393,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 an experimental AI visual study, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -371,6 +408,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a short AI drama about a father's workshop, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   },
@@ -385,6 +423,7 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a brief AI sci-fi vignette, shown as an example upload.",
    "src": null,
    "promo_at": null,
+   "promo_exclude": false,
    "captions": [],
    "db_id": null
   }
@@ -467,4 +506,31 @@ window.KT_CHIPS = function (active) {
     out += '<a class="chip' + (active === slug ? " on" : "") + '" href="category.html?c=' + slug + '">' + window.KT_DATA.CATNAME[slug] + '</a>';
   });
   return out + "</div>";
+};
+window.KT_DUR_SECONDS = function (v) {
+  var p = String((v && v.duration) || "0:00").split(":");
+  return (parseInt(p[0], 10) || 0) * 60 + (parseInt(p[1], 10) || 0);
+};
+/* THE SHORTS RULE (Neo, Jan 1, 2027): a short is any video of 60
+   seconds or less — derived from duration alone, no flag to
+   maintain, so mirrored and member-uploaded shorts surface on
+   every shelf automatically. The Python mirror lives in build.py
+   (is_short / SHORTS / short_card / shorts_shelf); keep the two
+   in step. */
+window.KT_IS_SHORT = function (v) { return window.KT_DUR_SECONDS(v) <= 60; };
+window.KT_SHORTS = function (list) { return (list || window.KT_DATA.VIDEOS).filter(window.KT_IS_SHORT); };
+window.KT_SHORT_CARD = function (v) {
+  var ch = window.KT_DATA.CHAN[v.channel];
+  return '<a class="short-card" href="watch.html?v=' + v.id + '">' +
+    '<img src="assets/thumbs/' + v.id + (v.founding ? '.jpg' : '.svg') + '" alt="' + window.KT_ESC(v.title) + '" loading="lazy">' +
+    '<span class="dur">' + v.duration + '</span><strong>' + window.KT_ESC(v.title) + '</strong>' +
+    '<small>' + window.KT_ESC(ch.name) + '<span class="card-views" data-views-for="' + v.id + '"></span></small></a>';
+};
+/* The shelf body (heading + horizontal row) for JS-driven pages.
+   Empty in, empty out — callers render nothing for a channel
+   with no shorts. */
+window.KT_SHORTS_SHELF = function (vids) {
+  if (!vids || !vids.length) return "";
+  return '<div class="shelf-head"><h2>Shorts</h2><a class="shelf-link" href="shorts.html">See all shorts &rarr;</a></div>' +
+    '<div class="shorts-row">' + vids.map(window.KT_SHORT_CARD).join("") + "</div>";
 };

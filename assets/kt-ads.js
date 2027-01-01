@@ -67,7 +67,10 @@
 
   function promoPool() {
     var vids = (window.KT_DATA && window.KT_DATA.VIDEOS) || [];
-    return vids.filter(function (v) { return !!v.src; });
+    /* promo_exclude (shorts surfacing pass, Jan 1, 2027): a seed
+       video flagged out of the pool — the KinRealm hero montage is
+       a composite of the teasers themselves, never a pre-roll. */
+    return vids.filter(function (v) { return !!v.src && !v.promo_exclude; });
   }
 
   /* Rotation state: the last promo this viewer was served, kept
