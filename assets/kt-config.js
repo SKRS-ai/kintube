@@ -73,6 +73,21 @@ window.KT_CONFIG = {
      plus the matching allowlist pair in the Supabase dashboard. */
   CONFIRM_URL: "",
 
+  /* PROMOTE (self-serve advertising) checkout — Promote pass,
+     Jan 1, 2027. KT_ADS_CHECKOUT_LIVE stays FALSE until the
+     network's Stripe account finishes activation (Neo's hand at
+     the Stripe screen). While false, the Promote creator's button
+     reads "Reserve this campaign" and campaigns are written with
+     payment_status 'reserved' — no card fields, no fake payment
+     UI anywhere. When payments activate: set this true and put
+     the Stripe checkout link (the buy.stripe.com pattern the
+     network pay pages use) in KT_ADS_CHECKOUT_URL; the creator
+     then hands the reserved campaign to that checkout with the
+     campaign id as client_reference_id, and the campaign flips to
+     'paid' when the payment confirms. */
+  KT_ADS_CHECKOUT_LIVE: false,
+  KT_ADS_CHECKOUT_URL: "",
+
   /* The family this property belongs to. */
   CAST_URL: "https://castaistars.com/",
   KINREALM_URL: "https://kinrealmpictures.com/",

@@ -56,6 +56,7 @@
         </button>
         <span class="bell-panel" data-bell-panel role="menu" hidden></span>
       </span>
+      <a href="promote.html" class="btn small light">Promote</a>
       <a href="upload.html" class="btn small gold">Upload</a>
       <a href="godmode.html" class="btn small light" data-dashboard-link hidden style="display:none">Dashboard</a>
       <a href="login.html" class="btn small light" data-account-btn>Sign in</a>
@@ -152,6 +153,12 @@
         <thead><tr><th>Campaign</th><th>Placement</th><th>Creative</th><th>Click-through</th><th>Active</th><th>Actions</th></tr></thead>
         <tbody data-gm-ads><tr><td colspan="6" class="empty-cell">No campaigns on the platform yet.</td></tr></tbody>
       </table></div>
+      <h3 style="margin-top:28px">Member campaigns — Promote queue</h3>
+      <p class="section-sub">Self-serve campaigns members reserved from the Promote page (draft migration 0023). A campaign serves only when it is <strong>approved AND paid</strong> and inside its window. Approving a <strong>paid</strong> campaign starts its window today, for the number of weeks purchased. Approving a reserved (unpaid) one records the yes — it still cannot serve until payment lands. Rejection keeps it out of rotation for good.</p>
+      <div class="table-shell"><table class="studio-table">
+        <thead><tr><th>Campaign</th><th>Advertiser</th><th>Tier</th><th>Payment</th><th>Status</th><th>Plays served</th><th>Actions</th></tr></thead>
+        <tbody data-gm-user-ads><tr><td colspan="7" class="empty-cell">No member campaigns yet.</td></tr></tbody>
+      </table></div>
       <form id="gm-ad-new" class="form-card" style="margin-top:22px" novalidate>
         <h3 style="margin-top:0">New campaign</h3>
         <label for="gm-ad-name">Campaign name</label>
@@ -208,6 +215,7 @@
         <ul>
           <li><a href="join.html">Join AI Premieres — free</a></li>
           <li><a href="upload.html">Upload a video</a></li>
+          <li><a href="promote.html">Promote a video</a></li>
           <li><a href="studio.html">Creator Studio</a></li>
           <li><a href="creators.html">For Creators</a></li>
           <li><a href="content-rules.html">Content Rules</a></li>
@@ -251,6 +259,7 @@
 <script src="assets/kt-admin.js"></script>
 <script src="assets/kt-stats.js"></script>
 <script src="assets/kt-ads.js"></script>
+<script src="assets/kt-promote.js"></script>
 <script src="assets/kt-player.js"></script>
 <script src="assets/kt-social.js"></script>
 <script src="assets/kt-ask.js"></script>
@@ -484,12 +493,58 @@ if ("serviceWorker" in navigator) {
     });
   }
 
+  /* Member campaigns (Promote, draft migration 0023): rows with a
+     tier are self-serve campaigns. Approve = approval_status
+     'approved'; for a PAID campaign the window restarts today for
+     the purchased duration and the campaign activates. Reject =
+     'rejected' + deactivated, out of rotation for good. */
+  function loadUserAds(rows) {
+    var tb = document.querySelector("[data-gm-user-ads]");
+    if (!tb) return;
+    var mine = (rows || []).filter(function (a) { return !!a.tier; });
+    if (!mine.length) { emptyRow(tb, 7, "No member campaigns yet."); return; }
+    tb.innerHTML = "";
+    mine.forEach(function (a) {
+      var tr = document.createElement("tr");
+      tr.appendChild(cell(esc(String(a.name || "Campaign").replace(/ — Promote$/, ""))));
+      tr.appendChild(cell(esc(a.advertiser_customer_id ? String(a.advertiser_customer_id).slice(0, 8) + "…" : "—")));
+      tr.appendChild(cell(esc(a.tier ? a.tier.charAt(0).toUpperCase() + a.tier.slice(1) : "—") + (a.price_cents != null ? " · $" + (a.price_cents / 100) : "")));
+      tr.appendChild(cell(esc(a.payment_status || "—")));
+      tr.appendChild(cell(esc(a.approval_status || "—") + (a.active ? " · on" : "")));
+      tr.appendChild(cell(a.serves == null ? "—" : String(a.serves)));
+      var td = document.createElement("td");
+      td.appendChild(actBtn("Approve", function () {
+        var patch = { approval_status: "approved" };
+        if (a.payment_status === "paid") {
+          var dur = (new Date(a.ends_at).getTime() - new Date(a.starts_at).getTime()) || 7 * 24 * 3600 * 1000;
+          var now = new Date();
+          patch.starts_at = now.toISOString();
+          patch.ends_at = new Date(now.getTime() + dur).toISOString();
+          patch.active = true;
+        }
+        KT_ADMIN.updateAd(a.id, patch).then(function (x) {
+          showMsg(x.error ? KT.friendlyError(x.error) : (a.payment_status === "paid" ? "Campaign approved — its window starts now: " + a.name : "Campaign approved (unpaid — it serves once payment lands): " + a.name), !x.error);
+          reload();
+        });
+      }));
+      td.appendChild(document.createTextNode(" "));
+      td.appendChild(actBtn("Reject", function () {
+        if (!confirm("Reject the member campaign “" + a.name + "”? It stays out of rotation.")) return;
+        KT_ADMIN.updateAd(a.id, { approval_status: "rejected", active: false }).then(function (x) { showMsg(x.error ? KT.friendlyError(x.error) : "Campaign rejected: " + a.name, !x.error); reload(); });
+      }));
+      tr.appendChild(td); tb.appendChild(tr);
+    });
+  }
+
   function loadAds() {
     KT_ADMIN.allAds().then(function (r) {
       var tb = document.querySelector("[data-gm-ads]");
-      if (r.error || !r.data || !r.data.length) { emptyRow(tb, 6, "No campaigns on the platform yet."); return; }
+      if (r.error || !r.data || !r.data.length) { emptyRow(tb, 6, "No campaigns on the platform yet."); loadUserAds([]); return; }
+      loadUserAds(r.data);
+      var legacy = r.data.filter(function (a) { return !a.tier; });
+      if (!legacy.length) { emptyRow(tb, 6, "No console campaigns yet — member campaigns are in the queue below."); return; }
       tb.innerHTML = "";
-      r.data.forEach(function (a) {
+      legacy.forEach(function (a) {
         var tr = document.createElement("tr");
         tr.appendChild(cell(esc(a.name) + (a.house ? ' <span class="role-pill">House</span>' : "")));
         tr.appendChild(cell(a.placement === "preroll" ? "Pre-roll" : "Between videos"));

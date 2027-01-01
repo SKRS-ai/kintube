@@ -123,16 +123,42 @@
       var v = pickPromo(currentId ? [currentId] : []);
       return v ? { type: "promo", video: v } : { type: "none" };
     }
+    /* PROMOTE (Jan 1, 2027): a member's paid campaign — approved,
+       paid, in window, gate-checked in kt-promote.js — outranks
+       the house rotation and serves the promoted video itself as
+       the pre-roll creative (its own 20-second segment, labeled
+       Advertisement, click-through to its watch page). Reserved
+       campaigns never reach this list: the gate is approval AND
+       payment, and kt_count_ad_serve re-checks it server-side. */
+    function userCampaign() {
+      if (!window.KT_PROMOTE) return Promise.resolve(null);
+      return window.KT_PROMOTE.servableCampaigns("preroll").then(function (rows) {
+        if (!rows || !rows.length) return null;
+        /* Never pre-roll the viewer's own selected video (the
+           house doctrine) — the campaign's video_id is a platform
+           uuid, the watch page's currentId a seed id; the seed
+           record's db_id bridges them. */
+        var curDb = null;
+        var seed = currentId && window.KT_DATA && window.KT_DATA.BY_ID ? window.KT_DATA.BY_ID[currentId] : null;
+        if (seed && seed.db_id) curDb = seed.db_id;
+        var ad = null;
+        for (var i = 0; i < rows.length; i++) {
+          if (rows[i].creative_url && rows[i].video_id !== curDb) { ad = rows[i]; break; }
+        }
+        return ad ? { type: "campaign", ad: ad, user: true } : null;
+      }).catch(function () { return null; });
+    }
     if (!window.KT_ADMIN || !window.KT || !window.KT.isConfigured()) {
       return Promise.resolve(promo());
     }
     return window.KT_ADMIN.getSettings().then(function (st) {
       if (!st.error && st.data && st.data.ads_enabled === false) return { type: "none", disabled: true };
       return window.KT_ADMIN.activeAdsList("preroll").then(function (r) {
-        if (r.error || !r.data) return promo();
-        var external = r.data.filter(function (a) { return !a.house; });
-        if (external.length) return { type: "campaign", ad: external[0] };
-        return promo();
+        if (!r.error && r.data) {
+          var external = r.data.filter(function (a) { return !a.house && !a.tier; });
+          if (external.length) return { type: "campaign", ad: external[0] };
+        }
+        return userCampaign().then(function (u) { return u || promo(); });
       });
     }).catch(promo);
   }
@@ -165,6 +191,7 @@
       if (res.type === "none") { els.showFeature(); return; }
       var isPromo = res.type === "promo";
       var ad = isPromo ? null : res.ad;
+      var isUser = !isPromo && !!res.user;
       var video = isPromo ? res.video : null;
       if (!isPromo && (!ad || !ad.creative_url)) { els.showFeature(); return; }
       if (isPromo && (!video || !video.src)) { els.showFeature(); return; }
@@ -222,7 +249,18 @@
       els.adVideo.addEventListener("ended", finish);
       els.adVideo.addEventListener("error", finish);
 
-      if (isPromo) {
+      if (isUser) {
+        /* A member's paid pre-roll: the promoted video's own
+           20-second segment from its start, and ONE serve counted
+           against the campaign (the RPC re-checks approval +
+           payment + window server-side). */
+        if (window.KT_PROMOTE) window.KT_PROMOTE.countServe(ad.id);
+        els.adVideo.addEventListener("timeupdate", function () {
+          if (els.adVideo.currentTime >= PROMO_SECONDS) finish();
+        });
+        later(finish, (PROMO_SECONDS + 20) * 1000); /* stall safety net */
+        els.adVideo.src = ad.creative_url;
+      } else if (isPromo) {
         /* The 20-second segment: seek to the strong moment
            (promo_at — the thumbnail's frame timestamp), play
            PROMO_SECONDS of it, then hand over to the feature. */
@@ -299,10 +337,69 @@
       + window.KT_ESC(v.title) + '</a></h3><p class="sub-meta">More premieres from the tube&rsquo;s own library — tap to watch.</p></div></div></article>';
   }
 
+  /* ---------------- promoted feed cards (Promote) --------------
+     Sponsored cards in the home / category feeds, drawn from the
+     same approved + paid set as the pre-roll (all three tiers
+     place cards; Spotlight is cards-only). Every card is labeled
+     "Promoted" — no exceptions. A serve is counted once per
+     campaign per page when the card actually comes into view.
+     While migration 0023 is unapplied the query resolves empty
+     and the rails simply stay hidden — the house library carries
+     the feeds, exactly as before. */
+
+  function feedCardHTML(ad) {
+    var title = String(ad.name || "Promoted video").replace(/ — Promote$/, "");
+    var media = ad.creative_type === "image"
+      ? '<img src="' + ad.creative_url + '" alt="" loading="lazy">'
+      : '<video src="' + ad.creative_url + '" muted loop autoplay playsinline preload="metadata"></video>';
+    return '<article class="vcard ad-card promoted-card"><a class="thumb" href="' + ad.click_url + '" rel="sponsored">'
+      + media + '<span class="badge ad-badge">Promoted</span></a>'
+      + '<div class="vmeta"><div><h3><a href="' + ad.click_url + '" rel="sponsored">'
+      + window.KT_ESC(title) + '</a></h3><p class="sub-meta">Promoted by a member of the tube.</p></div></div></article>';
+  }
+
+  var feedCounted = {};
+  function countFeedServe(ad) {
+    if (!ad || feedCounted[ad.id]) return;
+    feedCounted[ad.id] = true;
+    if (window.KT_PROMOTE) window.KT_PROMOTE.countServe(ad.id);
+  }
+
+  function fillPromotedRails() {
+    var rails = document.querySelectorAll("[data-promoted-rail]");
+    if (!rails.length || !window.KT_PROMOTE) return;
+    window.KT_PROMOTE.servableCampaigns("feed").then(function (rows) {
+      if (!rows || !rows.length) return;
+      rails.forEach(function (rail) {
+        rail.innerHTML = rows.map(feedCardHTML).join("");
+        rail.hidden = false;
+        var cards = rail.querySelectorAll(".promoted-card");
+        if ("IntersectionObserver" in window) {
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (en) {
+              if (en.isIntersecting) {
+                countFeedServe(rows[Array.prototype.indexOf.call(cards, en.target)]);
+                io.unobserve(en.target);
+              }
+            });
+          }, { threshold: 0.4 });
+          cards.forEach(function (card) { io.observe(card); });
+        } else {
+          rows.forEach(countFeedServe);
+        }
+      });
+    }).catch(function () { /* rails stay hidden — honest fallback */ });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", fillPromotedRails);
+  else fillPromotedRails();
+
   window.KT_ADS = {
     fetchAd: fetchAd,
     playPreroll: playPreroll,
     betweenCardHTML: betweenCardHTML,
+    feedCardHTML: feedCardHTML,
+    fillPromotedRails: fillPromotedRails,
     seedAds: seedAds,
     pickPromo: pickPromo,
     promoPool: promoPool,
