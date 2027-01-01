@@ -58,11 +58,31 @@
   }
 
   /* ---------- who am I on the tube ---------- */
+  /* One customer may hold SEVERAL channels (analytics pass,
+     Jan 1, 2027: draft migration 0020 relaxes 0019's
+     one-channel-per-customer unique so the account holder's two
+     studio channels — KinRealm Pictures and Cast AI Stars — live
+     on his own account beside Admin 1). myChannel therefore
+     resolves the caller's PRIMARY channel deterministically —
+     owner first, then admin, then member; oldest first inside a
+     rank — instead of maybeSingle(), which would error on the
+     second channel. The God Mode gate (myRole / kt_is_admin)
+     reads the same primary channel. */
   function myChannel() {
     var c = db(); if (!c) return unavailable();
     return window.KT.getCustomerId().then(function (cid) {
       if (!cid) return { data: null, error: null, missing: false };
-      return wrap(c.from("kt_channels").select("*").eq("customer_id", cid).maybeSingle());
+      return wrap(c.from("kt_channels").select("*").eq("customer_id", cid)).then(function (r) {
+        if (r.error || !r.data) return r;
+        var rank = { owner: 0, admin: 1, member: 2 };
+        var rows = r.data.slice().sort(function (a, b) {
+          var da = rank[a.role] != null ? rank[a.role] : 3;
+          var dbRank = rank[b.role] != null ? rank[b.role] : 3;
+          if (da !== dbRank) return da - dbRank;
+          return String(a.created_at) < String(b.created_at) ? -1 : 1;
+        });
+        return { data: rows[0] || null, error: null, missing: false };
+      });
     });
   }
   function myRole() {

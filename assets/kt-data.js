@@ -13,6 +13,7 @@ window.KT_DATA = {
    "handle": "@KinRealmPictures",
    "subs": "Founding channel",
    "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000001",
    "about": "The Ledger of Visions studio. Cinematic AI trailers and teasers for the KinRealm slate \u2014 every title a world, every trailer an invitation."
   },
   {
@@ -21,6 +22,7 @@ window.KT_DATA = {
    "handle": "@CastAIStars",
    "subs": "Founding channel",
    "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000002",
    "about": "The certified registry of AI characters. Presenters, interviews and character showcases from the stars of the network's films."
   },
   {
@@ -103,7 +105,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000001"
   },
   {
    "id": "excellence-tax-teaser",
@@ -122,7 +125,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000002"
   },
   {
    "id": "lethal-ledger-teaser",
@@ -141,7 +145,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000003"
   },
   {
    "id": "mothers-mercy-teaser",
@@ -160,7 +165,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000004"
   },
   {
    "id": "obsidian-teaser",
@@ -179,7 +185,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000005"
   },
   {
    "id": "cast-presenter",
@@ -198,7 +205,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000006"
   },
   {
    "id": "cast-artist-interview",
@@ -217,7 +225,8 @@ window.KT_DATA = {
      "srclang": "en",
      "label": "English"
     }
-   ]
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000007"
   },
   {
    "id": "rubicon-theme",
@@ -230,7 +239,8 @@ window.KT_DATA = {
    "blurb": "Sample listing \u2014 a music-video preview in the Rubicon world, shown as an example of a founding-network music upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "pf-clockwork-fox",
@@ -243,7 +253,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a wordless AI animated short about a fox who winds the moon, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "pf-fox-making",
@@ -256,7 +267,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a behind-the-scenes tour of an AI animation pipeline, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "ab-pancake-song",
@@ -269,7 +281,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a family-safe AI cooking comedy, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "ab-60sec-soup",
@@ -282,7 +295,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a one-minute AI cooking short, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "df-tide-lines",
@@ -295,7 +309,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a short AI documentary portrait of a working coastline, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "pf-neon-harbor",
@@ -308,7 +323,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a photoreal live-action AI scene study, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "pf-static-bloom",
@@ -321,7 +337,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 an experimental AI visual study, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "df-fathers-workshop",
@@ -334,7 +351,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a short AI drama about a father's workshop, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   },
   {
    "id": "pf-starlight-parade",
@@ -347,7 +365,8 @@ window.KT_DATA = {
    "blurb": "Sample video \u2014 a brief AI sci-fi vignette, shown as an example upload.",
    "src": null,
    "promo_at": null,
-   "captions": []
+   "captions": [],
+   "db_id": null
   }
  ],
  "PLAYLISTS": [

@@ -105,13 +105,13 @@
       <a class="chan-chip" data-chan-chip href="channels.html"><img data-chan-avatar alt="" width="40" height="40"><span><strong data-chan-name>Channel</strong><small data-chan-subs></small></span></a>
       <button class="btn small gold" type="button" data-subscribe>Subscribe</button>
       <span class="action-group">
-        <button class="pill" type="button" data-like>&#128077; <span data-like-count>0</span></button>
-        <button class="pill" type="button" data-dislike>&#128078;</button>
+        <button class="pill reaction" type="button" data-like aria-pressed="false" aria-label="Honors" title="Honors — give this premiere its honors"><img class="reaction-icon" src="assets/reaction-honors.svg" alt="" width="22" height="22"><span>Honors</span> <span data-like-count>–</span></button>
+        <button class="pill reaction" type="button" data-dislike aria-pressed="false" aria-label="Walkout" title="Walkout — this one loses you"><img class="reaction-icon" src="assets/reaction-walkout.svg" alt="" width="22" height="22"><span>Walkout</span> <span data-dislike-count>–</span></button>
         <button class="pill" type="button" data-share>Share</button>
       </span>
     </div>
     <div class="desc-box">
-      <p class="desc-meta" data-vmeta></p>
+      <p class="desc-meta"><span data-view-count></span><span data-vmeta></span></p>
       <p data-vdesc></p>
       <p class="src-note" data-src-note hidden></p>
       <p class="ai-disclosure"><strong>AI disclosure (mandatory on AI Premieres):</strong> this video was generated with AI tools, as declared by its channel at upload. AI Premieres is an AI-only tube — the disclosure travels with every video, on every page, in every embed.</p>
@@ -196,6 +196,7 @@
 <script src="assets/kt-config.js"></script>
 <script src="assets/kt-auth.js"></script>
 <script src="assets/kt-admin.js"></script>
+<script src="assets/kt-stats.js"></script>
 <script src="assets/kt-ads.js"></script>
 <script src="assets/kt-player.js"></script>
 <script src="assets/kt-data.js"></script>
@@ -294,10 +295,14 @@ if ("serviceWorker" in navigator) {
   document.querySelector("[data-chan-subs]").textContent = ch.subs;
   document.querySelector("[data-vmeta]").textContent = v.age + " · " + v.duration + " · " + window.KT_DATA.CATNAME[v.category] + " · AI-generated";
   document.querySelector("[data-vdesc]").textContent = v.blurb;
-  var likes = 0;
-  document.querySelector("[data-like]").addEventListener("click", function () {
-    likes = likes ? 0 : 1; document.querySelector("[data-like-count]").textContent = likes;
-  });
+  /* Real analytics (analytics pass, Jan 1, 2027): the view count
+     and the Honors/Walkout reactions on this page are the
+     platform's numbers, read and written by assets/kt-stats.js
+     against the founding catalog rows draft migration 0020 seeds.
+     The old local like toggle — a number the page invented for
+     itself — is gone: no count renders here unless the platform
+     answered with it. */
+  if (window.KT_STATS) window.KT_STATS.wireWatch(v, vid);
   document.querySelector("[data-subscribe]").addEventListener("click", function () {
     this.textContent = this.textContent === "Subscribe" ? "Subscribed" : "Subscribe";
   });

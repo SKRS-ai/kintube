@@ -384,3 +384,16 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .player:fullscreen{aspect-ratio:auto;border-radius:0}
 .player:fullscreen video{height:100%}
 @media (max-width:760px){ .pc-volume{display:none} .pc-time{font-size:.78rem} }
+
+/* ------------------------------------------------------------------
+   Real analytics (analytics pass, Jan 1, 2027): the Honors / Walkout
+   reaction pills — Concept D, Neo's pick (Jan 1, 2027): a laurel
+   wreath for Honors, an exit door for Walkout, never thumbs — and
+   the true-count furniture. Counts render only from platform
+   answers (assets/kt-stats.js); a count the platform has not
+   answered for keeps the neutral dash the markup ships with. */
+.pill.reaction{display:inline-flex;align-items:center;gap:7px}
+.pill.reaction .reaction-icon{width:22px;height:22px;display:block}
+.pill.on{border-color:var(--red);color:#fff;font-weight:700;box-shadow:inset 0 0 0 1px var(--red)}
+.pill[disabled]{opacity:.55;cursor:default}
+.card-views{color:var(--muted)}
