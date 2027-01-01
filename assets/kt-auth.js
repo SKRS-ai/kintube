@@ -1,7 +1,7 @@
 /* =====================================================================
-   KINTUBE — platform client (Supabase Auth)
+   AI PREMIERES — platform client (Supabase Auth)
    ---------------------------------------------------------------------
-   The KinTube counterpart to the network's per-site auth clients
+   The AI Premieres counterpart to the network's per-site auth clients
    (mp-auth.js, yra-auth.js, mak-auth.js, cas-auth.js) — same
    platform project, same contract, so an account created on any
    network domain is the same account here:
@@ -9,18 +9,21 @@
      * ONE auth identity (Supabase Auth). The 0009 trigger turns a
        new sign-up into the ONE unified customer from the first
        minute, on any site.
-     * Signups here pass app_domain "kintube" + app_id "kintube"
-       (the working-label brand key — see kt-config.js) and a
-       channel_name (the name the member's videos publish under).
-     * CONFIRM_URL is empty until KinTube has a real domain: while
-       empty, signUp OMITS emailRedirectTo and Supabase falls back
-       to the project Site URL. That is a stated launch condition,
-       not KinTube wiring — see kt-config.js and BUILD-NOTES.md.
+     * Signups here pass app_domain "aipremieres.com" (the
+       property's domain — the brand key, see kt-config.js) +
+       app_id "kintube" (the internal platform slug, unchanged by
+       the Jan 1, 2027 rename to AI Premieres) and a channel_name
+       (the name the member's videos publish under).
+     * CONFIRM_URL is empty until the aipremieres.com wiring pass
+       lands (domain purchase + Supabase allowlist): while empty,
+       signUp OMITS emailRedirectTo and Supabase falls back to the
+       project Site URL. That is a stated launch condition, not AI
+       Premieres wiring — see kt-config.js and BUILD-NOTES.md.
      * MEMBER SURFACES (upload.html, studio.html,
        subscriptions.html, library.html) are session-gated in this
        client: nothing member-facing renders before getSession()
        returns a live session, and an unauthenticated visit is
-       redirected to login.html. When the KinTube video tables land
+       redirected to login.html. When the AI Premieres video tables land
        (draft migration 0019), their reads/writes run under
        owner/member RLS — this file adds no video data surface
        until then (launch state, stated plainly on the pages).
@@ -59,11 +62,11 @@
     var low = msg.toLowerCase();
     if (low.indexOf("invalid login credentials") !== -1) return "That email and password do not match an account. Check both and try again — or join below if you are new.";
     if (low.indexOf("email not confirmed") !== -1) return "Your account is created but not confirmed yet. Open the confirmation email we sent and follow its link, then sign in.";
-    if (low.indexOf("already registered") !== -1 || low.indexOf("already been registered") !== -1) return "An account with this email already exists — on KinTube, Cast AI Stars, REALAiiD or any network site, the account is one and the same. Sign in instead.";
+    if (low.indexOf("already registered") !== -1 || low.indexOf("already been registered") !== -1) return "An account with this email already exists — on AI Premieres, Cast AI Stars, REALAiiD or any network site, the account is one and the same. Sign in instead.";
     if (low.indexOf("password should be at least") !== -1) return "Your password is too short. Use at least 8 characters.";
     if (low.indexOf("rate limit") !== -1 || low.indexOf("too many") !== -1) return "Too many attempts in a short window. Wait a minute, then try again.";
     if (low.indexOf("failed to fetch") !== -1 || low.indexOf("network") !== -1) return "The platform could not be reached. Check your connection and try again.";
-    if (low.indexOf("row-level security") !== -1 || low.indexOf("violates row-level") !== -1) return "Your account records are still being provisioned. Sign out and back in; if this persists, contact the KinTube desk.";
+    if (low.indexOf("row-level security") !== -1 || low.indexOf("violates row-level") !== -1) return "Your account records are still being provisioned. Sign out and back in; if this persists, contact the AI Premieres desk.";
     return msg;
   }
 
@@ -87,19 +90,20 @@
   function signUp(displayName, email, password, channelName) {
     var opts = {
       /* app_domain is the network-wide brand key for the per-domain
-         confirmation email (working label "kintube" until the real
-         domain lands); app_id is this property's platform slug;
-         channel_name is the member's channel on the tube. */
+         confirmation email (the property's domain,
+         aipremieres.com); app_id is this property's internal
+         platform slug (unchanged by the rename); channel_name is
+         the member's channel on the tube. */
       data: {
         display_name: displayName,
         channel_name: channelName || "",
-        app_domain: cfg.APP_DOMAIN || "kintube",
+        app_domain: cfg.APP_DOMAIN || "aipremieres.com",
         app_id: cfg.APP_ID || "kintube"
       }
     };
-    /* No domain yet → no emailRedirectTo: Supabase falls back to
-       the project Site URL. Set CONFIRM_URL in kt-config.js when
-       the domain is purchased and allowlisted. */
+    /* CONFIRM_URL empty → no emailRedirectTo: Supabase falls back
+       to the project Site URL. Set CONFIRM_URL in kt-config.js in
+       the post-purchase wiring pass (domain live + allowlisted). */
     if (cfg.CONFIRM_URL) opts.emailRedirectTo = cfg.CONFIRM_URL;
     return client.auth.signUp({ email: email, password: password, options: opts });
   }

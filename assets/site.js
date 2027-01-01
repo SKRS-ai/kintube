@@ -1,4 +1,4 @@
-/* KinTube shared chrome: mobile nav + session-aware account button.
+/* AI Premieres shared chrome: mobile nav + session-aware account button.
    The account is ONE across the whole Solomon Kin network (platform
    migration 0009) — the header simply reflects the shared session.
    Identical on every page of this site (header/nav consistency,

@@ -6,4 +6,4 @@ Disallow: /subscriptions.html
 Disallow: /library.html
 Disallow: /email-confirmed.html
 
-Sitemap: https://kintube.invalid/sitemap.xml
+Sitemap: https://aipremieres.com/sitemap.xml
