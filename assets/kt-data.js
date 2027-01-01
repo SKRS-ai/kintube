@@ -229,6 +229,26 @@ window.KT_DATA = {
    "db_id": "f0000002-0000-4000-8000-000000000007"
   },
   {
+   "id": "cast-original-film",
+   "title": "The Original Film \u2014 Where Cast AI Stars Began",
+   "channel": "cast-ai-stars",
+   "category": "ai-characters",
+   "duration": "2:38",
+   "age": "Network mirror",
+   "founding": true,
+   "blurb": "The film that started Cast AI Stars: a director hunting for his lead discovers the registry of certified AI stars. The network's original film, screening on the Cast AI Stars About page \u2014 mirrored here under the network mirroring rule.",
+   "src": "https://skrs-ai.github.io/castaistars/videos/cast-original-film.mp4",
+   "promo_at": 44,
+   "captions": [
+    {
+     "src": "assets/captions/cast-original-film.en.vtt",
+     "srclang": "en",
+     "label": "English"
+    }
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000008"
+  },
+  {
    "id": "rubicon-theme",
    "title": "From Planet Rubicon to Planet Earth \u2014 Theme Preview",
    "channel": "solomon-kin-records",
@@ -387,10 +407,11 @@ window.KT_DATA = {
    "id": "cast-ai-stars-films",
    "title": "Cast AI Stars Films",
    "channel": "nehemiah-brown",
-   "note": "Films from Cast AI Stars, the certified AI character registry \u2014 the registry explainer and the Artist Interview.",
+   "note": "Films from Cast AI Stars, the certified AI character registry \u2014 the registry explainer, the Artist Interview, and the Original Film where it all began.",
    "videos": [
     "cast-presenter",
-    "cast-artist-interview"
+    "cast-artist-interview",
+    "cast-original-film"
    ]
   }
  ],
