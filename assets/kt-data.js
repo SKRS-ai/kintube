@@ -199,6 +199,28 @@ window.KT_DATA = {
    "db_id": "f0000002-0000-4000-8000-000000000005"
   },
   {
+   "id": "lost-american-teaser",
+   "title": "THE LOST AMERICAN \u2014 Official Teaser | Ledger of Visions Ch. 3",
+   "channel": "kinrealm-pictures",
+   "category": "trailers",
+   "duration": "1:49",
+   "age": "Founding upload",
+   "founding": true,
+   "blurb": "O Americano Perdido. A young man from a 'perfect' North Philadelphia family trades the life he dreads for the rhythm of Brazil \u2014 the theatrical teaser for THE LOST AMERICAN, Chapter 3 of the Ledger of Visions \u2014 live on KinRealm Pictures.",
+   "uploaded": "2027-01-02",
+   "src": "https://www.kinrealmpictures.com/videos/lost-american-teaser.mp4",
+   "promo_at": 55,
+   "promo_exclude": false,
+   "captions": [
+    {
+     "src": "assets/captions/lost-american-teaser.en.vtt",
+     "srclang": "en",
+     "label": "English"
+    }
+   ],
+   "db_id": "f0000002-0000-4000-8000-000000000011"
+  },
+  {
    "id": "cast-presenter",
    "title": "Cast AI Stars \u2014 The Presenter Explains the Registry",
    "channel": "cast-ai-stars",
@@ -458,7 +480,8 @@ window.KT_DATA = {
     "excellence-tax-teaser",
     "lethal-ledger-teaser",
     "mothers-mercy-teaser",
-    "obsidian-teaser"
+    "obsidian-teaser",
+    "lost-american-teaser"
    ]
   },
   {
