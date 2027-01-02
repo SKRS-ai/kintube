@@ -162,12 +162,24 @@
      the neutral dash it shipped with. Sample listings render no
      span at all (the renderers omit it) — they are not countable
      videos and never gain a number here. */
+  /* When no count can be read (platform unconfigured or the read
+     failed), the views span hides rather than sitting on its
+     shipped dash — a permanent "– views" reads as breakage, and
+     counts stay real or absent, never decorative (Jan 2, 2027). */
+  function hideViews(spans) {
+    Array.prototype.forEach.call(spans, function (span) {
+      span.style.display = "none";
+      var sib = span.nextSibling;
+      if (sib && sib.nodeType === 3 && /·/.test(sib.textContent)) sib.textContent = "";
+    });
+  }
   function annotateCardMeta(root) {
     var scope = root || document;
     if (!scope.querySelectorAll) return;
     applyRelDates(scope);
     var spans = scope.querySelectorAll("[data-card-views]");
-    if (!spans.length || !db()) return;
+    if (!spans.length) return;
+    if (!db()) { hideViews(spans); return; }
     var byDb = {};
     Array.prototype.forEach.call(spans, function (span) {
       var id = span.getAttribute("data-card-views");
@@ -177,7 +189,10 @@
     if (!ids.length) return;
     var c = db();
     wrap(c.from("kt_catalog").select("id, views").in("id", ids)).then(function (r) {
-      if (r.error) return;
+      if (r.error) {
+        ids.forEach(function (id) { hideViews(byDb[id] || []); });
+        return;
+      }
       var views = {};
       (r.data || []).forEach(function (row) { views[row.id] = row.views; });
       ids.forEach(function (id) {

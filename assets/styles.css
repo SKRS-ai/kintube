@@ -84,6 +84,22 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
 .chip:hover{text-decoration:none;border-color:var(--accent)}
 .chip.on{background:var(--grad);color:var(--accent-ink);border-color:transparent;font-weight:700}
 
+/* AI SLOP — the one link on the site that looks different (Neo's
+   directive, Jan 2, 2027): neon-green slime. The wacky wing for
+   gloriously unpolished AI videos — "even that can be art." The
+   slime treatment applies ONLY to the AI Slop chip and its
+   categories-page card; every other link keeps the house style. */
+.chip.chip-slop{background:linear-gradient(180deg,#8dff2e 0%,#4dff0d 55%,#23c400 100%);
+  color:#073300;border:1px solid #b6ff5e;font-weight:800;letter-spacing:.04em;
+  text-transform:uppercase;border-radius:14px 16px 12px 18px/16px 12px 18px 14px;
+  box-shadow:0 0 0 1px rgba(77,255,13,.25),0 4px 14px rgba(77,255,13,.45),inset 0 -6px 8px rgba(0,80,0,.35),inset 0 4px 6px rgba(255,255,255,.55)}
+.chip.chip-slop:hover{text-decoration:none;border-color:#e2ffa8;filter:brightness(1.1)}
+.chip.chip-slop.on{background:linear-gradient(180deg,#b6ff5e 0%,#6dff2e 55%,#35d900 100%);color:#073300;border-color:#e2ffa8}
+.cat-card.cat-slop{background:linear-gradient(160deg,rgba(77,255,13,.16),rgba(20,60,0,.35) 60%),var(--panel);
+  border:1px solid #4dff0d;box-shadow:0 0 18px rgba(77,255,13,.35),inset 0 -10px 18px rgba(0,80,0,.35)}
+.cat-card.cat-slop:hover{border-color:#b6ff5e}
+.cat-card.cat-slop .cat-name{color:#8dff2e;text-transform:uppercase;letter-spacing:.05em}
+
 /* ---------- video grid & cards ---------- */
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(272px,1fr));gap:26px 18px;margin:18px 0 8px}
 .vcard{min-width:0}
@@ -360,6 +376,10 @@ h1{font-size:2rem} h2{font-size:1.45rem;margin-top:8px} h3{font-size:1.1rem}
   font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:4px 9px;border-radius:6px;font-weight:700}
 .ad-skip{position:absolute;right:12px;bottom:14px;background:rgba(0,0,0,.85);color:#fff;
   border:1px solid var(--line);border-radius:8px;padding:8px 14px;font-size:.88rem;font-weight:600;cursor:pointer}
+.ad-mute{position:absolute;left:12px;bottom:14px;display:inline-flex;align-items:center;gap:7px;
+  background:rgba(0,0,0,.85);color:#fff;border:1px solid var(--line);border-radius:8px;
+  padding:8px 12px;font-size:.88rem;font-weight:600;cursor:pointer}
+.ad-mute:hover{border-color:var(--accent)}
 .ad-skip:disabled{opacity:.55;cursor:default}
 .ad-skip:not(:disabled){background:var(--grad);border-color:transparent;color:var(--accent-ink)}
 .badge.ad-badge{background:rgba(0,0,0,.85);color:var(--accent-soft);border:1px solid var(--accent)}

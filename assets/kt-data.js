@@ -148,7 +148,8 @@ window.KT_DATA = {
   "ai-characters": "AI Characters",
   "trailers": "Trailers",
   "tutorials": "Tutorials",
-  "experimental": "Experimental"
+  "experimental": "Experimental",
+  "ai-slop": "AI Slop"
  },
  "VIDEOS": [
   {
@@ -638,7 +639,7 @@ window.KT_RAIL = function (v) {
 window.KT_CHIPS = function (active) {
   var out = '<div class="chips" role="navigation" aria-label="Categories"><a class="chip' + (active === "all" ? " on" : "") + '" href="index.html">All</a>';
   Object.keys(window.KT_DATA.CATNAME).forEach(function (slug) {
-    out += '<a class="chip' + (active === slug ? " on" : "") + '" href="category.html?c=' + slug + '">' + window.KT_DATA.CATNAME[slug] + '</a>';
+    out += '<a class="chip' + (slug === "ai-slop" ? " chip-slop" : "") + (active === slug ? " on" : "") + '" href="category.html?c=' + slug + '">' + window.KT_DATA.CATNAME[slug] + '</a>';
   });
   return out + "</div>";
 };

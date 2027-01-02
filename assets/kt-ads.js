@@ -32,15 +32,18 @@
       same treatment — there is one watch template and one layer.
    6. LABELED: "Advertisement · <the promoted video's title>", and
       clicking the promo opens that video's watch page.
-   7. SOUND (Neo, Jan 1, 2027, 1:53 AM): promos play WITH SOUND —
-      the promoted video's own audio (score + narration) is heard
-      for the segment, at full volume. The promo player offers NO
-      mute/volume control; the viewer's only control during the
-      promo is the skip. The feature player behind it keeps its
-      full native controls, volume included, untouched. (If a
-      browser rejects unmuted playback despite the click-led watch
-      flow, the layer falls back to muted playback rather than no
-      playback — see playPreroll.)
+   7. SOUND (Neo, Jan 1, 2027, 1:53 AM; AMENDED Jan 2, 2027,
+      4:05 AM on Neo's word after he hit the silent-ad case
+      himself): promos play WITH SOUND whenever the browser
+      allows — the promoted video's own audio (score + narration)
+      at full volume. The ad now carries its OWN mute/unmute
+      button (Neo's amendment): when a browser rejects unmuted
+      playback — the no-tap arrival via the autoplay flip is the
+      common case — the layer falls back to muted playback and
+      the button reads "Sound off"; one tap on it (a real user
+      gesture) unmutes legally. The skip control remains as
+      built. The feature player behind it keeps its full native
+      controls, volume included, untouched.
 
    PRECEDENCE: God Mode campaigns still rule when they are real.
    An active EXTERNAL (non-house) campaign for the placement serves
@@ -205,8 +208,34 @@
         : label(ad) + " · " + (ad.name || "AI Premieres");
       var clickUrl = isPromo ? ("watch.html?v=" + video.id) : ad.click_url;
       els.wrap.addEventListener("click", function (ev) {
-        if (ev.target !== els.skipBtn) window.open(clickUrl, "_blank", "noopener");
+        /* The skip and mute buttons are controls, not click-through. */
+        if (ev.target.closest && ev.target.closest("[data-ad-skip],[data-ad-mute]")) return;
+        window.open(clickUrl, "_blank", "noopener");
       });
+
+      /* The ad's own mute/unmute button (Neo, Jan 2, 2027): the
+         viewer controls the AD's sound without touching the
+         feature's volume. Painted from the element's real muted
+         state, including after the muted fallback below. */
+      function paintAdMute() {
+        if (!els.muteBtn) return;
+        var m = !!els.adVideo.muted;
+        var volIcon = els.muteBtn.querySelector("[data-ad-icon-vol]");
+        var muteIcon = els.muteBtn.querySelector("[data-ad-icon-mute]");
+        var lbl = els.muteBtn.querySelector("[data-ad-mute-label]");
+        if (volIcon) volIcon.hidden = m;
+        if (muteIcon) muteIcon.hidden = !m;
+        if (lbl) lbl.textContent = m ? "Sound off" : "Sound on";
+        els.muteBtn.setAttribute("aria-pressed", m ? "true" : "false");
+      }
+      if (els.muteBtn) {
+        els.muteBtn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          try { els.adVideo.muted = !els.adVideo.muted; } catch (e) {}
+          paintAdMute();
+        });
+        els.adVideo.addEventListener("volumechange", paintAdMute);
+      }
 
       var done = false;
       var timers = [];
@@ -281,27 +310,42 @@
           if (els.adVideo.currentTime >= startAt + PROMO_SECONDS) finish();
         });
         later(finish, (PROMO_SECONDS + 20) * 1000); /* stall safety net */
+        /* Poster first (Jan 2, 2027 fix): the promoted video's own
+           thumbnail stands in the frame while the segment loads, so
+           the pre-roll never opens on a black void. */
+        try { els.adVideo.poster = "assets/thumbs/" + video.id + (video.founding ? ".jpg" : ".svg"); } catch (e) {}
         els.adVideo.src = video.src;
       } else {
         els.adVideo.src = ad.creative_url;
       }
-      /* SOUND (doctrine rule 7): force the ad element unmuted at
-         full volume, and strip any controls so no mute/volume
-         affordance exists during the promo — the skip control is
-         the viewer's only control. The watch flow starts from a
-         viewer click, so unmuted playback should be permitted; if
-         the browser still rejects the unmuted play(), fall back
-         to muted playback rather than no playback (the segment
-         still runs; the skip timer and the safety net carry it). */
+      /* SOUND (doctrine rule 7, as amended Jan 2, 2027): start the
+         ad element unmuted at full volume, with native controls
+         stripped — the layer's own mute button (wired above) is
+         the viewer's sound control during the promo. When the
+         browser rejects unmuted play() (no-tap arrivals), fall
+         back to muted playback and let the button offer the
+         one-tap unmute. */
       els.adVideo.removeAttribute("muted");
       els.adVideo.muted = false;
       els.adVideo.defaultMuted = false;
       try { els.adVideo.volume = 1; } catch (e) {}
       els.adVideo.removeAttribute("controls");
       els.adVideo.controls = false;
+      paintAdMute();
+      /* Stall guard (Jan 2, 2027 fix): sample the playhead shortly
+         after play; if it has not advanced and no frame is ready a
+         few seconds later, hand over to the feature — a stalled
+         creative must never hold the viewer on a black player. */
+      var stallMark = -1;
+      later(function () { try { stallMark = els.adVideo.currentTime; } catch (e) {} }, 1500);
+      later(function () {
+        if (!done && stallMark >= 0 && els.adVideo.readyState < 3
+          && els.adVideo.currentTime <= stallMark + 0.05) finish();
+      }, 5500);
       var p = els.adVideo.play();
       if (p && p.catch) p.catch(function () {
         els.adVideo.muted = true; /* unmuted play rejected — muted fallback, see note above */
+        paintAdMute();
         var p2 = els.adVideo.play();
         if (p2 && p2.catch) p2.catch(function () { /* the skip timer and the safety net carry it */ });
       });
