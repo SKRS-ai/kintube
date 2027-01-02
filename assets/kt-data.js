@@ -46,6 +46,69 @@ window.KT_DATA = {
    "empty_note": "No uploads on this profile \u2014 the films live on the studio channels: <a href=\"channel.html?ch=kinrealm-pictures\">KinRealm Pictures</a> and <a href=\"channel.html?ch=cast-ai-stars\">Cast AI Stars</a>. The lists below gather them here."
   },
   {
+   "id": "first-take",
+   "name": "First Take",
+   "handle": "@FirstTake",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000004",
+   "about": "Live-action AI originals: photoreal featurettes, drama and thrillers with real people and cinematic movement \u2014 the fiction front door of AI Premieres, outside the Ledger slate."
+  },
+  {
+   "id": "kintoons",
+   "name": "KinToons",
+   "handle": "@KinToons",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000005",
+   "about": "The animation studio of AI Premieres: hand-crafted-feeling AI animated shorts and featurettes \u2014 all-ages wonder, storybook heart."
+  },
+  {
+   "id": "neon-district",
+   "name": "Neon District",
+   "handle": "@NeonDistrict",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000006",
+   "about": "Sci-fi and the strange: future cities, first contacts, time trouble \u2014 and the experimental shelf. Big ideas in a neon-noir light."
+  },
+  {
+   "id": "heartline",
+   "name": "Heartline",
+   "handle": "@Heartline",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000007",
+   "about": "Love stories and emotional drama: romance, family, second chances, and goodbyes that land. The feelings channel of AI Premieres."
+  },
+  {
+   "id": "laugh-circuit",
+   "name": "The Laugh Circuit",
+   "handle": "@LaughCircuit",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000008",
+   "about": "Comedy, family-safe and warm: sketches, situational shorts and gentle absurdity \u2014 the channel you send a friend."
+  },
+  {
+   "id": "signal-room",
+   "name": "The Signal Room",
+   "handle": "@TheSignalRoom",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000009",
+   "about": "Thought-provoking documentary and essays: real places, real questions, and how things work \u2014 including how our own AI films get made."
+  },
+  {
+   "id": "sixty-seconds",
+   "name": "Sixty Seconds",
+   "handle": "@SixtySeconds",
+   "subs": "Founding channel",
+   "founding": true,
+   "db_id": "f0000001-0000-4000-8000-000000000010",
+   "about": "The Shorts channel: one idea per minute or less, every genre \u2014 quick hits made to be rewatched and shared."
+  },
+  {
    "id": "pixelforge-studio",
    "name": "PixelForge Studio",
    "handle": "@PixelForge",
