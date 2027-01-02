@@ -74,9 +74,14 @@
         <video data-ad-video playsinline preload="auto"></video>
         <img data-ad-image alt="" hidden>
         <span class="ad-label" data-ad-label>House ad</span>
+        <button class="ad-mute" type="button" data-ad-mute aria-label="Mute or unmute this ad">
+          <svg data-ad-icon-vol viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1-1.2a3.2 3.2 0 0 0 0-4.4l1-1.2z"/></svg>
+          <svg data-ad-icon-mute viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" hidden><path d="M3 9v6h4l5 5V4L7 9H3z"/><path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" fill="none"/></svg>
+          <span data-ad-mute-label>Sound on</span>
+        </button>
         <button class="ad-skip" type="button" data-ad-skip disabled>Skip in 5s</button>
       </div>
-      <video data-video preload="metadata" playsinline hidden crossorigin="anonymous"></video>
+      <video data-video preload="auto" playsinline hidden crossorigin="anonymous"></video>
       <img data-poster alt="">
       <div class="player-veil" data-veil>
         <span class="player-play">&#9654;</span>
@@ -398,7 +403,21 @@ if ("serviceWorker" in navigator) {
       document.querySelector("[data-poster]").hidden = true;
       document.querySelector("[data-veil]").hidden = true;
       var p = vid.play();
-      if (p && p.catch) p.catch(function () { /* the viewer presses play */ });
+      if (p && p.catch) p.catch(function () {
+        /* Smooth-handoff rule (Jan 2, 2027): unmuted autoplay is
+           blocked when the viewer arrives without a tap (e.g. via
+           the autoplay flip). Rather than freezing on a dead
+           frame, start muted — the bar's own mute button restores
+           sound in one tap. If even muted play is refused, put
+           the poster and veil back so the big play button is the
+           obvious next step — the player never sits stuck. */
+        try { vid.muted = true; } catch (e) {}
+        var p2 = vid.play();
+        if (p2 && p2.catch) p2.catch(function () {
+          document.querySelector("[data-poster]").hidden = false;
+          document.querySelector("[data-veil]").hidden = false;
+        });
+      });
       /* Custom control bar (player pass, Jan 1, 2027): the feature
          runs the tube's own controls — play/pause, seek, time,
          volume, playback SPEED and closed CAPTIONS — wired by
@@ -426,6 +445,7 @@ if ("serviceWorker" in navigator) {
         adVideo: document.querySelector("[data-ad-video]"),
         adImage: document.querySelector("[data-ad-image]"),
         skipBtn: document.querySelector("[data-ad-skip]"),
+        muteBtn: document.querySelector("[data-ad-mute]"),
         labelEl: document.querySelector("[data-ad-label]"),
         showFeature: showFeature
       });
