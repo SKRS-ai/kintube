@@ -163,5 +163,47 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<!-- ============================================================
+     KIN YELLOW OSCILLATING AD UNIT — AI PREMIERES TITLES DIRECTORY
+     On this host the rotation advertises the directory of
+     produced titles (one entry per title in the catalog),
+     under Kin Yellow — see assets/adband/ads-playlist.js,
+     generated from assets/kt-data.js by gen-titles-playlist.js.
+     ============================================================ -->
+<link rel="stylesheet" href="assets/adband/adband.css">
+<aside class="kyad" aria-label="Advertisement — The AI Premieres Directory, powered by Kin Yellow">
+  <span class="kyad-adlabel">Advertisement</span>
+  <div class="kyad-head"><span class="kyad-rule"></span><p class="kyad-signame">The AI Premieres Directory</p><span class="kyad-rule"></span></div>
+  <p class="kyad-sub">Produced titles — now showing</p>
+  <div class="kyad-stage">
+    <a class="kyad-lockup" href="#" aria-label="">
+      <span class="kyad-group"></span>
+      <span class="kyad-logo"><img src="" alt=""></span>
+      <span class="kyad-name"></span>
+    </a>
+    <div class="kyad-media"></div>
+  </div>
+  <p class="kyad-tag"></p>
+  <div class="kyad-progress" aria-hidden="true"><i></i></div>
+  <div class="kyad-ky">
+    <a class="kyad-ky-brand" href="https://kinyellow.com/" aria-label="Kin Yellow">
+      <span class="kyad-ky-chip"><img src="" alt="Kin Yellow logo"></span>
+      <span class="kyad-ky-powered">Powered by <strong>Kin Yellow</strong></span>
+    </a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/advertise">Advertise with Kin Yellow — Register your business</a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/kinos-intake?type=registry">Register your business with Kin Yellow</a>
+  </div>
+</aside>
+<script>
+  window.KYAD = {
+    assetBase: "assets/",         /* this host's asset base (title thumbnails + Kin Yellow chip resolve here) */
+    spotBase: null,               /* optional separate base for spot videos */
+    logoOverrides: {},            /* titles resolve their own thumbnails; no overrides on this host */
+    kyLogo: "kinyellow-logo.svg"  /* Powered-by chip logo token */
+  };
+</script>
+<script src="assets/adband/ads-playlist.js"></script>
+<script src="assets/adband/adband.js"></script>
+<!-- /KIN YELLOW OSCILLATING AD UNIT -->
 </body>
 </html>

@@ -92,6 +92,41 @@
   <p class="chan-handle">@NehemiahBrown · KinRealm Pictures</p><p>AI filmmaker premiering original AI-generated work. The KinRealm Pictures teaser slate and the Cast AI Stars films screen on their studio channels — every video AI-generated, disclosed as such, and carrying its thumbnail. New premieres as the slate grows.</p></div>
 </article>
 <article class="chan-card">
+  <a href="channel.html?ch=first-take"><img src="assets/avatars/first-take.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=first-take">First Take</a></h3>
+  <p class="chan-handle">@FirstTake · Founding channel</p><p>Live-action AI originals: photoreal featurettes, drama and thrillers with real people and cinematic movement — the fiction front door of AI Premieres, outside the Ledger slate.</p></div>
+</article>
+<article class="chan-card">
+  <a href="channel.html?ch=kintoons"><img src="assets/avatars/kintoons.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=kintoons">KinToons</a></h3>
+  <p class="chan-handle">@KinToons · Founding channel</p><p>The animation studio of AI Premieres: hand-crafted-feeling AI animated shorts and featurettes — all-ages wonder, storybook heart.</p></div>
+</article>
+<article class="chan-card">
+  <a href="channel.html?ch=neon-district"><img src="assets/avatars/neon-district.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=neon-district">Neon District</a></h3>
+  <p class="chan-handle">@NeonDistrict · Founding channel</p><p>Sci-fi and the strange: future cities, first contacts, time trouble — and the experimental shelf. Big ideas in a neon-noir light.</p></div>
+</article>
+<article class="chan-card">
+  <a href="channel.html?ch=heartline"><img src="assets/avatars/heartline.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=heartline">Heartline</a></h3>
+  <p class="chan-handle">@Heartline · Founding channel</p><p>Love stories and emotional drama: romance, family, second chances, and goodbyes that land. The feelings channel of AI Premieres.</p></div>
+</article>
+<article class="chan-card">
+  <a href="channel.html?ch=laugh-circuit"><img src="assets/avatars/laugh-circuit.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=laugh-circuit">The Laugh Circuit</a></h3>
+  <p class="chan-handle">@LaughCircuit · Founding channel</p><p>Comedy, family-safe and warm: sketches, situational shorts and gentle absurdity — the channel you send a friend.</p></div>
+</article>
+<article class="chan-card">
+  <a href="channel.html?ch=signal-room"><img src="assets/avatars/signal-room.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=signal-room">The Signal Room</a></h3>
+  <p class="chan-handle">@TheSignalRoom · Founding channel</p><p>Thought-provoking documentary and essays: real places, real questions, and how things work — including how our own AI films get made.</p></div>
+</article>
+<article class="chan-card">
+  <a href="channel.html?ch=sixty-seconds"><img src="assets/avatars/sixty-seconds.svg" alt="" width="64" height="64"></a>
+  <div><h3><a href="channel.html?ch=sixty-seconds">Sixty Seconds</a></h3>
+  <p class="chan-handle">@SixtySeconds · Founding channel</p><p>The Shorts channel: one idea per minute or less, every genre — quick hits made to be rewatched and shared.</p></div>
+</article>
+<article class="chan-card">
   <a href="channel.html?ch=pixelforge-studio"><img src="assets/avatars/pixelforge-studio.svg" alt="" width="64" height="64"></a>
   <div><h3><a href="channel.html?ch=pixelforge-studio">PixelForge Studio</a></h3>
   <p class="chan-handle">@PixelForge · Sample channel</p><p>Sample channel — an independent AI animation studio profile, shown as an example of a creator channel on AI Premieres.</p></div>
@@ -191,5 +226,47 @@ if ("serviceWorker" in navigator) {
   });
 }
 </script>
+<!-- ============================================================
+     KIN YELLOW OSCILLATING AD UNIT — AI PREMIERES TITLES DIRECTORY
+     On this host the rotation advertises the directory of
+     produced titles (one entry per title in the catalog),
+     under Kin Yellow — see assets/adband/ads-playlist.js,
+     generated from assets/kt-data.js by gen-titles-playlist.js.
+     ============================================================ -->
+<link rel="stylesheet" href="assets/adband/adband.css">
+<aside class="kyad" aria-label="Advertisement — The AI Premieres Directory, powered by Kin Yellow">
+  <span class="kyad-adlabel">Advertisement</span>
+  <div class="kyad-head"><span class="kyad-rule"></span><p class="kyad-signame">The AI Premieres Directory</p><span class="kyad-rule"></span></div>
+  <p class="kyad-sub">Produced titles — now showing</p>
+  <div class="kyad-stage">
+    <a class="kyad-lockup" href="#" aria-label="">
+      <span class="kyad-group"></span>
+      <span class="kyad-logo"><img src="" alt=""></span>
+      <span class="kyad-name"></span>
+    </a>
+    <div class="kyad-media"></div>
+  </div>
+  <p class="kyad-tag"></p>
+  <div class="kyad-progress" aria-hidden="true"><i></i></div>
+  <div class="kyad-ky">
+    <a class="kyad-ky-brand" href="https://kinyellow.com/" aria-label="Kin Yellow">
+      <span class="kyad-ky-chip"><img src="" alt="Kin Yellow logo"></span>
+      <span class="kyad-ky-powered">Powered by <strong>Kin Yellow</strong></span>
+    </a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/advertise">Advertise with Kin Yellow — Register your business</a>
+    <a class="kyad-ky-cta" href="https://kinyellow.com/kinos-intake?type=registry">Register your business with Kin Yellow</a>
+  </div>
+</aside>
+<script>
+  window.KYAD = {
+    assetBase: "assets/",         /* this host's asset base (title thumbnails + Kin Yellow chip resolve here) */
+    spotBase: null,               /* optional separate base for spot videos */
+    logoOverrides: {},            /* titles resolve their own thumbnails; no overrides on this host */
+    kyLogo: "kinyellow-logo.svg"  /* Powered-by chip logo token */
+  };
+</script>
+<script src="assets/adband/ads-playlist.js"></script>
+<script src="assets/adband/adband.js"></script>
+<!-- /KIN YELLOW OSCILLATING AD UNIT -->
 </body>
 </html>
